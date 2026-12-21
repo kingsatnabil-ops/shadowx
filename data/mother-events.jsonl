@@ -1,0 +1,6 @@
+{"ts": 1797875611.415298, "event": "mother_build", "detail": {"entries": 0, "pointers": 0}}
+{"ts": 1797877066.331005, "event": "mother_build", "detail": {"entries": 0, "pointers": 0}}
+{"ts": 1797877066.331813, "event": "mother_register_generation", "detail": {"key": "51b883640a00be72", "sha256": "fff656a247456990", "shared": false}}
+{"ts": 1797877066.334708, "event": "mother_share", "detail": {"entries": 0}}
+{"ts": 1797877066.3359027, "event": "mother_share", "detail": {"entries": 0}}
+{"ts": 1797877066.3372889, "event": "mother_share", "detail": {"entries": 1}}

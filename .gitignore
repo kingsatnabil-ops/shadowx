@@ -1,0 +1,6 @@
+__pycache__/
+exports/
+jobs/
+previews/
+*.mp4
+share-consents.json
