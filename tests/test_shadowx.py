@@ -130,3 +130,71 @@ class TestP0QA(unittest.TestCase):
         self.assertEqual(mother.share(m,sp)["entries_count"],1)
         # bibliothèque commune : template sans approbation catalogue refusé
         self.assertFalse(share_mod.rights_approved({"id":"template-zz-sans-droits"}))
+
+import shadowx_manager as mgr
+class TestManagerRouting(unittest.TestCase):
+    """Routage par intention (correctif 2026-12-23) : une demande
+    musique/nature ne doit plus exiger marque/prix."""
+    def test_nature_hit_sans_marque_prix(self):
+        job = mgr.handle(mgr.parse_request(
+            "je veux une vidéo plage au crépuscule pour un slow jam, sans personnage", {}),
+            do_render=False)
+        self.assertEqual(job["intent"], "musique_nature")
+        self.assertEqual(job["status"], "cache_hits")
+        self.assertTrue(job["hits"])
+        self.assertEqual(job["reuse_cost_gpu"], 0)
+        self.assertNotIn("marque", job["reply"].split("coût GPU 0")[0][-20:])
+    def test_ecommerce_flux_inchange(self):
+        job = mgr.handle(mgr.parse_request("je veux une vidéo pour mon collier", {}),
+                         do_render=False)
+        self.assertEqual(job["intent"], "ecommerce")
+        self.assertEqual(job["status"], "needs_info")
+    def test_sans_hit_honnete(self):
+        job = mgr.handle(mgr.parse_request(
+            "vidéo de ski alpin sur glacier en hiver avec téléphérique", {}),
+            do_render=False)
+        self.assertEqual(job["status"], "no_hit")
+        self.assertEqual(job["hits"], [])
+
+import shadowx_tags as tags_mod
+class TestBuildImprovements(unittest.TestCase):
+    """Améliorations Grok Build 2026-12-23 : tags durs, miss journalisé."""
+    def test_tags_durs_filtre_personnes_moment(self):
+        idx = mgr.load_index()
+        nat = [t for t in idx["templates"] if "nature-" in (t.get("parent_template") or "")]
+        self.assertEqual(len(nat), 20)
+        for t in nat:  # descriptions + keywords DANS l'index, pas le gestionnaire
+            self.assertTrue(t.get("description_fr") and t.get("keywords"))
+            self.assertEqual(t["tags"]["personnes"], 0)
+            self.assertEqual(t["tags"]["role_audio"], "fond-musique")
+        job = mgr.handle(mgr.parse_request(
+            "plage à l'aube slow jam sans personnage", {}),
+            do_render=False, record=False)
+        self.assertEqual(job["status"], "cache_hits")
+        for h in job["hits"]:  # filtre dur moment : aucun crépuscule/nuit connu
+            t = next(x for x in idx["templates"] if x["id"] == h["id"])
+            self.assertIn(t["tags"]["moment"], ("aube", None))
+            self.assertNotEqual(t["tags"]["personnes"], 1)
+    def test_ingestion_derive_tags_keywords(self):
+        t = {"id": "var-x", "title_fr": "Plage au crépuscule sans personnage",
+             "category": "variante-cache", "parent_template": "bds-vol12-nature-01a"}
+        tags_mod.enrich_template(t)
+        self.assertEqual(t["tags"]["scene"], "plage")
+        self.assertEqual(t["tags"]["moment"], "crepuscule")
+        self.assertEqual(t["tags"]["personnes"], 0)
+        self.assertIn("plage", t["keywords"])
+    def test_miss_journalise_et_rapport_trous(self):
+        import tempfile
+        old = mgr.MISSES
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                mgr.MISSES = Path(d) / "misses.jsonl"
+                job = mgr.handle(mgr.parse_request(
+                    "vidéo de ski alpin sur glacier en hiver avec téléphérique", {}),
+                    do_render=False)  # record=True : le miss doit être journalisé
+                self.assertEqual(job["status"], "no_hit")
+                rep = mgr.gaps_report()
+                self.assertEqual(rep["misses"], 1)
+                self.assertTrue(rep["tokens_manquants"])
+        finally:
+            mgr.MISSES = old

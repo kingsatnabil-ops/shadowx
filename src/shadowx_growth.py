@@ -16,9 +16,11 @@ réutilisable (mouvement, rythme, prompt, paramètres) ; pour un autre client
 on réincruste logo/texte/prix ou on régénère — jamais présenter le produit
 d'un client comme celui d'un autre. Téléphone/WhatsApp jamais stockés.
 """
-import hashlib, json, re, shutil, subprocess, unicodedata
+import hashlib, json, re, shutil, subprocess, sys, unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import shadowx_tags as tags_mod
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent if HERE.name == "src" else HERE
@@ -109,7 +111,7 @@ def _sync_manifest(idx):
     MANIFEST.write_text(json.dumps(m, ensure_ascii=False, indent=2), encoding="utf-8")
 
 def record_use(export_path, *, parent_template="", prompt="", title="",
-               variant=None, source="personalize"):
+               variant=None, source="personalize", keywords=None, description=""):
     """Ingère un export au cache. Retourne le rapport de croissance."""
     src = Path(export_path)
     if not src.exists():
@@ -149,20 +151,27 @@ def record_use(export_path, *, parent_template="", prompt="", title="",
                 "bytes": int(fmt.get("size", dst.stat().st_size)),
                 "template_id": tid, "parent_template": parent_template or None,
                 "ingested_at": now(), "source": source}
-        idx.setdefault("clips", []).append(clip)
-        idx.setdefault("templates", []).append({
+        new_tpl = {
             "id": tid, "title_fr": title or tid, "category": "variante-cache",
             "format": variant.get("format", "9:16"), "status": "variant_cache",
             "parent_template": parent_template or None,
             "prompt_fr": prompt or "", "variant": variant,
             "preview": clip["file"], "sha256": digest,
             "duration_s": clip["duration_s"], "ingested_at": clip["ingested_at"],
+            "keywords": list(keywords or []),
+            "description_fr": description or "",
             "stats": {"uses": 1, "variants": 0, "dedup_hits": 0,
                       "last_used_at": now()},
             "honesty_note": ("Variante issue d'une utilisation réelle, marque/prix "
                              "incrustés : modèle réutilisable, réincruster "
                              "logo/texte/prix pour un autre client."),
-        })
+        }
+        # Tags durs + keywords dérivés dès l'ingestion (Build 2026-12-23) :
+        # un clip sans mots-clés est invisible pour le gestionnaire.
+        tags_mod.enrich_template(new_tpl)
+        clip["tags"] = new_tpl["tags"]
+        idx.setdefault("clips", []).append(clip)
+        idx.setdefault("templates", []).append(new_tpl)
         g["unique_exports_ingested"] += 1
         if parent_template:
             _bump_template_stats(idx, parent_template, new_variant=True)

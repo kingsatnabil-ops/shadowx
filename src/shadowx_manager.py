@@ -24,16 +24,19 @@ par un LLM (Muse) qui lui passe des demandes structurées ; seul, il ne
 comprend que ce que ses règles couvrent et demande le reste au client.
 
 Commandes :
-  ask "Je veux une vidéo pour mon collier tennis à 29,99 €, marque MaBoutique" \
-      --photo ../assets/exemple-produit/collier-tennis.webp --plan campagne
+  ask "Je veux une vidéo pour mon collier tennis à 24,99 €, marque MaBoutique" \
+      --photo assets/collier-tennis.webp --plan campagne
   ask --json demande.json
   queue                 liste les jobs et leur statut
   approve <job_id>      approbation humaine -> livraison (jamais de publication)
   demo                  démo complète : demande FR hit -> MP4, demande AR, miss
 """
 import argparse, json, re, subprocess, sys, unicodedata, uuid
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import shadowx_tags as tags_mod
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent if HERE.name == "src" else HERE
@@ -42,6 +45,7 @@ INDEX = ROOT / "data/index.json"
 MANIFEST = CACHE / "clips/manifest.json"
 JOBS_DIR = ROOT / "jobs"
 QUEUE = JOBS_DIR / "queue.jsonl"
+MISSES = ROOT / "data/misses.jsonl"
 LEDGER = JOBS_DIR / "ledger.json"
 
 PLANS = {
@@ -65,6 +69,41 @@ RISK_PATTERNS = [
 STOP = set("je veux une un des de du la le les pour mon ma mes avec et en a au aux "
            "vidéo video svp merci bonjour prix marque produit faire crée cree "
            "أريد فيديو من فضلك سعر علامة منتج".split())
+
+
+# ---------- routage par intention (correctif 2026-12-23) ----------
+# Cause du bug : handle() exigeait marque+prix (missing_info) AVANT tout
+# scoring, pour TOUTE demande : une demande musique/nature partait donc en
+# needs_info e-commerce alors que les clips existaient en cache. De plus les
+# templates nature ingérés n'ont ni keywords ni titre descriptif (prompt_fr
+# générique identique) : le scoring ne les voyait pas.
+INTENT_LEXICON = {
+    "musique_nature": "musique chanson slow jam rnb playlist clip plage crepuscule aube "
+                      "nature mer vagues phare medina vieille ville place historique "
+                      "fontaine marina port falaises rochers palmiers terrasse jetee "
+                      "lanternes bougies coucher soleil paysage ville touristique "
+                      "sunset foret instrumental ambiance b-roll nuit romantique "
+                      "أغنية موسيقى شاطئ غروب طبيعة مدينة تاريخية",
+    "enfants": "enfant enfants leo lila dessin anime histoire comptine ballon parc "
+               "أطفال قصة رسوم",
+    "methode": "methode skill prompt scene previz diagnostic creature higgsfield "
+               "plan de scene references tutoriel etapes diy storyboard",
+    "ecommerce": "produit boutique marque prix vente vendre collier bracelet bijou pyjama "
+                 "chaussettes bouillotte shop ecommerce promo soldes unboxing",
+}
+# Descriptions nature : dans l'index (description_fr) via shadowx_tags.
+NATURE_LABELS = tags_mod.NATURE_LABELS
+def detect_intent(text):
+    """Intention dominante par recouvrement lexical ; e-commerce seulement si
+    signaux produit/prix/marque, sinon musique_nature/enfants/methode.
+    Défaut : ecommerce (flux historique inchangé)."""
+    qt = set(tokens(text))
+    scores = {k: len(qt & set(tokens(v))) for k, v in INTENT_LEXICON.items()}
+    # Signaux e-commerce durs : prix en € ou marque nommée.
+    if re.search(r"\d+(?:[.,]\d{1,2})?\s*(?:€|eur)", text or "", re.I): scores["ecommerce"] += 3
+    if re.search(r"\b(marque|boutique|brand)\b", norm(text)): scores["ecommerce"] += 2
+    best = max(scores, key=lambda k: scores[k])
+    return best if scores[best] > 0 else "autre"  # inconnu != e-commerce : pas de marque/prix exigés
 
 def now(): return datetime.now(timezone.utc).isoformat(timespec="seconds")
 def norm(s):
@@ -104,6 +143,7 @@ def parse_request(text, fields):
     req.setdefault("subtitle", "")
     req.setdefault("title", "")
     req.setdefault("photo", ""); req.setdefault("logo", "")
+    req["intent"] = fields.get("intent") or detect_intent(text)
     return req
 
 def risk_flags(req):
@@ -112,20 +152,62 @@ def risk_flags(req):
 
 def missing_info(req):
     miss = []
-    if not req.get("brand"): miss.append("brand")
-    if not req.get("price"): miss.append("price")
+    if req.get("intent", "ecommerce") == "ecommerce":
+        if not req.get("brand"): miss.append("brand")
+        if not req.get("price"): miss.append("price")
     if not req.get("title") and len(tokens(req["text"])) < 2: miss.append("title")
     return miss
 
 # ---------- choix template : hit cache ou miss ----------
+def template_label(t):
+    parent = t.get("parent_template") or ""
+    m = re.search(r"nature-(\d{2}[ab])$", parent)
+    desc = t.get("description_fr") or (NATURE_LABELS.get(m.group(1), "") if m else "")
+    if m and desc:
+        return f"Nature {m.group(1)} — {desc} (sans personnage)"
+    return t.get("title_fr", t["id"])
+
 def score_templates(req, idx):
     qt = set(tokens(req["text"] + " " + req.get("title", "")))
+    cons = tags_mod.constraints_from_query(req["text"])
     scored = []
     for t in idx["templates"]:
+        # Filtres durs Build : tag connu incompatible = exclu (personnes/moment).
+        if not tags_mod.compatible(t.get("tags"), cons):
+            scored.append((-1, t)); continue
         kw = set(tokens(" ".join(t.get("keywords", []))))
-        title_t = set(tokens(t.get("title_fr", "") + " " + t.get("title_ar", "")))
-        id_t = set(tokens(t["id"].replace("-", " ")))
-        score = 3 * len(qt & kw) + 2 * len(qt & title_t) + 2 * len(qt & id_t)
+        title_t = set(tokens(t.get("title_fr", "") + " " + t.get("title_ar", "") +
+                             " " + t.get("description_fr", "") + " " + template_label(t)))
+        id_t = set(tokens((t["id"] + " " + (t.get("parent_template") or "")).replace("-", " ")))
+        prompt_t = set(tokens(t.get("prompt_fr", "") + " " + t.get("prompt_canonical", "")))
+        score = 3 * len(qt & kw) + 2 * len(qt & title_t) + 2 * len(qt & id_t) + len(qt & prompt_t)
+        # Cohérence intention/catégorie
+        intent = req.get("intent", "ecommerce")
+        parent = t.get("parent_template") or ""
+        if intent == "musique_nature" and ("nature" in parent or t.get("category") == "musique"):
+            score += 3
+        if intent == "enfants" and (t.get("category") == "enfant" or "leo" in t["id"]):
+            score += 3
+        if intent == "methode" and t.get("category") == "methode-prompt":
+            score += 3
+        if intent == "ecommerce" and t.get("category") == "e-commerce":
+            score += 3
+        # Bonus tags durs : scène/moment demandés et confirmés par les tags
+        if tags_mod.scene_match(t.get("tags"), qt): score += 4
+        if cons.get("moment") and (t.get("tags") or {}).get("moment") == cons["moment"]:
+            score += 3
+        # Rôle audio incompatible avec l'intention = pénalité (tag role_audio)
+        role = (t.get("tags") or {}).get("role_audio")
+        expected_role = {"musique_nature": "fond-musique", "enfants": "dialogue-enfants",
+                         "methode": "aucun", "ecommerce": "voix-off-produit"}.get(intent)
+        if expected_role and role and role != expected_role:
+            score -= 4
+        # « sans personnage » : filet lexical si le tag personnes est inconnu
+        blob = norm(t.get("title_fr", "") + " " + t.get("prompt_fr", ""))
+        if cons.get("personnes") == 0 and (t.get("tags") or {}).get("personnes") is None \
+                and re.search(r"femme|robe rouge|regard direct|chanteuse|silhouette", blob) \
+                and "sans personnage" not in blob:
+            score = -1
         # Produit nommé exactement dans le titre du template = signal fort
         # (évite qu'un spot générique 20 s batte l'extrait produit 5 s).
         if req.get("title") and norm(req["title"]) in norm(t.get("title_fr", "")):
@@ -223,6 +305,16 @@ def reply(req, kind, **kw):
                        f"« {kw['closest']} ».")
         return ("لا يوجد نموذج في الذاكرة يطابق طلبك بما يكفي: أجهّز ملف توليد مخصص. لا توليد ولا دفع "
                 f"دون موافقتك. يمكنني أيضًا تكييف أقرب نموذج: «{kw['closest']}».")
+    if kind == "cache_hits":
+        lines = "\n".join(f"- {h['label']} (score {h['score']})" for h in kw["hits"])
+        if fr: return (f"Trouvé dans le cache ShadowX, coût GPU 0, aucune génération :\n{lines}\n"
+                       "Je peux assembler/personnaliser à partir de ces clips. Rien n'est publié sans ton feu vert.")
+        return f"وجدت في ذاكرة ShadowX دون توليد:\n{lines}"
+    if kind == "no_hit":
+        if fr: return ("Aucun clip du cache ne correspond à ta demande : je ne vais pas inventer. "
+                       "Options : générer un nouveau clip (brief préparé, rien de payé sans ton feu vert), "
+                       f"ou adapter le plus proche : « {kw['closest']} ».")
+        return "لا يوجد مقطع مطابق في الذاكرة. يمكن توليد جديد بعد موافقتك."
     if kind == "preview_ready":
         if fr: return (f"Ton aperçu est prêt (modèle « {kw['template_title']} », {req['price']}, "
                        f"format {req['format']}). Vérifie la photo, le prix et le texte : si c'est bon, "
@@ -289,8 +381,43 @@ puis le clip entre au cache et sert à tous les clients suivants.
 """, encoding="utf-8")
     return brief
 
+# ---------- journal des miss : un miss alimente le cache (Build) ----------
+def log_miss(req, job, idx=None):
+    """Enregistre requête/intention/contraintes/tags manquants dans
+    data/misses.jsonl. Les trous fréquents deviennent les prochains templates."""
+    idx = idx or load_index()
+    known = set()
+    for t in idx["templates"]:
+        known |= set(tokens(" ".join(t.get("keywords", []))))
+    missing = sorted(set(tokens(req["text"])) - known)
+    entry = {"at": now(), "query": req["text"], "intent": job.get("intent"),
+             "status": job.get("status"), "constraints": tags_mod.constraints_from_query(req["text"]),
+             "missing_tokens": missing, "best_score": job.get("score"),
+             "closest": job.get("template")}
+    MISSES.parent.mkdir(parents=True, exist_ok=True)
+    with MISSES.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+    return entry
+
+def gaps_report(top=10):
+    """Rapport des trous : intentions, contraintes et tokens manquants fréquents."""
+    if not MISSES.exists():
+        return {"misses": 0, "par_intention": {}, "tokens_manquants": [],
+                "contraintes": {}, "note": "aucun miss journalisé pour l'instant"}
+    rows = [json.loads(l) for l in MISSES.read_text(encoding="utf-8").splitlines() if l.strip()]
+    tok = Counter(t for r in rows for t in r.get("missing_tokens", []))
+    cons = Counter(f"{k}={v}" for r in rows for k, v in (r.get("constraints") or {}).items())
+    return {"misses": len(rows),
+            "par_intention": dict(Counter(r.get("intent") for r in rows)),
+            "tokens_manquants": tok.most_common(top),
+            "contraintes": dict(cons),
+            "dernieres": [r["query"] for r in rows[-top:]],
+            "action": "les trous les plus fréquents = prochains templates à générer "
+                      "(1 génération puis réutilisation 0 GPU), ne pas régénérer si un "
+                      "clip proche dépasse le seuil"}
+
 # ---------- orchestration ----------
-def handle(req, do_render=True):
+def handle(req, do_render=True, record=True):
     job = {"id": uuid.uuid4().hex[:8], "created_at": now(), "request": req,
            "status": "received", "template": None, "score": None,
            "reply": "", "export": None, "preview": None, "notes": []}
@@ -298,18 +425,41 @@ def handle(req, do_render=True):
     if flags:
         job.update(status="human_review", notes=flags,
                    reply=reply(req, "risk", flags=flags))
-        append_queue(job); return job
+        (append_queue(job) if record else None); return job
+    job["intent"] = req.get("intent", "ecommerce")
+    if job["intent"] != "ecommerce":
+        idx = load_index()
+        scored = [(sc, t) for sc, t in score_templates(req, idx) if sc >= 4]
+        hits = [{"id": t["id"], "label": template_label(t), "score": sc,
+                 "preview": t.get("preview"), "duration_s": t.get("duration_s")}
+                for sc, t in scored[:5]]
+        job["candidates"] = [{"id": h["id"], "score": h["score"]} for h in hits]
+        job["hits"] = hits
+        job["reuse_cost_gpu"] = 0
+        if hits:
+            job.update(status="cache_hits", template=hits[0]["id"], score=hits[0]["score"],
+                       notes=[f"intention {job['intent']}, {len(hits)} hit(s) cache, coût GPU 0, "
+                              "aucune marque/prix demandés"],
+                       reply=reply(req, "cache_hits", hits=hits))
+        else:
+            all_scored = score_templates(req, idx)
+            closest = template_label(all_scored[0][1]) if all_scored else "aucun"
+            job.update(status="no_hit", score=all_scored[0][0] if all_scored else 0,
+                       notes=[f"intention {job['intent']}, aucun hit >= 4, plus proche: {closest}"],
+                       reply=reply(req, "no_hit", closest=closest))
+            if record: log_miss(req, job, idx)
+        (append_queue(job) if record else None); return job
     miss = missing_info(req)
     if miss:
         job.update(status="needs_info", notes=[f"manque: {', '.join(miss)}"],
                    reply=reply(req, "needs_info", missing=miss))
-        append_queue(job); return job
+        (append_queue(job) if record else None); return job
     ok, used, quota, suggested = quota_check(req)
     if not ok:
         job.update(status="waiting_plan_decision",
                    notes=[f"quota {req['plan']} {used}/{quota}, suggéré {suggested}"],
                    reply=reply(req, "quota", used=used, quota=quota, suggested=suggested))
-        append_queue(job); return job
+        (append_queue(job) if record else None); return job
     idx = load_index()
     scored = score_templates(req, idx)
     best_score, best = scored[0]
@@ -320,21 +470,22 @@ def handle(req, do_render=True):
         job.update(status="miss_generation_needed", template=best["id"],
                    notes=[f"score {best_score} < 4, brief: {brief}"],
                    reply=reply(req, "miss", closest=best.get("title_fr", best["id"])))
-        append_queue(job); return job
+        if record: log_miss(req, job, idx)
+        (append_queue(job) if record else None); return job
     job["template"] = best["id"]
     clip, clip_kind = resolve_clip(best)
     job["notes"].append(f"hit cache score {best_score}, base {clip_kind}: {clip}")
     if not do_render or clip is None:
         job.update(status="queued", reply=reply(req, "preview_ready",
                    template_title=best.get("title_fr", best["id"])))
-        append_queue(job); return job
+        (append_queue(job) if record else None); return job
     out, preview, info = render(req, best, clip, job["id"])
     quota_consume(req)
     job.update(status="preview_ready", export=str(out),
                preview=str(preview) if preview else None, probe=info,
                reply=reply(req, "preview_ready",
                            template_title=best.get("title_fr", best["id"])))
-    append_queue(job); return job
+    (append_queue(job) if record else None); return job
 
 def approve(job_id):
     path = JOBS_DIR / f"{job_id}.json"
@@ -354,16 +505,16 @@ def approve(job_id):
 
 def show(job):
     print(json.dumps({k: job.get(k) for k in
-          ("id", "status", "template", "score", "export", "preview", "reply", "notes")},
+          ("id", "intent", "status", "template", "score", "hits", "reuse_cost_gpu", "export", "preview", "reply", "notes")},
           ensure_ascii=False, indent=2))
 
 def demo():
     print("=== 1) Demande FR, hit cache, rendu réel ===")
     req = parse_request(
         "Bonjour, je veux une vidéo cadeau pour mon collier tennis zircons, "
-        "marque MaBoutique, prix 29,99 €, pour les étrennes",
+        "marque MaBoutique, prix 24,99 €, pour les étrennes",
         {"title": "Collier tennis", "plan": "campagne",
-         "photo": str(CACHE / "assets/exemple-produit/collier-tennis.webp"),
+         "photo": str(CACHE / "assets/collier-tennis.webp"),
          "subtitle": "Pour tes étrennes"})
     job = handle(req); show(job)
     print("\n=== 2) Approbation humaine -> livraison ===")
@@ -387,10 +538,13 @@ def main():
     a.add_argument("--lang", default=""); a.add_argument("--subtitle", default="")
     a.add_argument("--no-render", action="store_true")
     sub.add_parser("queue")
+    sub.add_parser("gaps")
     apv = sub.add_parser("approve"); apv.add_argument("job_id")
     sub.add_parser("demo")
     args = ap.parse_args()
     if args.cmd == "demo": demo()
+    elif args.cmd == "gaps":
+        print(json.dumps(gaps_report(), ensure_ascii=False, indent=2))
     elif args.cmd == "queue":
         if not QUEUE.exists(): print("file vide"); return
         for line in QUEUE.read_text(encoding="utf-8").splitlines():

@@ -4,8 +4,8 @@ Commandes:
   list                         catalogue 29 templates + clips
   search "bijou tennis"        trouve template cache (hit = coût GPU 0)
   personalize --template ecom-27-collier-tennis-eclat --brand MaBoutique \
-      --title "Collier tennis" --price "29,99 €" --old-price "34,99 €" \
-      --photo ../assets/exemple-produit/collier-tennis.webp \
+      --title "Collier tennis" --price "24,99 €" --old-price "34,99 €" \
+      --photo assets/collier-tennis.webp \
       --color "#7C2D4E" --out exports/demo.mp4
   preview exports/demo.mp4     frame JPG de contrôle
   ingest nouveau.mp4 --id mon-template --title "..." --prompt "..."
@@ -89,7 +89,7 @@ def main():
     p=sub.add_parser('personalize')
     p.add_argument('--template',default='ecom-27-collier-tennis-eclat'); p.add_argument('--input',default='')
     p.add_argument('--brand',default='MaBoutique'); p.add_argument('--title',default='Collier tennis')
-    p.add_argument('--price',default='29,99 €'); p.add_argument('--old-price',default='')
+    p.add_argument('--price',default='24,99 €'); p.add_argument('--old-price',default='')
     p.add_argument('--promo',default=''); p.add_argument('--color',default='#7C2D4E')
     p.add_argument('--photo',default=''); p.add_argument('--logo',default='')
     p.add_argument('--phone',default=''); p.add_argument('--whatsapp',default='')
@@ -100,6 +100,7 @@ def main():
     pv=sub.add_parser('preview'); pv.add_argument('mp4')
     ig=sub.add_parser('ingest'); ig.add_argument('mp4'); ig.add_argument('--id',required=False,default='')
     ig.add_argument('--title',default=''); ig.add_argument('--prompt',default='')
+    ig.add_argument('--keywords',default=''); ig.add_argument('--description',default='')
     sub.add_parser('stats')
     sh=sub.add_parser('share'); sh.add_argument('template'); sh.add_argument('--user',required=True)
     sh.add_argument('--consent',action='store_true'); sh.add_argument('--rights-attested',action='store_true')
@@ -126,7 +127,9 @@ def main():
         print(json.dumps(growth.stats(),ensure_ascii=False,indent=2))
     elif a.cmd=='ingest':
         rep=growth.record_use(a.mp4,parent_template=a.id,prompt=a.prompt,
-                              title=a.title,source='ingest')
+                              title=a.title,source='ingest',
+                              keywords=[k.strip() for k in a.keywords.split(',') if k.strip()],
+                              description=a.description)
         print(json.dumps({'growth':rep},ensure_ascii=False,indent=2))
     elif a.cmd=='share':
         print(json.dumps(share.share(a.template,a.user,consent=a.consent,

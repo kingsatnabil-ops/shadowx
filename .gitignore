@@ -4,3 +4,6 @@ jobs/
 previews/
 *.mp4
 share-consents.json
+data/misses.jsonl
+data/growth-events.jsonl
+*.bak-*

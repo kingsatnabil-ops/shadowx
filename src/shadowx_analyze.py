@@ -241,12 +241,12 @@ def recompose(analysis, out, brand="", price="", text="", fmt="9:16", color="whi
     return out
 
 def demo():
-    src = Path.home() / "workspace/hivernia/videos/bijoux-etrennes-2026-12-21/spot-bijoux-etrennes-20s.mp4"
+    src = Path("examples/demo.mp4")
     texts = ["Un cadeau qui fait plaisir ?", "Collier initiale 24,99 EUR",
              "Collier tennis 24,99 EUR", "Bracelet tennis 24,99 EUR",
              "2 bijoux livraison offerte HIVERNIA.COM"]
     t0 = time.time()
-    a = analyze(src, source="agent-hivernia", agent="demo", license_="own",
+    a = analyze(src, source="agent-example", agent="demo", license_="own",
                 texts=texts, title="bijoux etrennes spot", category="ecom-cadeau")
     print(json.dumps({k: a[k] for k in ("duration_s", "width", "height", "rhythm",
           "texts", "rights_status", "rights_class", "canonical_key")}, ensure_ascii=False))

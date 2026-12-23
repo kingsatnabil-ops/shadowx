@@ -1,0 +1,683 @@
+{
+  "brand": "ShadowX example",
+  "engine": "shadowx-example-index",
+  "slogan": "Calculé une fois, personnalisé pour toi.",
+  "templates_count": 24,
+  "clips_count": 0,
+  "templates": [
+    {
+      "id": "example-nature-01a",
+      "parent_template": "example-nature-01a",
+      "title_fr": "Nature 01a — plage au crépuscule rouge, vagues",
+      "category": "musique",
+      "duration_s": 8,
+      "format": "9:16",
+      "description_fr": "plage au crépuscule rouge, vagues",
+      "keywords": [
+        "01a",
+        "plage",
+        "crepuscule",
+        "rouge",
+        "vagues",
+        "musique",
+        "sans-personnage"
+      ],
+      "prompt_fr": "Plan nature sans personnage : plage au crépuscule rouge, vagues.",
+      "prompt_canonical": "plage au crépuscule rouge, vagues",
+      "tags": {
+        "scene": "plage",
+        "moment": "crepuscule",
+        "personnes": 0,
+        "mood": "romantique-calme",
+        "role_audio": "fond-musique"
+      }
+    },
+    {
+      "id": "example-nature-01b",
+      "parent_template": "example-nature-01b",
+      "title_fr": "Nature 01b — écume de vagues au crépuscule",
+      "category": "musique",
+      "duration_s": 8,
+      "format": "9:16",
+      "description_fr": "écume de vagues au crépuscule",
+      "keywords": [
+        "01b",
+        "ecume",
+        "vagues",
+        "crepuscule",
+        "plage",
+        "musique",
+        "sans-personnage"
+      ],
+      "prompt_fr": "Plan nature sans personnage : écume de vagues au crépuscule.",
+      "prompt_canonical": "écume de vagues au crépuscule",
+      "tags": {
+        "scene": "plage",
+        "moment": "crepuscule",
+        "personnes": 0,
+        "mood": "romantique-calme",
+        "role_audio": "fond-musique"
+      }
+    },
+    {
+      "id": "example-nature-02a",
+      "parent_template": "example-nature-02a",
+      "title_fr": "Nature 02a — terrasse resort la nuit, bougies",
+      "category": "musique",
+      "duration_s": 8,
+      "format": "9:16",
+      "description_fr": "terrasse resort la nuit, bougies",
+      "keywords": [
+        "02a",
+        "terrasse",
+        "resort",
+        "nuit",
+        "bougies",
+        "cafe",
+        "musique",
+        "sans-personnage"
+      ],
+      "prompt_fr": "Plan nature sans personnage : terrasse resort la nuit, bougies.",
+      "prompt_canonical": "terrasse resort la nuit, bougies",
+      "tags": {
+        "scene": "terrasse-cafe",
+        "moment": "nuit",
+        "personnes": 0,
+        "mood": "romantique-calme",
+        "role_audio": "fond-musique"
+      }
+    },
+    {
+      "id": "example-nature-02b",
+      "parent_template": "example-nature-02b",
+      "title_fr": "Nature 02b — balustrade et marina floue la nuit",
+      "category": "musique",
+      "duration_s": 8,
+      "format": "9:16",
+      "description_fr": "balustrade et marina floue la nuit",
+      "keywords": [
+        "02b",
+        "balustrade",
+        "marina",
+        "floue",
+        "nuit",
+        "port",
+        "musique",
+        "sans-personnage"
+      ],
+      "prompt_fr": "Plan nature sans personnage : balustrade et marina floue la nuit.",
+      "prompt_canonical": "balustrade et marina floue la nuit",
+      "tags": {
+        "scene": "marina-port",
+        "moment": "nuit",
+        "personnes": 0,
+        "mood": "romantique-calme",
+        "role_audio": "fond-musique"
+      }
+    },
+    {
+      "id": "example-nature-03a",
+      "parent_template": "example-nature-03a",
+      "title_fr": "Nature 03a — jetée vide au coucher de soleil",
+      "category": "musique",
+      "duration_s": 8,
+      "format": "9:16",
+      "description_fr": "jetée vide au coucher de soleil",
+      "keywords": [
+        "03a",
+        "jetee",
+        "vide",
+        "coucher",
+        "soleil",
+        "marina",
+        "port",
+        "crepuscule",
+        "musique",
+        "sans-personnage"
+      ],
+      "prompt_fr": "Plan nature sans personnage : jetée vide au coucher de soleil.",
+      "prompt_canonical": "jetée vide au coucher de soleil",
+      "tags": {
+        "scene": "marina-port",
+        "moment": "crepuscule",
+        "personnes": 0,
+        "mood": "romantique-calme",
+        "role_audio": "fond-musique"
+      }
+    },
+    {
+      "id": "example-nature-03b",
+      "parent_template": "example-nature-03b",
+      "title_fr": "Nature 03b — palmiers sur la plage au crépuscule",
+      "category": "musique",
+      "duration_s": 8,
+      "format": "9:16",
+      "description_fr": "palmiers sur la plage au crépuscule",
+      "keywords": [
+        "03b",
+        "palmiers",
+        "plage",
+        "crepuscule",
+        "musique",
+        "sans-personnage"
+      ],
+      "prompt_fr": "Plan nature sans personnage : palmiers sur la plage au crépuscule.",
+      "prompt_canonical": "palmiers sur la plage au crépuscule",
+      "tags": {
+        "scene": "plage",
+        "moment": "crepuscule",
+        "personnes": 0,
+        "mood": "romantique-calme",
+        "role_audio": "fond-musique"
+      }
+    },
+    {
+      "id": "example-nature-04a",
+      "parent_template": "example-nature-04a",
+      "title_fr": "Nature 04a — chaises longues vides, plage la nuit",
+      "category": "musique",
+      "duration_s": 8,
+      "format": "9:16",
+      "description_fr": "chaises longues vides, plage la nuit",
+      "keywords": [
+        "04a",
+        "chaises",
+        "longues",
+        "vides",
+        "plage",
+        "nuit",
+        "musique",
+        "sans-personnage"
+      ],
+      "prompt_fr": "Plan nature sans personnage : chaises longues vides, plage la nuit.",
+      "prompt_canonical": "chaises longues vides, plage la nuit",
+      "tags": {
+        "scene": "plage",
+        "moment": "nuit",
+        "personnes": 0,
+        "mood": "romantique-calme",
+        "role_audio": "fond-musique"
+      }
+    },
+    {
+      "id": "example-nature-04b",
+      "parent_template": "example-nature-04b",
+      "title_fr": "Nature 04b — bougies rouges au bord de l'eau",
+      "category": "musique",
+      "duration_s": 8,
+      "format": "9:16",
+      "description_fr": "bougies rouges au bord de l'eau",
+      "keywords": [
+        "04b",
+        "bougies",
+        "rouges",
+        "bord",
+        "eau",
+        "mer",
+        "nuit",
+        "musique",
+        "sans-personnage"
+      ],
+      "prompt_fr": "Plan nature sans personnage : bougies rouges au bord de l'eau.",
+      "prompt_canonical": "bougies rouges au bord de l'eau",
+      "tags": {
+        "scene": "mer",
+        "moment": "nuit",
+        "personnes": 0,
+        "mood": "romantique-calme",
+        "role_audio": "fond-musique"
+      }
+    },
+    {
+      "id": "example-nature-05a",
+      "parent_template": "example-nature-05a",
+      "title_fr": "Nature 05a — phare côtier au crépuscule",
+      "category": "musique",
+      "duration_s": 8,
+      "format": "9:16",
+      "description_fr": "phare côtier au crépuscule",
+      "keywords": [
+        "05a",
+        "phare",
+        "cotier",
+        "crepuscule",
+        "musique",
+        "sans-personnage"
+      ],
+      "prompt_fr": "Plan nature sans personnage : phare côtier au crépuscule.",
+      "prompt_canonical": "phare côtier au crépuscule",
+      "tags": {
+        "scene": "phare",
+        "moment": "crepuscule",
+        "personnes": 0,
+        "mood": "romantique-calme",
+        "role_audio": "fond-musique"
+      }
+    },
+    {
+      "id": "example-nature-05b",
+      "parent_template": "example-nature-05b",
+      "title_fr": "Nature 05b — ruelle de vieille ville, lanternes",
+      "category": "musique",
+      "duration_s": 8,
+      "format": "9:16",
+      "description_fr": "ruelle de vieille ville, lanternes",
+      "keywords": [
+        "05b",
+        "ruelle",
+        "vieille",
+        "ville",
+        "lanternes",
+        "nuit",
+        "musique",
+        "sans-personnage"
+      ],
+      "prompt_fr": "Plan nature sans personnage : ruelle de vieille ville, lanternes.",
+      "prompt_canonical": "ruelle de vieille ville, lanternes",
+      "tags": {
+        "scene": "vieille-ville",
+        "moment": "nuit",
+        "personnes": 0,
+        "mood": "romantique-calme",
+        "role_audio": "fond-musique"
+      }
+    },
+    {
+      "id": "example-nature-06a",
+      "parent_template": "example-nature-06a",
+      "title_fr": "Nature 06a — promenade du bord de mer la nuit",
+      "category": "musique",
+      "duration_s": 8,
+      "format": "9:16",
+      "description_fr": "promenade du bord de mer la nuit",
+      "keywords": [
+        "06a",
+        "promenade",
+        "bord",
+        "mer",
+        "nuit",
+        "musique",
+        "sans-personnage"
+      ],
+      "prompt_fr": "Plan nature sans personnage : promenade du bord de mer la nuit.",
+      "prompt_canonical": "promenade du bord de mer la nuit",
+      "tags": {
+        "scene": "mer",
+        "moment": "nuit",
+        "personnes": 0,
+        "mood": "romantique-calme",
+        "role_audio": "fond-musique"
+      }
+    },
+    {
+      "id": "example-nature-06b",
+      "parent_template": "example-nature-06b",
+      "title_fr": "Nature 06b — bateau de pêche amarré, reflets du port",
+      "category": "musique",
+      "duration_s": 8,
+      "format": "9:16",
+      "description_fr": "bateau de pêche amarré, reflets du port",
+      "keywords": [
+        "06b",
+        "bateau",
+        "peche",
+        "amarre",
+        "reflets",
+        "port",
+        "marina",
+        "musique",
+        "sans-personnage"
+      ],
+      "prompt_fr": "Plan nature sans personnage : bateau de pêche amarré, reflets du port.",
+      "prompt_canonical": "bateau de pêche amarré, reflets du port",
+      "tags": {
+        "scene": "marina-port",
+        "moment": null,
+        "personnes": 0,
+        "mood": "romantique-calme",
+        "role_audio": "fond-musique"
+      }
+    },
+    {
+      "id": "example-nature-07a",
+      "parent_template": "example-nature-07a",
+      "title_fr": "Nature 07a — café du bord de mer vide, guirlandes",
+      "category": "musique",
+      "duration_s": 8,
+      "format": "9:16",
+      "description_fr": "café du bord de mer vide, guirlandes",
+      "keywords": [
+        "07a",
+        "cafe",
+        "bord",
+        "mer",
+        "vide",
+        "guirlandes",
+        "terrasse",
+        "nuit",
+        "musique",
+        "sans-personnage"
+      ],
+      "prompt_fr": "Plan nature sans personnage : café du bord de mer vide, guirlandes.",
+      "prompt_canonical": "café du bord de mer vide, guirlandes",
+      "tags": {
+        "scene": "terrasse-cafe",
+        "moment": "nuit",
+        "personnes": 0,
+        "mood": "romantique-calme",
+        "role_audio": "fond-musique"
+      }
+    },
+    {
+      "id": "example-nature-07b",
+      "parent_template": "example-nature-07b",
+      "title_fr": "Nature 07b — piscine resort la nuit, reflets",
+      "category": "musique",
+      "duration_s": 8,
+      "format": "9:16",
+      "description_fr": "piscine resort la nuit, reflets",
+      "keywords": [
+        "07b",
+        "piscine",
+        "resort",
+        "nuit",
+        "reflets",
+        "musique",
+        "sans-personnage"
+      ],
+      "prompt_fr": "Plan nature sans personnage : piscine resort la nuit, reflets.",
+      "prompt_canonical": "piscine resort la nuit, reflets",
+      "tags": {
+        "scene": "piscine",
+        "moment": "nuit",
+        "personnes": 0,
+        "mood": "romantique-calme",
+        "role_audio": "fond-musique"
+      }
+    },
+    {
+      "id": "example-nature-08a",
+      "parent_template": "example-nature-08a",
+      "title_fr": "Nature 08a — médina vide, lanternes",
+      "category": "musique",
+      "duration_s": 8,
+      "format": "9:16",
+      "description_fr": "médina vide, lanternes",
+      "keywords": [
+        "08a",
+        "medina",
+        "vide",
+        "lanternes",
+        "vieille",
+        "ville",
+        "nuit",
+        "musique",
+        "sans-personnage"
+      ],
+      "prompt_fr": "Plan nature sans personnage : médina vide, lanternes.",
+      "prompt_canonical": "médina vide, lanternes",
+      "tags": {
+        "scene": "vieille-ville",
+        "moment": "nuit",
+        "personnes": 0,
+        "mood": "romantique-calme",
+        "role_audio": "fond-musique"
+      }
+    },
+    {
+      "id": "example-nature-08b",
+      "parent_template": "example-nature-08b",
+      "title_fr": "Nature 08b — marina et yachts la nuit",
+      "category": "musique",
+      "duration_s": 8,
+      "format": "9:16",
+      "description_fr": "marina et yachts la nuit",
+      "keywords": [
+        "08b",
+        "marina",
+        "yachts",
+        "nuit",
+        "port",
+        "musique",
+        "sans-personnage"
+      ],
+      "prompt_fr": "Plan nature sans personnage : marina et yachts la nuit.",
+      "prompt_canonical": "marina et yachts la nuit",
+      "tags": {
+        "scene": "marina-port",
+        "moment": "nuit",
+        "personnes": 0,
+        "mood": "romantique-calme",
+        "role_audio": "fond-musique"
+      }
+    },
+    {
+      "id": "example-nature-09a",
+      "parent_template": "example-nature-09a",
+      "title_fr": "Nature 09a — rochers au bord de l'eau au crépuscule",
+      "category": "musique",
+      "duration_s": 8,
+      "format": "9:16",
+      "description_fr": "rochers au bord de l'eau au crépuscule",
+      "keywords": [
+        "09a",
+        "rochers",
+        "bord",
+        "eau",
+        "crepuscule",
+        "falaises",
+        "musique",
+        "sans-personnage"
+      ],
+      "prompt_fr": "Plan nature sans personnage : rochers au bord de l'eau au crépuscule.",
+      "prompt_canonical": "rochers au bord de l'eau au crépuscule",
+      "tags": {
+        "scene": "falaises",
+        "moment": "crepuscule",
+        "personnes": 0,
+        "mood": "romantique-calme",
+        "role_audio": "fond-musique"
+      }
+    },
+    {
+      "id": "example-nature-09b",
+      "parent_template": "example-nature-09b",
+      "title_fr": "Nature 09b — falaises et vagues, plan large",
+      "category": "musique",
+      "duration_s": 8,
+      "format": "9:16",
+      "description_fr": "falaises et vagues, plan large",
+      "keywords": [
+        "09b",
+        "falaises",
+        "vagues",
+        "plan",
+        "large",
+        "musique",
+        "sans-personnage"
+      ],
+      "prompt_fr": "Plan nature sans personnage : falaises et vagues, plan large.",
+      "prompt_canonical": "falaises et vagues, plan large",
+      "tags": {
+        "scene": "falaises",
+        "moment": null,
+        "personnes": 0,
+        "mood": "romantique-calme",
+        "role_audio": "fond-musique"
+      }
+    },
+    {
+      "id": "example-nature-10a",
+      "parent_template": "example-nature-10a",
+      "title_fr": "Nature 10a — fontaine de place historique, lanternes",
+      "category": "musique",
+      "duration_s": 8,
+      "format": "9:16",
+      "description_fr": "fontaine de place historique, lanternes",
+      "keywords": [
+        "10a",
+        "fontaine",
+        "place",
+        "historique",
+        "lanternes",
+        "nuit",
+        "musique",
+        "sans-personnage"
+      ],
+      "prompt_fr": "Plan nature sans personnage : fontaine de place historique, lanternes.",
+      "prompt_canonical": "fontaine de place historique, lanternes",
+      "tags": {
+        "scene": "place-historique",
+        "moment": "nuit",
+        "personnes": 0,
+        "mood": "romantique-calme",
+        "role_audio": "fond-musique"
+      }
+    },
+    {
+      "id": "example-nature-10b",
+      "parent_template": "example-nature-10b",
+      "title_fr": "Nature 10b — plage vide à l'aube",
+      "category": "musique",
+      "duration_s": 8,
+      "format": "9:16",
+      "description_fr": "plage vide à l'aube",
+      "keywords": [
+        "10b",
+        "plage",
+        "vide",
+        "aube",
+        "musique",
+        "sans-personnage"
+      ],
+      "prompt_fr": "Plan nature sans personnage : plage vide à l'aube.",
+      "prompt_canonical": "plage vide à l'aube",
+      "tags": {
+        "scene": "plage",
+        "moment": "aube",
+        "personnes": 0,
+        "mood": "romantique-calme",
+        "role_audio": "fond-musique"
+      }
+    },
+    {
+      "id": "ecom-27-collier-tennis-eclat",
+      "parent_template": "",
+      "title_fr": "Collier tennis éclat",
+      "category": "e-commerce",
+      "duration_s": 5,
+      "format": "9:16",
+      "keywords": [
+        "collier",
+        "tennis",
+        "bijou",
+        "bracelet",
+        "promo",
+        "soldes",
+        "pyjama",
+        "unboxing",
+        "produit",
+        "boutique",
+        "eclat",
+        "studio",
+        "commerce"
+      ],
+      "prompt_fr": "Collier tennis éclat",
+      "prompt_canonical": "Collier tennis éclat",
+      "tags": {
+        "scene": "produit-studio",
+        "moment": null,
+        "personnes": null,
+        "mood": "commercial",
+        "role_audio": "voix-off-produit"
+      }
+    },
+    {
+      "id": "ecom-produit-zoom",
+      "parent_template": "",
+      "title_fr": "Produit en zoom fond propre",
+      "category": "e-commerce",
+      "duration_s": 5,
+      "format": "9:16",
+      "keywords": [
+        "produit",
+        "zoom",
+        "parfum",
+        "montre",
+        "chaussure",
+        "sac",
+        "unboxing",
+        "fond",
+        "propre",
+        "studio",
+        "commerce"
+      ],
+      "prompt_fr": "Produit en zoom fond propre",
+      "prompt_canonical": "Produit en zoom fond propre",
+      "tags": {
+        "scene": "produit-studio",
+        "moment": null,
+        "personnes": null,
+        "mood": "commercial",
+        "role_audio": "voix-off-produit"
+      }
+    },
+    {
+      "id": "enfant-ballon",
+      "parent_template": "",
+      "title_fr": "Enfant et ballon au parc",
+      "category": "enfant",
+      "duration_s": 5,
+      "format": "9:16",
+      "keywords": [
+        "enfant",
+        "ballon",
+        "parc",
+        "histoire",
+        "comptine",
+        "dessin",
+        "anime"
+      ],
+      "prompt_fr": "Enfant et ballon au parc",
+      "prompt_canonical": "Enfant et ballon au parc",
+      "tags": {
+        "scene": "parc",
+        "moment": null,
+        "personnes": 1,
+        "mood": "joyeux",
+        "role_audio": "dialogue-enfants"
+      }
+    },
+    {
+      "id": "methode-plan-scene",
+      "parent_template": "",
+      "title_fr": "Méthode plan de scène",
+      "category": "methode-prompt",
+      "duration_s": 5,
+      "format": "9:16",
+      "keywords": [
+        "methode",
+        "prompt",
+        "scene",
+        "plan",
+        "storyboard",
+        "previz",
+        "diagnostic",
+        "references",
+        "tutoriel",
+        "etapes"
+      ],
+      "prompt_fr": "Méthode plan de scène",
+      "prompt_canonical": "Méthode plan de scène",
+      "tags": {
+        "scene": "methode",
+        "moment": null,
+        "personnes": null,
+        "mood": "neutre",
+        "role_audio": "aucun"
+      }
+    }
+  ],
+  "clips": [],
+  "note": "Index d'exemple synthétique : aucun clip, aucune donnée privée. Remplacez par votre index local."
+}

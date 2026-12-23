@@ -410,7 +410,7 @@ def register_generation(query, clip_path, title="", category="generation",
 
 LEAK_PATTERNS = [r"[\w.+-]+@[\w-]+\.[\w.]+", r"https?://",
                  r"\+\d{2}[\s.]\d(?:[\s.]\d{2}){4}", r"/home/", r"clips/", r"\.mp4"]
-BRAND_WORDS = {"hivernia", "leo", "lila", "bedroom", "shonen", "maboutique"}
+BRAND_WORDS = {"maboutique", "examplebrand"}
 
 def clean_text(s):
     words = [w for w in norm(s).split() if w not in BRAND_WORDS]

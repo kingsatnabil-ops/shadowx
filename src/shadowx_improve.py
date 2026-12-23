@@ -316,12 +316,12 @@ def agents_stats():
             "note": "chaque agent alimente le même fichier mère, droits vérifiés"}
 
 def demo():
-    src = Path.home() / "workspace/hivernia/videos/bijoux-etrennes-2026-12-21/spot-bijoux-etrennes-20s.mp4"
+    src = Path("examples/demo.mp4")
     texts = ["Un cadeau qui fait plaisir ?", "Collier initiale 24,99 EUR",
              "Collier tennis 24,99 EUR", "Bracelet tennis 24,99 EUR",
              "2 bijoux livraison offerte"]
     t0 = time.time()
-    a = analyze2(src, source="agent-hivernia", agent="demo-v3", license_="own",
+    a = analyze2(src, source="agent-example", agent="demo-v3", license_="own",
                  texts=texts, title="bijoux etrennes spot", category="ecom-cadeau")
     print("analyse v2:", json.dumps({"segments": a["rhythm"], "quality": a["quality"],
           "silences": a["silences"],

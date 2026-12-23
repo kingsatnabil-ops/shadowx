@@ -48,3 +48,39 @@ See `docs/FICHIER-MERE.md`.
 
 ## v3 — améliorations
 Analyse adaptative, recomposition loudnorm, hit droits-aware, révocation propagée, audit fichier mère, stats multi-agents : voir `docs/AMELIORATIONS-V3.md`. Tests : `python3 -m unittest discover -s tests -v` (CI GitHub Actions incluse, rien publié sans feu vert).
+
+## Measured results — 2026-12-23
+
+Intent routing, hard clip tags and a miss journal were added after a real
+failure: a nature/music request was asked for a brand and price before the
+cache was even searched. Search now happens before questions; brand/price
+are only required for e-commerce intent.
+
+Measured on the author's local cache (90 templates / 85 clips, private data
+not in this repo):
+
+- Routing bench, 40 labelled requests (10 per intent): **40/40 correct bucket**
+- Nature/music requests asked for brand/price: **0**
+- Classification + search p95: **10.8 ms** (median 9.6 ms)
+- Precision@5: **0.839** on 39 labelled queries; hit@5: 39/39
+- Cache hit for "beach at sunset for a slow jam, no people": **0.08 s**
+- Demo video assembled from cached clips only: 15 s, produced in **70.8 s**
+  of local CPU encoding, **0 GPU, 0 generation credits**
+- Test suite: **27/27 passing**
+
+The bench also runs on the synthetic example index shipped in
+`data/index.json` (no clips, no private data):
+`python3 src/bench_shadowx.py`
+
+Honest limits: routing and tags are lexical (no LLM, no embeddings); reuse
+only works for what the cache already contains; no external production user
+yet — the bench is author-written, not customer traffic.
+
+## v4 — intent routing, hard tags, miss journal (2026-12-23)
+- `src/shadowx_manager.py`: intent routing (musique_nature / enfants /
+  methode / ecommerce / autre), search before questions, `gaps` report.
+- `src/shadowx_tags.py`: hard tags per clip (scene / moment / personnes /
+  mood / role_audio); "sans personnage" and requested moment are hard filters.
+- `src/bench_shadowx.py`: 40-request labelled bench.
+- Misses are journalised (`data/misses.jsonl`, git-ignored): frequent gaps
+  become the next templates to generate once, then reuse at GPU cost 0.
