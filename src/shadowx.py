@@ -5,7 +5,7 @@ Commandes:
   search "bijou tennis"        trouve template cache (hit = coût GPU 0)
   personalize --template ecom-27-collier-tennis-eclat --brand MaBoutique \
       --title "Collier tennis" --price "24,99 €" --old-price "34,99 €" \
-      --photo assets/collier-tennis.webp \
+      --photo photo-produit.webp \
       --color "#7C2D4E" --out exports/demo.mp4
   preview exports/demo.mp4     frame JPG de contrôle
   ingest nouveau.mp4 --id mon-template --title "..." --prompt "..."

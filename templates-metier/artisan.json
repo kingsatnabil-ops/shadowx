@@ -1,0 +1,143 @@
+{
+ "id": "metier-artisan",
+ "vertical": "artisan",
+ "label_fr": "Artisan",
+ "label_ar": "حرفي",
+ "subject_tags": [
+  "artisan",
+  "atelier",
+  "creation",
+  "produit"
+ ],
+ "categories_cache": [
+  "e-commerce",
+  "services"
+ ],
+ "slots": [
+  "brand",
+  "product",
+  "price",
+  "benefit",
+  "cta"
+ ],
+ "regles_qc": [
+  "1 couche texte",
+  "zones sures marginV320/marginR140",
+  "prix sur scene produit uniquement",
+  "fin >=3.5s marque+CTA seule",
+  "manifeste droits bloquant",
+  "auto-learn applique"
+ ],
+ "defaults": {
+  "fr": {
+   "brand": "Atelier Nour",
+   "product": "Lampe en cuivre",
+   "price": "449 DH",
+   "benefit": "Fait main, pièce par pièce",
+   "cta": "Commandez la vôtre"
+  },
+  "ar": {
+   "brand": "ورشة النور",
+   "product": "مصباح نحاسي",
+   "price": "449 درهم",
+   "benefit": "صناعة يدوية قطعة قطعة",
+   "cta": "اطلبوا قطعتكم"
+  }
+ },
+ "scenes": {
+  "fr": [
+   {
+    "role": "hook",
+    "visual_tags": [
+     "atelier",
+     "artisan"
+    ],
+    "text": "{brand}",
+    "voice": "Bienvenue chez {brand}."
+   },
+   {
+    "role": "benefice",
+    "visual_tags": [
+     "creation",
+     "atelier"
+    ],
+    "text": "{benefit}",
+    "voice": "{benefit}."
+   },
+   {
+    "role": "prix",
+    "visual_tags": [
+     "produit",
+     "creation"
+    ],
+    "text": "{product} — {price}",
+    "voice": "{product}, {price}."
+   },
+   {
+    "role": "preuve",
+    "visual_tags": [
+     "artisan",
+     "creation"
+    ],
+    "text": "Savoir-faire local, finition soignée",
+    "voice": "Savoir-faire local, finition soignée."
+   },
+   {
+    "role": "fin",
+    "visual_tags": [
+     "atelier",
+     "artisan"
+    ],
+    "text": "{brand}\n{cta}",
+    "voice": "{brand}. {cta}."
+   }
+  ],
+  "ar": [
+   {
+    "role": "hook",
+    "visual_tags": [
+     "atelier",
+     "artisan"
+    ],
+    "text": "{brand}",
+    "voice": "مرحبًا بكم في {brand}."
+   },
+   {
+    "role": "benefice",
+    "visual_tags": [
+     "creation",
+     "atelier"
+    ],
+    "text": "{benefit}",
+    "voice": "{benefit}."
+   },
+   {
+    "role": "prix",
+    "visual_tags": [
+     "produit",
+     "creation"
+    ],
+    "text": "{product} — {price}",
+    "voice": "{product}، {price}."
+   },
+   {
+    "role": "preuve",
+    "visual_tags": [
+     "artisan",
+     "creation"
+    ],
+    "text": "خبرة محلية وتشطيب متقن",
+    "voice": "خبرة محلية وتشطيب متقن."
+   },
+   {
+    "role": "fin",
+    "visual_tags": [
+     "atelier",
+     "artisan"
+    ],
+    "text": "{brand}\n{cta}",
+    "voice": "{brand}. {cta}."
+   }
+  ]
+ }
+}

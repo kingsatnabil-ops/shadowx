@@ -236,6 +236,7 @@ def recompose(analysis, out, brand="", price="", text="", fmt="9:16", color="whi
     if analysis["has_audio"]:
         cmd += ["-map", f"{n}:a", "-c:a", "aac", "-b:a", "160k", "-shortest"]
     cmd += ["-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+            "-x264-params", "subme=1",  # rendu rapide, voir RENDU-RAPIDE.md
             "-pix_fmt", "yuv420p", str(out)]
     run(cmd)
     return out
@@ -246,7 +247,7 @@ def demo():
              "Collier tennis 24,99 EUR", "Bracelet tennis 24,99 EUR",
              "2 bijoux livraison offerte HIVERNIA.COM"]
     t0 = time.time()
-    a = analyze(src, source="agent-example", agent="demo", license_="own",
+    a = analyze(src, source="agent-demo", agent="demo", license_="own",
                 texts=texts, title="bijoux etrennes spot", category="ecom-cadeau")
     print(json.dumps({k: a[k] for k in ("duration_s", "width", "height", "rhythm",
           "texts", "rights_status", "rights_class", "canonical_key")}, ensure_ascii=False))

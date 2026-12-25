@@ -84,3 +84,39 @@ yet — the bench is author-written, not customer traffic.
 - `src/bench_shadowx.py`: 40-request labelled bench.
 - Misses are journalised (`data/misses.jsonl`, git-ignored): frequent gaps
   become the next templates to generate once, then reuse at GPU cost 0.
+
+## Mise à jour 2026-12-25 — code complet, gratuit, aucune vente
+
+Le code à jour est à la **racine** du dépôt (les copies `src/` des anciens
+modules sont synchronisées). Nouveautés depuis le 23 décembre :
+
+- Interface locale 1 clic : `python3 ui/shadowx_ui.py` puis
+  http://127.0.0.1:8765/ (personnalisation logo/prix/photo, mode
+  Boutique PRO avec porte QC visuel ≥ 70/100, sinon pas de livraison).
+- Recherche sémantique locale FR/AR/EN (`shadowx_semantic.py`) :
+  précision@1 mesurée 98,5 % sur 84 requêtes étiquetées, rejet honnête
+  hors catalogue.
+- Rendu plus rapide (`shadowx_render.py`) : miss froid −18,8 % mesuré,
+  re-rendu identique ≈ 0,31 s, hit cache 0,005–0,042 s mesuré localement.
+- Templates métier FR/AR (`shadowx_metier.py`, `templates-metier/`) :
+  café, boutique, immobilier, salon, artisan ; boutique v4
+  (`shadowx_boutique_v4.py`, QC visuel 89/100 sur la démo interne).
+- QC bloquant + auto-learn (`shadowx_qc.py`, `shadowx_learn.py`,
+  `data/learned-rules.json` : 25 règles apprises, privé par défaut).
+- Voix Edge FR/AR/EN optionnelle + sous-titres mot à mot
+  (`shadowx_voice.py`) ; timeline/keyframes/manifeste droits
+  (`shadowx_timeline.py`) ; vrai QR code (segno BSD vendoré).
+- Installation : `./install.sh --check` puis `./install.sh`
+  (Windows : `install.bat`). Guide : `README-TESTEURS.md`.
+
+Honnêteté : **code seulement** dans ce dépôt — aucun clip, aucune photo
+produit, aucune donnée personnelle, aucun secret. Le cache local de
+référence (120 templates / 103 clips au 24 décembre 2026) n'est pas
+inclus ; un clone démarre avec l'index d'exemple synthétique. Les SFX
+WAV ne sont pas inclus (catalogue + licence MIT dans
+`assets/sfx-contentskills/`, attributions dans `THIRD_PARTY.md`).
+**0 utilisateur externe vérifié au 25 décembre 2026** : premiers
+testeurs recherchés, retours via les issues GitHub. Suite complète
+`python3 tests/run_all.py` : une partie exige le cache/photos/SFX
+locaux (147/164 sur clone propre le 25 décembre 2026) ; la CI lance la
+compilation complète + les 27 tests autonomes.

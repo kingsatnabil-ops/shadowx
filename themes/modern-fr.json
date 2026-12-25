@@ -1,0 +1,12 @@
+{
+ "id": "modern-fr",
+ "lang": "fr",
+ "rtl": false,
+ "font": "DejaVu Sans",
+ "primary": "&H00FFFFFF",
+ "back": "&H80000000",
+ "accent": "&H0040C8FF",
+ "caption_style": "boxed",
+ "transition": "whoosh",
+ "source": "adapté de ContentSkills (MIT)"
+}

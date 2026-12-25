@@ -9,8 +9,8 @@ Le client écrit en langage naturel (FR ou AR) ; le gestionnaire :
   3. personnalise photo / prix / logo / texte / couleur sans régénérer ;
   4. produit aperçu JPG + export MP4 vérifié ffprobe ;
   5. met le job en file, répond au client en FR ou AR ;
-  6. applique les règles prix Build : aperçu 0 € (1 vidéo), Campagne
-     29 € HT / 8, Catalogue 79 € HT/mois / 40, Multi-marques 149 € HT/mois / 120.
+  6. quotas gratuits locaux (aucune vente, aucun paiement) :
+     aperçu 1 vidéo, campagne 8, catalogue 40, multi-marques 120.
 
 Garde-fous durs : aucun paiement automatique, aucune publication automatique,
 aucun achat de crédits. L'export final n'est « livré » qu'après approbation
@@ -19,13 +19,13 @@ allégation médicale, « or massif / diamant » non prouvé) partent en revue
 humaine sans rendu.
 
 Honnêteté technique : ce gestionnaire est local et déterministe (règles +
-scoring lexical sur le catalogue), pas un LLM branché. Il peut être piloté
+recherche sémantique locale TF-IDF + concepts FR/AR/EN, shadowx_semantic.py), pas un LLM branché. Il peut être piloté
 par un LLM (Muse) qui lui passe des demandes structurées ; seul, il ne
 comprend que ce que ses règles couvrent et demande le reste au client.
 
 Commandes :
   ask "Je veux une vidéo pour mon collier tennis à 24,99 €, marque MaBoutique" \
-      --photo assets/collier-tennis.webp --plan campagne
+      --photo photo-produit.webp --plan campagne
   ask --json demande.json
   queue                 liste les jobs et leur statut
   approve <job_id>      approbation humaine -> livraison (jamais de publication)
@@ -36,6 +36,7 @@ from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import shadowx_semantic as sem_mod
 import shadowx_tags as tags_mod
 
 HERE = Path(__file__).resolve().parent
@@ -50,9 +51,9 @@ LEDGER = JOBS_DIR / "ledger.json"
 
 PLANS = {
     "apercu":    {"label_fr": "Aperçu",       "label_ar": "معاينة",        "price_eur_ht": 0,   "videos": 1,   "period": "une fois"},
-    "campagne":  {"label_fr": "Campagne",     "label_ar": "حملة",          "price_eur_ht": 29,  "videos": 8,   "period": "one-shot"},
-    "catalogue": {"label_fr": "Catalogue",    "label_ar": "كتالوج",        "price_eur_ht": 79,  "videos": 40,  "period": "par mois"},
-    "multi":     {"label_fr": "Multi-marques","label_ar": "علامات متعددة","price_eur_ht": 149, "videos": 120, "period": "par mois"},
+    "campagne":  {"label_fr": "Campagne",     "label_ar": "حملة",          "price_eur_ht": 0,  "videos": 8,   "period": "one-shot"},
+    "catalogue": {"label_fr": "Catalogue",    "label_ar": "كتالوج",        "price_eur_ht": 0,  "videos": 40,  "period": "par mois"},
+    "multi":     {"label_fr": "Multi-marques","label_ar": "علامات متعددة","price_eur_ht": 0, "videos": 120, "period": "par mois"},
 }
 # Ordre de montée en gamme quand le quota est dépassé.
 PLAN_ORDER = ["apercu", "campagne", "catalogue", "multi"]
@@ -167,22 +168,45 @@ def template_label(t):
         return f"Nature {m.group(1)} — {desc} (sans personnage)"
     return t.get("title_fr", t["id"])
 
-def score_templates(req, idx):
-    qt = set(tokens(req["text"] + " " + req.get("title", "")))
+HIT_THRESHOLD = sem_mod.HIT_THRESHOLD  # score sémantique 0-100 minimal (hit)
+
+def score_templates_detailed(req, idx):
+    """Choix template par recherche sémantique locale (shadowx_semantic :
+    TF-IDF + concepts FR/AR/EN + char n-grams, aucun coût/API), complétée
+    par les filtres durs existants (tags personnes/moment, filet lexical
+    « sans personnage ») et un ajustement d'intention/rôle audio borné.
+
+    Invariant honnêteté : score >= HIT_THRESHOLD <=> clip accepté comme
+    pertinent. Un template rejeté sémantiquement (couverture insuffisante,
+    générique seul…) est plafonné sous le seuil, l'ajustement d'intention
+    ne peut pas le faire passer : pas de clip générique trompeur.
+    Retourne [{template, score, cosine, coverage, matched, missing,
+    accepted, reason}] trié par score décroissant."""
     cons = tags_mod.constraints_from_query(req["text"])
-    scored = []
-    for t in idx["templates"]:
-        # Filtres durs Build : tag connu incompatible = exclu (personnes/moment).
-        if not tags_mod.compatible(t.get("tags"), cons):
-            scored.append((-1, t)); continue
-        kw = set(tokens(" ".join(t.get("keywords", []))))
-        title_t = set(tokens(t.get("title_fr", "") + " " + t.get("title_ar", "") +
-                             " " + t.get("description_fr", "") + " " + template_label(t)))
-        id_t = set(tokens((t["id"] + " " + (t.get("parent_template") or "")).replace("-", " ")))
-        prompt_t = set(tokens(t.get("prompt_fr", "") + " " + t.get("prompt_canonical", "")))
-        score = 3 * len(qt & kw) + 2 * len(qt & title_t) + 2 * len(qt & id_t) + len(qt & prompt_t)
-        # Cohérence intention/catégorie
-        intent = req.get("intent", "ecommerce")
+    intent = req.get("intent", "ecommerce")
+    # Marque et prix ne sont pas du contenu visuel : les retirer de la
+    # requête sémantique (un nom de marque inconnu du catalogue ne doit
+    # pas faire rejeter un clip pertinent, ex. « unboxing, marque TestShop »).
+    query_text = req["text"]
+    if req.get("brand"):
+        query_text = re.sub(re.escape(req["brand"]), " ", query_text, flags=re.I)
+    query_text = re.sub(r"\d+(?:[.,]\d+)?\s*(?:€|eur)?", " ", query_text)
+    detailed = []
+    for r in sem_mod.search(idx, query_text, req.get("title", "")):
+        t = r["template"]
+        score, accepted, reason = r["score"], r["accepted"], r["reason"]
+        # Filtres durs Build : tag connu incompatible = exclu.
+        blob = norm(t.get("title_fr", "") + " " + t.get("prompt_fr", ""))
+        if not tags_mod.compatible(t.get("tags"), cons) or (
+                cons.get("personnes") == 0
+                and (t.get("tags") or {}).get("personnes") is None
+                and re.search(r"femme|robe rouge|regard direct|chanteuse|silhouette", blob)
+                and "sans personnage" not in blob):
+            detailed.append({**r, "score": -1, "accepted": False,
+                             "reason": "exclu par filtre dur (personnes/moment)"})
+            continue
+        # Ajustement intention/catégorie/rôle, borné (±15) : départage les
+        # pertinents, ne crée jamais une pertinence.
         parent = t.get("parent_template") or ""
         if intent == "musique_nature" and ("nature" in parent or t.get("category") == "musique"):
             score += 3
@@ -192,30 +216,33 @@ def score_templates(req, idx):
             score += 3
         if intent == "ecommerce" and t.get("category") == "e-commerce":
             score += 3
-        # Bonus tags durs : scène/moment demandés et confirmés par les tags
-        if tags_mod.scene_match(t.get("tags"), qt): score += 4
-        if cons.get("moment") and (t.get("tags") or {}).get("moment") == cons["moment"]:
-            score += 3
-        # Rôle audio incompatible avec l'intention = pénalité (tag role_audio)
+        # Un template méthode (prompt) n'est pas un clip servable hors
+        # intention méthode : forte pénalité, pas un hit trompeur.
+        if intent in ("musique_nature", "enfants", "ecommerce") \
+                and t.get("category") == "methode-prompt":
+            score -= 15
         role = (t.get("tags") or {}).get("role_audio")
         expected_role = {"musique_nature": "fond-musique", "enfants": "dialogue-enfants",
                          "methode": "aucun", "ecommerce": "voix-off-produit"}.get(intent)
         if expected_role and role and role != expected_role:
-            score -= 4
-        # « sans personnage » : filet lexical si le tag personnes est inconnu
-        blob = norm(t.get("title_fr", "") + " " + t.get("prompt_fr", ""))
-        if cons.get("personnes") == 0 and (t.get("tags") or {}).get("personnes") is None \
-                and re.search(r"femme|robe rouge|regard direct|chanteuse|silhouette", blob) \
-                and "sans personnage" not in blob:
-            score = -1
-        # Produit nommé exactement dans le titre du template = signal fort
-        # (évite qu'un spot générique 20 s batte l'extrait produit 5 s).
+            score -= 5
         if req.get("title") and norm(req["title"]) in norm(t.get("title_fr", "")):
-            score += 6
-        if t.get("category") and norm(t["category"]) in norm(req["text"]): score += 1
-        scored.append((score, t))
-    scored.sort(key=lambda x: -x[0])
-    return scored
+            score += 5
+        score = round(max(0.0, min(100.0, score)), 1)
+        if not accepted:
+            score = min(score, HIT_THRESHOLD - 1)
+        elif score < HIT_THRESHOLD:
+            accepted = False
+            reason = f"score ajusté {score:.0f} < seuil {HIT_THRESHOLD:.0f} (intention/rôle)"
+        detailed.append({**r, "score": score, "accepted": accepted,
+                         "reason": reason})
+    detailed.sort(key=lambda d: (-d["score"], -d["cosine"], d["template"]["id"]))
+    return detailed
+
+def score_templates(req, idx):
+    """Compatibilité ascendante : [(score 0-100, template)] trié.
+    Hit <=> score >= HIT_THRESHOLD (ancien seuil lexical >= 4 abandonné)."""
+    return [(d["score"], d["template"]) for d in score_templates_detailed(req, idx)]
 
 EXACT_CLIPS = {
     "ecom-bijoux-etrennes-20s": "ecom-25-bijoux-etrennes-20s.mp4",
@@ -429,11 +456,19 @@ def handle(req, do_render=True, record=True):
     job["intent"] = req.get("intent", "ecommerce")
     if job["intent"] != "ecommerce":
         idx = load_index()
-        scored = [(sc, t) for sc, t in score_templates(req, idx) if sc >= 4]
-        hits = [{"id": t["id"], "label": template_label(t), "score": sc,
-                 "preview": t.get("preview"), "duration_s": t.get("duration_s")}
-                for sc, t in scored[:5]]
-        job["candidates"] = [{"id": h["id"], "score": h["score"]} for h in hits]
+        detailed = score_templates_detailed(req, idx)
+        hits = [{"id": d["template"]["id"], "label": template_label(d["template"]),
+                 "score": d["score"], "cosine": d["cosine"],
+                 "coverage": d["coverage"], "matched": d["matched"],
+                 "preview": d["template"].get("preview"),
+                 "duration_s": d["template"].get("duration_s")}
+                for d in detailed if d["accepted"]][:5]
+        job["candidates"] = [{"id": h["id"], "score": h["score"],
+                              "coverage": h["coverage"]} for h in hits]
+        if detailed:
+            job["semantic"] = {k: detailed[0][k] for k in
+                               ("score", "cosine", "coverage", "matched",
+                                "missing", "accepted", "reason")}
         job["hits"] = hits
         job["reuse_cost_gpu"] = 0
         if hits:
@@ -442,10 +477,11 @@ def handle(req, do_render=True, record=True):
                               "aucune marque/prix demandés"],
                        reply=reply(req, "cache_hits", hits=hits))
         else:
-            all_scored = score_templates(req, idx)
-            closest = template_label(all_scored[0][1]) if all_scored else "aucun"
-            job.update(status="no_hit", score=all_scored[0][0] if all_scored else 0,
-                       notes=[f"intention {job['intent']}, aucun hit >= 4, plus proche: {closest}"],
+            closest = template_label(detailed[0]["template"]) if detailed else "aucun"
+            job.update(status="no_hit", score=detailed[0]["score"] if detailed else 0,
+                       notes=[f"intention {job['intent']}, aucun hit >= {HIT_THRESHOLD:.0f} "
+                              f"({detailed[0]['reason'] if detailed else 'catalogue vide'}), "
+                              f"plus proche: {closest}"],
                        reply=reply(req, "no_hit", closest=closest))
             if record: log_miss(req, job, idx)
         (append_queue(job) if record else None); return job
@@ -461,14 +497,19 @@ def handle(req, do_render=True, record=True):
                    reply=reply(req, "quota", used=used, quota=quota, suggested=suggested))
         (append_queue(job) if record else None); return job
     idx = load_index()
-    scored = score_templates(req, idx)
-    best_score, best = scored[0]
+    detailed = score_templates_detailed(req, idx)
+    best_score, best = detailed[0]["score"], detailed[0]["template"]
     job["score"] = best_score
-    job["candidates"] = [{"id": t["id"], "score": s} for s, t in scored[:3]]
-    if best_score < 4:  # miss cache
+    job["semantic"] = {k: detailed[0][k] for k in
+                       ("score", "cosine", "coverage", "matched",
+                        "missing", "accepted", "reason")}
+    job["candidates"] = [{"id": d["template"]["id"], "score": d["score"],
+                          "coverage": d["coverage"], "accepted": d["accepted"]}
+                         for d in detailed[:3]]
+    if best_score < HIT_THRESHOLD:  # miss cache (rejet honnête)
         brief = write_miss_brief(req, job["id"], best.get("title_fr", best["id"]))
         job.update(status="miss_generation_needed", template=best["id"],
-                   notes=[f"score {best_score} < 4, brief: {brief}"],
+                   notes=[f"score {best_score} < {HIT_THRESHOLD:.0f} ({detailed[0]['reason']}), brief: {brief}"],
                    reply=reply(req, "miss", closest=best.get("title_fr", best["id"])))
         if record: log_miss(req, job, idx)
         (append_queue(job) if record else None); return job
@@ -514,7 +555,7 @@ def demo():
         "Bonjour, je veux une vidéo cadeau pour mon collier tennis zircons, "
         "marque MaBoutique, prix 24,99 €, pour les étrennes",
         {"title": "Collier tennis", "plan": "campagne",
-         "photo": str(CACHE / "assets/collier-tennis.webp"),
+         "photo": str(CACHE / "photo-produit.webp"),
          "subtitle": "Pour tes étrennes"})
     job = handle(req); show(job)
     print("\n=== 2) Approbation humaine -> livraison ===")

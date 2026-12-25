@@ -9,8 +9,10 @@ demande en français ou en arabe, le gestionnaire fait le reste.
    marque, format (9:16 défaut, 1:1, 16:9), plan.
 2. **Demande ce qui manque** : marque/prix/produit absents → réponse FR/AR
    ciblée, job en `needs_info`, aucun rendu.
-3. **Choisit dans le cache** : scoring lexical sur les 29 templates
-   (mots-clés, titres FR/AR, produit nommé exactement). Hit (score ≥ 4) =
+3. **Choisit dans le cache** : recherche sémantique locale
+   (`shadowx_semantic.py`, TF-IDF + concepts FR/AR/EN + char n-grams,
+   voir `SEMANTIC.md`) sur les 120 templates. Hit (score ≥ 38/100 et
+   couverture ≥ 50 %, sinon rejet honnête) =
    coût GPU 0. Miss = brief de génération écrit dans `jobs/`, routes
    Gemini/Flow solde existant / Wan gratuit / montage local, **rien généré
    ni payé sans feu vert**, puis `ingest` fait entrer le clip au cache.
@@ -20,8 +22,8 @@ demande en français ou en arabe, le gestionnaire fait le reste.
    client FR/AR, job `preview_ready`.
 6. **File de jobs** : `jobs/queue.jsonl` + un JSON par job + `ledger.json`
    (quotas par marque et plan).
-7. **Règles prix Build** : aperçu 0 €/1, Campagne 29 € HT/8, Catalogue
-   79 € HT/mois/40, Multi-marques 149 € HT/mois/120. Quota dépassé →
+7. **Quotas gratuits** : aperçu 1, campagne 8, catalogue 40,
+   multi-marques 120 (aucune vente). Quota dépassé →
    proposition de montée en gamme, **aucun paiement automatique**.
 8. **Garde-fous** : marque tierce (contrefaçon), allégation santé,
    « or massif/diamant » non prouvé → `human_review`, aucun rendu.
@@ -31,15 +33,15 @@ demande en français ou en arabe, le gestionnaire fait le reste.
 ## Commandes vérifiées le 21 déc. 2026
 ```bash
 python3 shadowx_manager.py demo
-python3 shadowx_manager.py ask "je veux une vidéo pour mon collier tennis, marque MaBoutique, prix 29,99 €" \
+python3 shadowx_manager.py ask "je veux une vidéo pour mon collier tennis, marque MaBoutique, prix 24,99 €" \
   --title "Collier tennis" --plan campagne \
-  --photo ../assets/exemple-produit/collier-tennis.webp --subtitle "Pour tes étrennes"
+  --photo photo-produit.webp --subtitle "Pour tes étrennes"
 python3 shadowx_manager.py queue
 python3 shadowx_manager.py approve <job_id>
 ```
 
 ## Démo prouvée (demande → MP4)
-- FR hit : « collier tennis… marque MaBoutique, 29,99 € » → template
+- FR hit : « collier tennis… marque MaBoutique, 24,99 € » → template
   `ecom-27-collier-tennis-eclat` (score 23), export
   `exports/manager-8c7985dc.mp4` 1080×1920, 6,87 s, H.264 + AAC, 886 Ko,
   aperçu `previews/manager-8c7985dc.jpg` contrôlé visuellement.

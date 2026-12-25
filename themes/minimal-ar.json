@@ -1,0 +1,12 @@
+{
+ "id": "minimal-ar",
+ "lang": "ar",
+ "rtl": true,
+ "font": "Noto Sans Arabic",
+ "primary": "&H00FFFFFF",
+ "back": "&H90000000",
+ "accent": "&H0040C8FF",
+ "caption_style": "boxed",
+ "transition": "swish",
+ "source": "adapté de ContentSkills (MIT)"
+}

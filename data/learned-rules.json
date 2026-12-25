@@ -1,0 +1,438 @@
+{
+  "schema": "shadowx-learned-rules-1",
+  "updated_at": "2026-12-25T04:00:32+00:00",
+  "rules": [
+    {
+      "id": "learned-05b06d2832",
+      "defect_code": "visual_off_subject",
+      "check": "forbidden_visual_tag",
+      "params": {
+        "tag": "foret",
+        "subject_any": [
+          "cafe",
+          "terrasse",
+          "menu",
+          "tasse"
+        ]
+      },
+      "blocking": true,
+      "evidence_count": 1,
+      "sources": [
+        "chatgpt"
+      ],
+      "kinds": [
+        "feedback"
+      ],
+      "first_seen": "2026-12-25T00:39:53+00:00",
+      "last_seen": "2026-12-25T00:39:53+00:00"
+    },
+    {
+      "id": "learned-1698f08b49",
+      "defect_code": "cta_scan_only",
+      "check": "cta_scan_alternative",
+      "params": {},
+      "blocking": true,
+      "evidence_count": 1,
+      "sources": [
+        "chatgpt"
+      ],
+      "kinds": [
+        "feedback"
+      ],
+      "first_seen": "2026-12-25T04:00:32+00:00",
+      "last_seen": "2026-12-25T04:00:32+00:00"
+    },
+    {
+      "id": "learned-17feaefb0d",
+      "defect_code": "basic_visual_quality",
+      "check": "qc_visuel_score_min",
+      "params": {
+        "min": 70.0
+      },
+      "blocking": true,
+      "evidence_count": 1,
+      "sources": [
+        "user"
+      ],
+      "kinds": [
+        "feedback"
+      ],
+      "first_seen": "2026-12-25T02:11:02+00:00",
+      "last_seen": "2026-12-25T02:11:02+00:00"
+    },
+    {
+      "id": "learned-1a5956647b",
+      "defect_code": "text_overlap",
+      "check": "max_text_layers",
+      "params": {
+        "max": 1.0
+      },
+      "blocking": true,
+      "evidence_count": 2,
+      "sources": [
+        "chatgpt",
+        "qc"
+      ],
+      "kinds": [
+        "feedback",
+        "qc"
+      ],
+      "first_seen": "2026-12-25T00:39:53+00:00",
+      "last_seen": "2026-12-25T00:39:53+00:00"
+    },
+    {
+      "id": "learned-1fb570940e",
+      "defect_code": "black_text_blocks",
+      "check": "no_black_text_blocks",
+      "params": {},
+      "blocking": true,
+      "evidence_count": 1,
+      "sources": [
+        "chatgpt"
+      ],
+      "kinds": [
+        "feedback"
+      ],
+      "first_seen": "2026-12-25T01:43:52+00:00",
+      "last_seen": "2026-12-25T01:43:52+00:00"
+    },
+    {
+      "id": "learned-25dc37e60b",
+      "defect_code": "safe_zone",
+      "check": "safe_bottom_margin_v_min",
+      "params": {
+        "min": 288.0
+      },
+      "blocking": true,
+      "evidence_count": 1,
+      "sources": [
+        "chatgpt"
+      ],
+      "kinds": [
+        "feedback"
+      ],
+      "first_seen": "2026-12-25T00:39:53+00:00",
+      "last_seen": "2026-12-25T00:39:53+00:00"
+    },
+    {
+      "id": "learned-3248ab3dc6",
+      "defect_code": "too_much_animation",
+      "check": "max_animation_zoom_pct",
+      "params": {
+        "max": 3.0
+      },
+      "blocking": true,
+      "evidence_count": 1,
+      "sources": [
+        "chatgpt"
+      ],
+      "kinds": [
+        "feedback"
+      ],
+      "first_seen": "2026-12-25T01:43:52+00:00",
+      "last_seen": "2026-12-25T01:43:52+00:00"
+    },
+    {
+      "id": "learned-4c8bbc7712",
+      "defect_code": "end_incomplete_unreadable",
+      "check": "end_complete_min_dur",
+      "params": {
+        "min": 4.0
+      },
+      "blocking": true,
+      "evidence_count": 1,
+      "sources": [
+        "chatgpt"
+      ],
+      "kinds": [
+        "feedback"
+      ],
+      "first_seen": "2026-12-25T01:43:52+00:00",
+      "last_seen": "2026-12-25T01:43:52+00:00"
+    },
+    {
+      "id": "learned-51a4a2890f",
+      "defect_code": "weak_hook_no_price",
+      "check": "hook_price_first_3s",
+      "params": {},
+      "blocking": true,
+      "evidence_count": 1,
+      "sources": [
+        "user"
+      ],
+      "kinds": [
+        "feedback"
+      ],
+      "first_seen": "2026-12-25T02:11:02+00:00",
+      "last_seen": "2026-12-25T02:11:02+00:00"
+    },
+    {
+      "id": "learned-6085065bc4",
+      "defect_code": "price_repeated",
+      "check": "price_not_repeated",
+      "params": {},
+      "blocking": true,
+      "evidence_count": 1,
+      "sources": [
+        "chatgpt"
+      ],
+      "kinds": [
+        "feedback"
+      ],
+      "first_seen": "2026-12-25T04:00:32+00:00",
+      "last_seen": "2026-12-25T04:00:32+00:00"
+    },
+    {
+      "id": "learned-69d1008664",
+      "defect_code": "static_empty_transitions",
+      "check": "lively_transitions",
+      "params": {},
+      "blocking": true,
+      "evidence_count": 1,
+      "sources": [
+        "chatgpt"
+      ],
+      "kinds": [
+        "feedback"
+      ],
+      "first_seen": "2026-12-25T04:00:32+00:00",
+      "last_seen": "2026-12-25T04:00:32+00:00"
+    },
+    {
+      "id": "learned-6a1c1ed833",
+      "defect_code": "price_ambiguous",
+      "check": "price_requires_product_tag",
+      "params": {},
+      "blocking": true,
+      "evidence_count": 1,
+      "sources": [
+        "chatgpt"
+      ],
+      "kinds": [
+        "feedback"
+      ],
+      "first_seen": "2026-12-25T00:39:53+00:00",
+      "last_seen": "2026-12-25T00:39:53+00:00"
+    },
+    {
+      "id": "learned-7dc8ad8028",
+      "defect_code": "too_basic_static",
+      "check": "min_motion_ratio",
+      "params": {
+        "min": 0.5
+      },
+      "blocking": true,
+      "evidence_count": 1,
+      "sources": [
+        "user"
+      ],
+      "kinds": [
+        "feedback"
+      ],
+      "first_seen": "2026-12-25T02:11:02+00:00",
+      "last_seen": "2026-12-25T02:11:02+00:00"
+    },
+    {
+      "id": "learned-7ef107fc66",
+      "defect_code": "flat_typo_hierarchy",
+      "check": "typo_hierarchy_min_ratio",
+      "params": {
+        "min": 1.3
+      },
+      "blocking": true,
+      "evidence_count": 1,
+      "sources": [
+        "user"
+      ],
+      "kinds": [
+        "feedback"
+      ],
+      "first_seen": "2026-12-25T02:11:02+00:00",
+      "last_seen": "2026-12-25T02:11:02+00:00"
+    },
+    {
+      "id": "learned-893ff009ee",
+      "defect_code": "text_too_small_complex",
+      "check": "large_simple_text",
+      "params": {},
+      "blocking": true,
+      "evidence_count": 1,
+      "sources": [
+        "chatgpt"
+      ],
+      "kinds": [
+        "feedback"
+      ],
+      "first_seen": "2026-12-25T04:00:32+00:00",
+      "last_seen": "2026-12-25T04:00:32+00:00"
+    },
+    {
+      "id": "learned-8da9d91ca1",
+      "defect_code": "hook_too_slow",
+      "check": "hook_complete_1s",
+      "params": {},
+      "blocking": true,
+      "evidence_count": 1,
+      "sources": [
+        "chatgpt"
+      ],
+      "kinds": [
+        "feedback"
+      ],
+      "first_seen": "2026-12-25T04:00:32+00:00",
+      "last_seen": "2026-12-25T04:00:32+00:00"
+    },
+    {
+      "id": "learned-8eae09674e",
+      "defect_code": "no_product_photo",
+      "check": "product_photo_required",
+      "params": {
+        "min_views": 3.0
+      },
+      "blocking": true,
+      "evidence_count": 2,
+      "sources": [
+        "chatgpt"
+      ],
+      "kinds": [
+        "feedback"
+      ],
+      "first_seen": "2026-12-25T01:43:52+00:00",
+      "last_seen": "2026-12-25T01:43:52+00:00"
+    },
+    {
+      "id": "learned-9c6e536f61",
+      "defect_code": "url_unreadable",
+      "check": "readable_url",
+      "params": {},
+      "blocking": true,
+      "evidence_count": 1,
+      "sources": [
+        "chatgpt"
+      ],
+      "kinds": [
+        "feedback"
+      ],
+      "first_seen": "2026-12-25T04:00:32+00:00",
+      "last_seen": "2026-12-25T04:00:32+00:00"
+    },
+    {
+      "id": "learned-9cffa3108b",
+      "defect_code": "end_unclear",
+      "check": "min_end_scene_dur",
+      "params": {
+        "min": 3.0
+      },
+      "blocking": true,
+      "evidence_count": 1,
+      "sources": [
+        "chatgpt"
+      ],
+      "kinds": [
+        "feedback"
+      ],
+      "first_seen": "2026-12-25T00:39:53+00:00",
+      "last_seen": "2026-12-25T00:39:53+00:00"
+    },
+    {
+      "id": "learned-abbdc80431",
+      "defect_code": "no_product_specs",
+      "check": "commerce_specs_required",
+      "params": {
+        "min_specs": 3.0
+      },
+      "blocking": true,
+      "evidence_count": 1,
+      "sources": [
+        "chatgpt"
+      ],
+      "kinds": [
+        "feedback"
+      ],
+      "first_seen": "2026-12-25T01:43:52+00:00",
+      "last_seen": "2026-12-25T01:43:52+00:00"
+    },
+    {
+      "id": "learned-b1ddba7173",
+      "defect_code": "repetitive_layout",
+      "check": "visual_layout_diversity_min",
+      "params": {
+        "min": 0.5
+      },
+      "blocking": true,
+      "evidence_count": 1,
+      "sources": [
+        "user"
+      ],
+      "kinds": [
+        "feedback"
+      ],
+      "first_seen": "2026-12-25T02:11:02+00:00",
+      "last_seen": "2026-12-25T02:11:02+00:00"
+    },
+    {
+      "id": "learned-b7a37a8d21",
+      "defect_code": "unverified_material_claim",
+      "check": "prudent_material",
+      "params": {},
+      "blocking": true,
+      "evidence_count": 1,
+      "sources": [
+        "chatgpt"
+      ],
+      "kinds": [
+        "feedback"
+      ],
+      "first_seen": "2026-12-25T04:00:32+00:00",
+      "last_seen": "2026-12-25T04:00:32+00:00"
+    },
+    {
+      "id": "learned-c09a21f88b",
+      "defect_code": "missing_delivery_payment_returns",
+      "check": "commerce_info_required",
+      "params": {},
+      "blocking": true,
+      "evidence_count": 1,
+      "sources": [
+        "chatgpt"
+      ],
+      "kinds": [
+        "feedback"
+      ],
+      "first_seen": "2026-12-25T01:43:52+00:00",
+      "last_seen": "2026-12-25T01:43:52+00:00"
+    },
+    {
+      "id": "learned-d4a41de74b",
+      "defect_code": "no_logo_brand_charte",
+      "check": "brand_logo_charte_required",
+      "params": {},
+      "blocking": true,
+      "evidence_count": 1,
+      "sources": [
+        "chatgpt"
+      ],
+      "kinds": [
+        "feedback"
+      ],
+      "first_seen": "2026-12-25T01:43:52+00:00",
+      "last_seen": "2026-12-25T01:43:52+00:00"
+    },
+    {
+      "id": "learned-f8ee89f061",
+      "defect_code": "vague_cta_no_url_qr",
+      "check": "commerce_cta_qr_required",
+      "params": {},
+      "blocking": true,
+      "evidence_count": 1,
+      "sources": [
+        "chatgpt"
+      ],
+      "kinds": [
+        "feedback"
+      ],
+      "first_seen": "2026-12-25T01:43:52+00:00",
+      "last_seen": "2026-12-25T01:43:52+00:00"
+    }
+  ]
+}

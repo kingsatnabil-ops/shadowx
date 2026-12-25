@@ -1,0 +1,142 @@
+{
+ "id": "metier-salon_beaute",
+ "vertical": "salon_beaute",
+ "label_fr": "Salon / beauté",
+ "label_ar": "صالون / تجميل",
+ "subject_tags": [
+  "salon",
+  "beaute",
+  "soin",
+  "coiffure"
+ ],
+ "categories_cache": [
+  "services"
+ ],
+ "slots": [
+  "brand",
+  "product",
+  "price",
+  "benefit",
+  "cta"
+ ],
+ "regles_qc": [
+  "1 couche texte",
+  "zones sures marginV320/marginR140",
+  "prix sur scene produit uniquement",
+  "fin >=3.5s marque+CTA seule",
+  "manifeste droits bloquant",
+  "auto-learn applique"
+ ],
+ "defaults": {
+  "fr": {
+   "brand": "Salon Jasmin",
+   "product": "Soin du visage",
+   "price": "199 DH",
+   "benefit": "Des soins doux, un résultat net",
+   "cta": "Prenez rendez-vous"
+  },
+  "ar": {
+   "brand": "صالون الياسمين",
+   "product": "عناية بالبشرة",
+   "price": "199 درهم",
+   "benefit": "عناية لطيفة ونتيجة واضحة",
+   "cta": "احجزوا موعدكم"
+  }
+ },
+ "scenes": {
+  "fr": [
+   {
+    "role": "hook",
+    "visual_tags": [
+     "salon",
+     "beaute"
+    ],
+    "text": "{brand}",
+    "voice": "Bienvenue chez {brand}."
+   },
+   {
+    "role": "benefice",
+    "visual_tags": [
+     "soin",
+     "salon"
+    ],
+    "text": "{benefit}",
+    "voice": "{benefit}."
+   },
+   {
+    "role": "prix",
+    "visual_tags": [
+     "produit",
+     "soin"
+    ],
+    "text": "{product} — {price}",
+    "voice": "{product}, {price}."
+   },
+   {
+    "role": "preuve",
+    "visual_tags": [
+     "coiffure",
+     "salon"
+    ],
+    "text": "Équipe attentive, hygiène stricte",
+    "voice": "Équipe attentive, hygiène stricte."
+   },
+   {
+    "role": "fin",
+    "visual_tags": [
+     "salon",
+     "beaute"
+    ],
+    "text": "{brand}\n{cta}",
+    "voice": "{brand}. {cta}."
+   }
+  ],
+  "ar": [
+   {
+    "role": "hook",
+    "visual_tags": [
+     "salon",
+     "beaute"
+    ],
+    "text": "{brand}",
+    "voice": "مرحبًا بكم في {brand}."
+   },
+   {
+    "role": "benefice",
+    "visual_tags": [
+     "soin",
+     "salon"
+    ],
+    "text": "{benefit}",
+    "voice": "{benefit}."
+   },
+   {
+    "role": "prix",
+    "visual_tags": [
+     "produit",
+     "soin"
+    ],
+    "text": "{product} — {price}",
+    "voice": "{product}، {price}."
+   },
+   {
+    "role": "preuve",
+    "visual_tags": [
+     "coiffure",
+     "salon"
+    ],
+    "text": "فريق منتبه ونظافة صارمة",
+    "voice": "فريق منتبه ونظافة صارمة."
+   },
+   {
+    "role": "fin",
+    "visual_tags": [
+     "salon",
+     "beaute"
+    ],
+    "text": "{brand}\n{cta}",
+    "voice": "{brand}. {cta}."
+   }
+  ]
+ }
+}

@@ -1,0 +1,325 @@
+{
+ "id": "boutique-pro-v3",
+ "vertical": "boutique_ecommerce",
+ "niveau": "pro",
+ "langues": [
+  "fr",
+  "ar"
+ ],
+ "structure": [
+  "hook produit+prix 0-3s",
+  "preuve/detail",
+  "vues",
+  "benefice",
+  "fiche specs",
+  "prix/offre",
+  "infos",
+  "fin CTA QR >=4s"
+ ],
+ "durations_s": [
+  2.8,
+  3.0,
+  3.0,
+  3.2,
+  4.2,
+  3.2,
+  4.6,
+  5.4
+ ],
+ "layouts": [
+  "hero-plein-cadre",
+  "detail-gros-plan",
+  "vue-decalee",
+  "porte-situation",
+  "fiche-liste",
+  "prix-plein-ecran",
+  "infos-cartes",
+  "fin-qr-centre"
+ ],
+ "motions": [
+  {
+   "type": "kenburns",
+   "zoom_pct": 2.8,
+   "direction": "in"
+  },
+  {
+   "type": "pan",
+   "pan_pct": 2.4,
+   "direction": "droite"
+  },
+  {
+   "type": "kenburns",
+   "zoom_pct": 2.2,
+   "direction": "out"
+  },
+  {
+   "type": "parallax",
+   "pan_pct": 2.0,
+   "direction": "gauche"
+  },
+  {
+   "type": "pan",
+   "pan_pct": 1.6,
+   "direction": "bas"
+  },
+  {
+   "type": "kenburns",
+   "zoom_pct": 2.6,
+   "direction": "in"
+  },
+  {
+   "type": "pan",
+   "pan_pct": 1.4,
+   "direction": "haut"
+  },
+  {
+   "type": "statique-qr",
+   "zoom_pct": 0.0,
+   "direction": "aucune"
+  }
+ ],
+ "typography": {
+  "sizes": [
+   54,
+   84
+  ],
+  "hierarchy_ratio": 1.56,
+  "fonts": {
+   "fr": "DejaVu Sans",
+   "ar": "Noto Sans Arabic"
+  },
+  "margin_v": 340,
+  "margin_r": 140,
+  "margin_l": 80
+ },
+ "grade": {
+  "id": "warm-unified",
+  "saturation": 1.05,
+  "brightness": 0.0
+ },
+ "scenes": {
+  "fr": [
+   {
+    "role": "hook",
+    "visual_tags": [
+     "produit",
+     "boutique"
+    ],
+    "text": "{product} — {price}",
+    "voice": "{brand} : le {product_lower}, {price}."
+   },
+   {
+    "role": "detail",
+    "visual_tags": [
+     "produit"
+    ],
+    "text": "{spec0}",
+    "voice": "Regardez le détail : {spec0_lower}."
+   },
+   {
+    "role": "vues",
+    "visual_tags": [
+     "produit",
+     "collection"
+    ],
+    "text": "Noir ou crème",
+    "voice": "Deux coloris, noir ou crème."
+   },
+   {
+    "role": "benefice",
+    "visual_tags": [
+     "produit",
+     "collection"
+    ],
+    "text": "{benefit}",
+    "voice": "{benefit}."
+   },
+   {
+    "role": "fiche",
+    "visual_tags": [
+     "produit"
+    ],
+    "text": "{specs_text}",
+    "voice": "{spec0}, {spec1_lower}."
+   },
+   {
+    "role": "prix",
+    "visual_tags": [
+     "produit"
+    ],
+    "text": "{product} — {price}",
+    "voice": "{price}, {returns_lower}."
+   },
+   {
+    "role": "infos",
+    "visual_tags": [
+     "boutique",
+     "vente"
+    ],
+    "text": "{delivery}\n{payment}\n{returns}",
+    "voice": "{delivery}, {payment_lower}."
+   },
+   {
+    "role": "fin",
+    "visual_tags": [
+     "boutique",
+     "produit"
+    ],
+    "text": "{brand}\n{product} — {price}\n{url_short}\nScannez le QR pour commander",
+    "voice": "Scannez le QR code pour commander."
+   }
+  ],
+  "ar": [
+   {
+    "role": "hook",
+    "visual_tags": [
+     "produit",
+     "boutique"
+    ],
+    "text": "{product} — {price}",
+    "voice": "{brand}: {product}، {price}."
+   },
+   {
+    "role": "detail",
+    "visual_tags": [
+     "produit"
+    ],
+    "text": "{spec0}",
+    "voice": "انظروا إلى التفاصيل: {spec0}."
+   },
+   {
+    "role": "vues",
+    "visual_tags": [
+     "produit",
+     "collection"
+    ],
+    "text": "أسود أو كريمي",
+    "voice": "لونان، أسود أو كريمي."
+   },
+   {
+    "role": "benefice",
+    "visual_tags": [
+     "produit",
+     "collection"
+    ],
+    "text": "{benefit}",
+    "voice": "{benefit}."
+   },
+   {
+    "role": "fiche",
+    "visual_tags": [
+     "produit"
+    ],
+    "text": "{specs_text}",
+    "voice": "{spec0}، {spec1}."
+   },
+   {
+    "role": "prix",
+    "visual_tags": [
+     "produit"
+    ],
+    "text": "{product} — {price}",
+    "voice": "{price}، {returns}."
+   },
+   {
+    "role": "infos",
+    "visual_tags": [
+     "boutique",
+     "vente"
+    ],
+    "text": "{delivery}\n{payment}\n{returns}",
+    "voice": "{delivery}، {payment}."
+   },
+   {
+    "role": "fin",
+    "visual_tags": [
+     "boutique",
+     "produit"
+    ],
+    "text": "{brand}\n{product} — {price}\n{url_short}\nامسحوا الرمز للطلب",
+    "voice": "امسحوا رمز QR للطلب."
+   }
+  ]
+ },
+ "defaults": {
+  "fr": {
+   "brand": "Maison Lina",
+   "product": "Sac en cuir",
+   "price": "349 DH",
+   "url": "https://maisonlina.example/sac",
+   "cta": "Commandez sur maisonlina.example/sac",
+   "benefit": "Élégant au quotidien, prêt à offrir",
+   "specs": [
+    "Anse chaîne dorée",
+    "Breloque cerises amovible",
+    "Coloris noir ou crème",
+    "Porté main ou épaule"
+   ],
+   "delivery": "Livraison 24 à 48 h",
+   "payment": "Paiement à la livraison",
+   "returns": "Retours sous 14 jours",
+   "contact": "Commande et contact : maisonlina.example/sac",
+   "usage": "demo-interne"
+  },
+  "ar": {
+   "brand": "متجر لينا",
+   "product": "حقيبة جلدية",
+   "price": "349 درهم",
+   "url": "https://maisonlina.example/sac",
+   "cta": "اطلبوا على maisonlina.example/sac",
+   "benefit": "أناقة يومية، جاهزة للإهداء",
+   "specs": [
+    "سلسلة ذهبية",
+    "زينة كرز قابلة للإزالة",
+    "لون أسود أو كريمي",
+    "تحمل باليد أو الكتف"
+   ],
+   "delivery": "التوصيل خلال 24 إلى 48 ساعة",
+   "payment": "الدفع عند الاستلام",
+   "returns": "الإرجاع خلال 14 يومًا",
+   "contact": "الطلب والتواصل: maisonlina.example/sac",
+   "usage": "demo-interne"
+  }
+ },
+ "qc_visuel_seuils": {
+  "score_pro": 70,
+  "score_basique": 55,
+  "motion_mad_min": 0.35,
+  "motion_changed_min": 0.008,
+  "motion_ratio_min": 0.5,
+  "motion_mad_chaos": 38.0,
+  "dominant_share_flat": 0.65,
+  "entropy_flat": 2.2,
+  "saturation_pale": 0.12,
+  "colorfulness_pale": 22.0,
+  "lapvar_scene_min": 50.0,
+  "lapvar_median_min": 100.0,
+  "luma_min": 16.0,
+  "luma_max": 248.0,
+  "contrast_std_min": 14.0,
+  "saturation_range_max": 0.5,
+  "saturation_std_max": 0.2,
+  "hash_dist_identical": 6,
+  "hash_dist_similar": 10,
+  "scene_dur_min": 1.8,
+  "scene_dur_max": 6.0,
+  "scene_dur_warn_min": 2.0,
+  "first_luma_min": 25.0,
+  "first_dark_max": 0.85,
+  "last_luma_min": 20.0,
+  "last_dark_max": 0.9,
+  "last_lapvar_min": 40.0,
+  "last_fade_ratio_min": 0.45,
+  "safe_edge_density_warn": 0.035,
+  "readability_ratio_block": 2.2,
+  "readability_ratio_warn": 4.5,
+  "typo_ratio_warn": 1.25
+ },
+ "regles": [
+  "mouvement par scene (hors fin QR) entre 1,2 % et 3 %",
+  "layout distinct par scene (diversite >= 0,5)",
+  "prix produit dans les 3 premieres secondes",
+  "hierarchie typo ratio >= 1,3, une seule couche texte",
+  "apres rendu : shadowx_qc_visuel.assert_qc_visuel, score >= 70"
+ ]
+}

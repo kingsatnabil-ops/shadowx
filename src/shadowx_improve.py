@@ -176,6 +176,7 @@ def recompose2(analysis, out, brand="", price="", text="", fmt="9:16"):
                 "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
                 "-t", str(analysis["duration_s"])]
     cmd += ["-c:v", "libx264", "-preset", "veryfast", "-crf", "19",
+            "-x264-params", "subme=1",  # rendu rapide, voir RENDU-RAPIDE.md
             "-pix_fmt", "yuv420p", str(out)]
     az.run(cmd)
     info = az.probe(out)
@@ -321,7 +322,7 @@ def demo():
              "Collier tennis 24,99 EUR", "Bracelet tennis 24,99 EUR",
              "2 bijoux livraison offerte"]
     t0 = time.time()
-    a = analyze2(src, source="agent-example", agent="demo-v3", license_="own",
+    a = analyze2(src, source="agent-demo", agent="demo-v3", license_="own",
                  texts=texts, title="bijoux etrennes spot", category="ecom-cadeau")
     print("analyse v2:", json.dumps({"segments": a["rhythm"], "quality": a["quality"],
           "silences": a["silences"],

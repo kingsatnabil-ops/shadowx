@@ -1,0 +1,146 @@
+{
+ "id": "metier-cafe_restaurant",
+ "vertical": "cafe_restaurant",
+ "label_fr": "Café / restaurant",
+ "label_ar": "مقهى / مطعم",
+ "subject_tags": [
+  "cafe",
+  "terrasse",
+  "menu",
+  "tasse",
+  "plat",
+  "restaurant"
+ ],
+ "categories_cache": [
+  "restaurant"
+ ],
+ "slots": [
+  "brand",
+  "product",
+  "price",
+  "benefit",
+  "cta"
+ ],
+ "regles_qc": [
+  "1 couche texte",
+  "zones sures marginV320/marginR140",
+  "prix sur scene produit uniquement",
+  "fin >=3.5s marque+CTA seule",
+  "manifeste droits bloquant",
+  "auto-learn applique"
+ ],
+ "defaults": {
+  "fr": {
+   "brand": "Café Lumière",
+   "product": "Café crème",
+   "price": "25 DH",
+   "benefit": "Des plats frais, servis chauds",
+   "cta": "Venez goûter"
+  },
+  "ar": {
+   "brand": "مقهى النور",
+   "product": "قهوة كريمية",
+   "price": "25 درهم",
+   "benefit": "أطباق طازجة تقدم ساخنة",
+   "cta": "تعالوا للتذوق"
+  }
+ },
+ "scenes": {
+  "fr": [
+   {
+    "role": "hook",
+    "visual_tags": [
+     "cafe",
+     "terrasse"
+    ],
+    "text": "{brand}",
+    "voice": "Bienvenue chez {brand}."
+   },
+   {
+    "role": "benefice",
+    "visual_tags": [
+     "plat",
+     "restaurant"
+    ],
+    "text": "{benefit}",
+    "voice": "{benefit}."
+   },
+   {
+    "role": "prix",
+    "visual_tags": [
+     "menu",
+     "plat",
+     "produit"
+    ],
+    "text": "{product} — {price}",
+    "voice": "{product}, {price}."
+   },
+   {
+    "role": "preuve",
+    "visual_tags": [
+     "cafe",
+     "tasse"
+    ],
+    "text": "Un moment pour vous",
+    "voice": "Un moment calme, rien que pour vous."
+   },
+   {
+    "role": "fin",
+    "visual_tags": [
+     "cafe",
+     "terrasse"
+    ],
+    "text": "{brand}\n{cta}",
+    "voice": "{brand}. {cta}."
+   }
+  ],
+  "ar": [
+   {
+    "role": "hook",
+    "visual_tags": [
+     "cafe",
+     "terrasse"
+    ],
+    "text": "{brand}",
+    "voice": "مرحبًا بكم في {brand}."
+   },
+   {
+    "role": "benefice",
+    "visual_tags": [
+     "plat",
+     "restaurant"
+    ],
+    "text": "{benefit}",
+    "voice": "{benefit}."
+   },
+   {
+    "role": "prix",
+    "visual_tags": [
+     "menu",
+     "plat",
+     "produit"
+    ],
+    "text": "{product} — {price}",
+    "voice": "{product}، {price}."
+   },
+   {
+    "role": "preuve",
+    "visual_tags": [
+     "cafe",
+     "tasse"
+    ],
+    "text": "لحظة هادئة لكم",
+    "voice": "لحظة هادئة لكم وحدكم."
+   },
+   {
+    "role": "fin",
+    "visual_tags": [
+     "cafe",
+     "terrasse"
+    ],
+    "text": "{brand}\n{cta}",
+    "voice": "{brand}. {cta}."
+   }
+  ]
+ }
+}

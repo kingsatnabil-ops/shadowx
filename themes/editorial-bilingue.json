@@ -1,0 +1,12 @@
+{
+ "id": "editorial-bilingue",
+ "lang": "fr+ar",
+ "rtl": false,
+ "font": "DejaVu Sans",
+ "primary": "&H00F5F5F5",
+ "back": "&HA0101010",
+ "accent": "&H0040C8FF",
+ "caption_style": "lower-third",
+ "transition": "whoosh_low",
+ "source": "adapté de ContentSkills (MIT)"
+}

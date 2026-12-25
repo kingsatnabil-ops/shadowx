@@ -1,0 +1,143 @@
+{
+ "id": "metier-immobilier",
+ "vertical": "immobilier",
+ "label_fr": "Immobilier",
+ "label_ar": "عقارات",
+ "subject_tags": [
+  "immobilier",
+  "appartement",
+  "salon",
+  "cuisine",
+  "visite"
+ ],
+ "categories_cache": [
+  "immobilier"
+ ],
+ "slots": [
+  "brand",
+  "product",
+  "price",
+  "benefit",
+  "cta"
+ ],
+ "regles_qc": [
+  "1 couche texte",
+  "zones sures marginV320/marginR140",
+  "prix sur scene produit uniquement",
+  "fin >=3.5s marque+CTA seule",
+  "manifeste droits bloquant",
+  "auto-learn applique"
+ ],
+ "defaults": {
+  "fr": {
+   "brand": "Atlas Immobilier",
+   "product": "Appartement 3 pièces",
+   "price": "850000 DH",
+   "benefit": "Un salon lumineux, prêt à vivre",
+   "cta": "Réservez votre visite"
+  },
+  "ar": {
+   "brand": "عقارات الأطلس",
+   "product": "شقة بثلاث غرف",
+   "price": "850000 درهم",
+   "benefit": "صالون مضيء جاهز للسكن",
+   "cta": "احجزوا زيارتكم"
+  }
+ },
+ "scenes": {
+  "fr": [
+   {
+    "role": "hook",
+    "visual_tags": [
+     "immobilier",
+     "appartement"
+    ],
+    "text": "{brand}",
+    "voice": "Bienvenue chez {brand}."
+   },
+   {
+    "role": "benefice",
+    "visual_tags": [
+     "salon",
+     "appartement"
+    ],
+    "text": "{benefit}",
+    "voice": "{benefit}."
+   },
+   {
+    "role": "prix",
+    "visual_tags": [
+     "produit",
+     "appartement"
+    ],
+    "text": "{product} — {price}",
+    "voice": "{product}, {price}."
+   },
+   {
+    "role": "preuve",
+    "visual_tags": [
+     "cuisine",
+     "appartement"
+    ],
+    "text": "Cuisine équipée, finitions soignées",
+    "voice": "Cuisine équipée, finitions soignées."
+   },
+   {
+    "role": "fin",
+    "visual_tags": [
+     "immobilier",
+     "visite"
+    ],
+    "text": "{brand}\n{cta}",
+    "voice": "{brand}. {cta}."
+   }
+  ],
+  "ar": [
+   {
+    "role": "hook",
+    "visual_tags": [
+     "immobilier",
+     "appartement"
+    ],
+    "text": "{brand}",
+    "voice": "مرحبًا بكم في {brand}."
+   },
+   {
+    "role": "benefice",
+    "visual_tags": [
+     "salon",
+     "appartement"
+    ],
+    "text": "{benefit}",
+    "voice": "{benefit}."
+   },
+   {
+    "role": "prix",
+    "visual_tags": [
+     "produit",
+     "appartement"
+    ],
+    "text": "{product} — {price}",
+    "voice": "{product}، {price}."
+   },
+   {
+    "role": "preuve",
+    "visual_tags": [
+     "cuisine",
+     "appartement"
+    ],
+    "text": "مطبخ مجهز وتشطيبات متقنة",
+    "voice": "مطبخ مجهز وتشطيبات متقنة."
+   },
+   {
+    "role": "fin",
+    "visual_tags": [
+     "immobilier",
+     "visite"
+    ],
+    "text": "{brand}\n{cta}",
+    "voice": "{brand}. {cta}."
+   }
+  ]
+ }
+}

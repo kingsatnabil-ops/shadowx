@@ -1,0 +1,140 @@
+{
+ "id": "metier-boutique_ecommerce",
+ "vertical": "boutique_ecommerce",
+ "label_fr": "Boutique / e-commerce",
+ "label_ar": "متجر / تجارة إلكترونية",
+ "subject_tags": [
+  "boutique",
+  "produit",
+  "collection",
+  "vente"
+ ],
+ "categories_cache": [
+  "e-commerce"
+ ],
+ "slots": [
+  "brand",
+  "product",
+  "price",
+  "benefit",
+  "cta"
+ ],
+ "regles_qc": [
+  "1 couche texte",
+  "zones sures marginV320/marginR140",
+  "prix sur scene produit uniquement",
+  "fin >=3.5s marque+CTA seule",
+  "manifeste droits bloquant",
+  "auto-learn applique"
+ ],
+ "defaults": {
+  "fr": {
+   "brand": "Maison Lina",
+   "product": "Sac en cuir",
+   "price": "349 DH",
+   "benefit": "Une sélection soignée, prête à offrir",
+   "cta": "Commandez en ligne"
+  },
+  "ar": {
+   "brand": "متجر لينا",
+   "product": "حقيبة جلدية",
+   "price": "349 درهم",
+   "benefit": "تشكيلة مختارة بعناية",
+   "cta": "اطلبوا الآن"
+  }
+ },
+ "scenes": {
+  "fr": [
+   {
+    "role": "hook",
+    "visual_tags": [
+     "boutique",
+     "collection"
+    ],
+    "text": "{brand}",
+    "voice": "Bienvenue chez {brand}."
+   },
+   {
+    "role": "benefice",
+    "visual_tags": [
+     "collection",
+     "produit"
+    ],
+    "text": "{benefit}",
+    "voice": "{benefit}."
+   },
+   {
+    "role": "prix",
+    "visual_tags": [
+     "produit"
+    ],
+    "text": "{product} — {price}",
+    "voice": "{product}, {price}."
+   },
+   {
+    "role": "preuve",
+    "visual_tags": [
+     "produit",
+     "collection"
+    ],
+    "text": "Qualité vérifiée, envoi soigné",
+    "voice": "Qualité vérifiée, envoi soigné."
+   },
+   {
+    "role": "fin",
+    "visual_tags": [
+     "boutique",
+     "produit"
+    ],
+    "text": "{brand}\n{cta}",
+    "voice": "{brand}. {cta}."
+   }
+  ],
+  "ar": [
+   {
+    "role": "hook",
+    "visual_tags": [
+     "boutique",
+     "collection"
+    ],
+    "text": "{brand}",
+    "voice": "مرحبًا بكم في {brand}."
+   },
+   {
+    "role": "benefice",
+    "visual_tags": [
+     "collection",
+     "produit"
+    ],
+    "text": "{benefit}",
+    "voice": "{benefit}."
+   },
+   {
+    "role": "prix",
+    "visual_tags": [
+     "produit"
+    ],
+    "text": "{product} — {price}",
+    "voice": "{product}، {price}."
+   },
+   {
+    "role": "preuve",
+    "visual_tags": [
+     "produit",
+     "collection"
+    ],
+    "text": "جودة مضمونة وتوصيل سريع",
+    "voice": "جودة مضمونة وتوصيل سريع."
+   },
+   {
+    "role": "fin",
+    "visual_tags": [
+     "boutique",
+     "produit"
+    ],
+    "text": "{brand}\n{cta}",
+    "voice": "{brand}. {cta}."
+   }
+  ]
+ }
+}
