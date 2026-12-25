@@ -1,0 +1,7 @@
+# ShadowX — seule dépendance Python requise par le code existant
+# (shadowx_pro.py, shadowx_analyze.py, shadowx_improve.py importent PIL).
+# Tout le reste = bibliothèque standard Python 3.
+# ffmpeg/ffprobe sont des outils système, pas des paquets pip.
+Pillow
+# segno (vrai QR code) : vendoré dans vendor/segno (BSD), rien à installer
+edge-tts>=7  # optionnel, voix gratuite shadowx_voice.py
