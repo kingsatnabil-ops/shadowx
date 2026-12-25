@@ -23,6 +23,8 @@ for f in files:
     t0 = time.time(); n = ok = 0; fails = []
     try:
         mod = load(f)
+    except unittest.SkipTest as e:
+        print(f"SKIPPÉ {f.relative_to(ROOT)}: {e}"); continue
     except Exception:
         print(f"{f.name}: IMPORT ÉCHEC"); traceback.print_exc(); failures.append((f.name, "import")); continue
     # fonctions test_* sans argument (fixtures pytest non supportées -> signalées)

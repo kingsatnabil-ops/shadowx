@@ -1,4 +1,14 @@
 """Tests métiers pro (généralisation boutique v3 : café + salon)."""
+# CI / clone propre : dépendance(s) optionnelle(s) absente(s) -> suite
+# skippée proprement par unittest discover, au lieu d'un échec d'import.
+# Avec Pillow/numpy installés (local), tous les tests tournent comme avant.
+import unittest as _unittest
+try:
+    import PIL  # noqa: F401
+except ImportError as _e:
+    raise _unittest.SkipTest(
+        f"dépendance optionnelle absente: {_e.name} "
+        "(pip install Pillow numpy)")
 import copy, sys
 from pathlib import Path
 

@@ -118,5 +118,8 @@ WAV ne sont pas inclus (catalogue + licence MIT dans
 **0 utilisateur externe vérifié au 25 décembre 2026** : premiers
 testeurs recherchés, retours via les issues GitHub. Suite complète
 `python3 tests/run_all.py` : une partie exige le cache/photos/SFX
-locaux (147/164 sur clone propre le 25 décembre 2026) ; la CI lance la
-compilation complète + les 27 tests autonomes.
+locaux (147/164 sur clone propre le 25 décembre 2026) ; la CI GitHub (workflow historique,
+`unittest discover`) lance les tests stdlib ; les suites exigeant
+Pillow/numpy sont skippées proprement quand ces dépendances
+optionnelles sont absentes, et tournent en local quand elles
+sont installées.

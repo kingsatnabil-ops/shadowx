@@ -6,6 +6,17 @@ mouvement = pro ; fondu noir d'ouverture = bloqué. Calibration réelle
 25 déc. 2026 : boutique v2 49,7 basique_bloque, café-lumière-v2 83,3
 pro, all-skills 90,9 pro (exports/qc-visuel-calibration/).
 """
+# CI / clone propre : dépendance(s) optionnelle(s) absente(s) -> suite
+# skippée proprement par unittest discover, au lieu d'un échec d'import.
+# Avec Pillow/numpy installés (local), tous les tests tournent comme avant.
+import unittest as _unittest
+try:
+    import numpy  # noqa: F401
+    import PIL  # noqa: F401
+except ImportError as _e:
+    raise _unittest.SkipTest(
+        f"dépendance optionnelle absente: {_e.name} "
+        "(pip install Pillow numpy)")
 import copy, subprocess, sys, tempfile
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
