@@ -5,7 +5,7 @@ Affiche une ligne par suite + détail des échecs. Exit 1 si échec."""
 import importlib.util, inspect, sys, time, traceback, unittest
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path.home() / "workspace/gpu-video/cache/shadowx-autonome"
 sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "ui"))
 sys.path.insert(0, str(ROOT / "tests"))
 
@@ -23,8 +23,6 @@ for f in files:
     t0 = time.time(); n = ok = 0; fails = []
     try:
         mod = load(f)
-    except unittest.SkipTest as e:
-        print(f"SKIPPÉ {f.relative_to(ROOT)}: {e}"); continue
     except Exception:
         print(f"{f.name}: IMPORT ÉCHEC"); traceback.print_exc(); failures.append((f.name, "import")); continue
     # fonctions test_* sans argument (fixtures pytest non supportées -> signalées)

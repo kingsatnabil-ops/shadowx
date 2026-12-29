@@ -1,0 +1,2 @@
+# Modification visage / voix / arrière-plan (L2)
+Pipeline `shadowx_modify.py` : visage variantes bornées (teinte ±35°, saturation, contraste, silhouette, punch, aucun morphing ; nouveau personnage = candidat requires_cache_face), voix banque Gemini pitch ±4 demi-tons / tempo 0,90-1,10 durée recalée synchro, arrière-plan décor cache flouté + grade. Script darija propre, sous-titres arabes exacts = voix banque. QC bloquant identité/lip-sync/logique, étiquette L2 jamais génération. Test : exports/modification-visage-voix-fond/

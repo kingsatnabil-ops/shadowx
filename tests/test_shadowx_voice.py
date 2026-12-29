@@ -16,7 +16,8 @@ WORDS = [
 
 class TestVoice(unittest.TestCase):
     def test_voices_trilingues(self):
-        self.assertEqual(set(sv.VOICES), {"fr", "ar", "en"})
+        self.assertEqual(set(sv.VOICES), {"fr", "ar", "ar-ma", "en"})
+        self.assertEqual(sv.VOICES["ar-ma"], "ar-MA-JamalNeural")
 
     def test_srt_mot_a_mot(self):
         srt = sv.words_to_srt(WORDS)
@@ -41,3 +42,23 @@ class TestVoice(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestPitchFallback(unittest.TestCase):
+    def test_pitch_et_repli_legacy(self):
+        import asyncio
+        calls = []
+
+        async def fake(text, voice, out, rate="+0%", pitch="+0Hz"):
+            calls.append((voice, rate, pitch))
+            if voice == "fr-FR-DeniseNeural":
+                raise RuntimeError("legacy retirée")
+            Path(out).write_bytes(b"x" * 2000)
+            return [{"text": "test", "start": 0.0, "end": 1.0}]
+
+        with patch.object(sv, "_synthesize_async", fake):
+            info = sv.synthesize("test", "fr", "/tmp/sx-voice-test.mp3",
+                                 rate="+16%", pitch="+10Hz")
+        self.assertEqual(info["voice"], "fr-FR-YvetteNeural")
+        self.assertIn("Denise", info["voice_fallback"])
+        self.assertEqual(calls[-1], ("fr-FR-YvetteNeural", "+16%", "+10Hz"))

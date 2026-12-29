@@ -86,6 +86,91 @@ CHECKS = {
     "cta_scan_alternative": set(),
     "readable_url": set(),
     "prudent_material": set(),
+    # Dessin animé Milo & Louna v1 (relecture 25 déc. 2026) :
+    "cartoon_halo_soft": set(),
+    "cartoon_layout_diversity": set(),
+    "cartoon_caption_light": set(),
+    "cartoon_lively_pose": set(),
+    "cartoon_continuity": set(),
+    "cartoon_mouth_word_sync": set(),
+    "cartoon_declared_required": set(),
+    # 9 styles (25 déc. 2026) : structure par style, permanente.
+    "style_clip_musical": set(),
+    "style_pub_produit": set(),
+    "style_histoire_courte": set(),
+    "style_humour_manga": set(),
+    "style_tutoriel": set(),
+    "style_vlog": set(),
+    "style_sketch_darija": set(),
+    "style_melodrame_3d": set(),
+    "style_action": set(), "action_pro_sync": set(),
+    "action_realism": set(),
+    # 10 styles ajoutés 25 déc. 2026 (équipe 4 agents).
+    "style_horreur": set(), "style_romance": set(),
+    "style_sport": set(), "style_voyage": set(),
+    "style_cuisine": set(), "style_education": set(),
+    "style_news": set(), "style_gaming": set(),
+    "style_animaux": set(), "style_motivation": set(),
+    "style_ninja": set(), "style_animation_ninja": set(),
+    "style_qardouch": set(),
+    # Plan Claude traduit vidéo (25 déc. 2026) : seuils mesurés,
+    # réalisme humain général, verdict go/no-go 0 critique/0 majeur.
+    "video_pro_measured": set(), "video_realism_general": set(),
+    # Reproduction qualité Gemini réaliste (25 déc. 2026) : recette
+    # prompt + QC go/no-go + cache GO seulement, supervision Claude.
+    "gemini_realism_pipeline": set(),
+    # Pipeline durable (25 déc. 2026) : tout style réaliste doit être
+    # indexé (alias + beats + défauts) sinon demande introuvable
+    # (« tkchab merghibi » no_hit) = bloqué.
+    "pipeline_style_indexed": set(),
+    "automation_durable": set(),
+    # Génération qualité tout automatique (25 déc. 2026, ordre
+    # Nabil « générer la qualité et tout ») : tout plan réaliste
+    # passe par la boucle génération/QC/prompt corrigé, jamais
+    # de livraison sans GO mesuré.
+    "generation_quality_loop": set(),
+    # Personnages cache modifiables (25 dec. 2026, plan Claude +
+    # ordre Nabil) : voix/caractere/physique parametriques, cast
+    # distinct mesure, jamais caption nommant un absent de l'image.
+    "character_cache_modifiable": set(),
+    # Sous-titres (25 déc. 2026, correction Nabil « on dit تكشيطة
+    # و المدمة », « plus jamais défaut sous-titres ») : termes
+    # arabes exacts en arabe dans le sous-titre, jamais de
+    # translittération fausse, sous-titre aligné sur la voix.
+    "subtitle_arabic_terms": set(),
+    # Régénération cache (26 déc. 2026, rejet Nabil du montage
+    # famille+Kardouch) : montage != régénération, étiquette
+    # régénération refusée sans preuves de nouvelle composition.
+    "regen_not_montage": set(),
+    "regen_logic": set(),
+    # Analyse inverse + base + raisonnement (26 déc. 2026, ordres Nabil) :
+    # copie pixels source interdite, incohérences bloquées, génération
+    # depuis base toujours tracée, jamais même défaut deux fois.
+    "reverse_anti_copy": set(),
+    "reasoning_coherence": set(),
+    "db_trace_required": set(),
+    # Variantes cache rejetées (26 déc. 2026 😢) : lip-sync
+    # approximatif TTS sur bouches cache, pas assez nouveau,
+    # même cadrage — mesure absente = refus.
+    "variant_lipsync_measured": set(),
+    "variant_novelty_min": set(),
+    "variant_framing_diversity": set(),
+    # Plan Claude niveaux L0-L3 (26 déc. 2026) : étiquetage honnête
+    # manifeste, bouche visible + nouvelle blague sans lip-sync
+    # mesuré refusée, seuils identité, dédup blagues.
+    "claude_level_label": set(),
+    "claude_lipsync_measured": set(),
+    "claude_identity_threshold": set(),
+    "joke_dedup": set(),
+    # Voix Gemini banque (26 déc. 2026, ordre Nabil « profiter des
+    # voix déjà générées par Gemini sur d'autres vidéos ») :
+    # réutiliser les voix exactes par personnage, jamais TTS/
+    # clone à la place, voix seulement sur son plan source ou
+    # réaction sans bouche qui parle.
+    "gemini_voice_bank_reuse": set(),
+    # Solutions défauts récents (26 déc. 2026) : porte unique
+    # doublon/lip-sync/nouveauté/voix/sous-titres/logique/réalisme.
+    "defect_solutions_gate": set(),
 }
 GENERIC_NATURE = {"foret", "forêt", "palmeraie", "jardin", "paysage",
                   "nature", "montagne", "plage", "ciel", "riviere", "rivière"}
@@ -146,7 +231,98 @@ DEFECT_RULES = {
     "url_unreadable": lambda p: {"check": "readable_url", "params": {}},
     "unverified_material_claim": lambda p: {"check": "prudent_material",
                                             "params": {}},
+    "cartoon_halo_opaque": lambda p: {"check": "cartoon_halo_soft", "params": {}},
+    "cartoon_repetitive_layout": lambda p: {"check": "cartoon_layout_diversity", "params": {}},
+    "cartoon_caption_dark_block": lambda p: {"check": "cartoon_caption_light", "params": {}},
+    "cartoon_static_pose": lambda p: {"check": "cartoon_lively_pose", "params": {}},
+    "cartoon_continuity_jump": lambda p: {"check": "cartoon_continuity", "params": {}},
+    "cartoon_mouth_unsynced": lambda p: {"check": "cartoon_mouth_word_sync", "params": {}},
+    "cartoon_undeclared_evasion": lambda p: {"check": "cartoon_declared_required", "params": {}},
+    "cartoon_caption_speaker_overlap": lambda p: {"check": "cartoon_caption_light", "params": {}},
+    "style_clip_musical_structure": lambda p: {"check": "style_clip_musical", "params": {}},
+    "style_pub_produit_structure": lambda p: {"check": "style_pub_produit", "params": {}},
+    "style_histoire_courte_structure": lambda p: {"check": "style_histoire_courte", "params": {}},
+    "style_humour_manga_structure": lambda p: {"check": "style_humour_manga", "params": {}},
+    "style_tutoriel_structure": lambda p: {"check": "style_tutoriel", "params": {}},
+    "style_vlog_structure": lambda p: {"check": "style_vlog", "params": {}},
+    "style_sketch_darija_structure": lambda p: {"check": "style_sketch_darija", "params": {}},
+    "style_sketch_darija_originality": lambda p: {"check": "style_sketch_darija", "params": {}},
+    "style_sketch_darija_safety": lambda p: {"check": "style_sketch_darija", "params": {}},
+    "style_sketch_darija_cliffhanger": lambda p: {"check": "style_sketch_darija", "params": {}},
+    "style_sketch_darija_gore": lambda p: {"check": "style_sketch_darija", "params": {}},
+    "style_sketch_darija_language": lambda p: {"check": "style_sketch_darija", "params": {}},
+    "style_melodrame_3d_structure": lambda p: {"check": "style_melodrame_3d", "params": {}},
+    "style_melodrame_3d_originality": lambda p: {"check": "style_melodrame_3d", "params": {}},
+    "style_melodrame_3d_safety": lambda p: {"check": "style_melodrame_3d", "params": {}},
+    "style_melodrame_3d_cliffhanger": lambda p: {"check": "style_melodrame_3d", "params": {}},
+    "style_melodrame_3d_gore": lambda p: {"check": "style_melodrame_3d", "params": {}},
+    "style_melodrame_3d_language": lambda p: {"check": "style_melodrame_3d", "params": {}},
+    "style_action_structure": lambda p: {"check": "style_action", "params": {}},
+    "style_action_originality": lambda p: {"check": "style_action", "params": {}},
+    "style_action_safety": lambda p: {"check": "style_action", "params": {}},
+    "style_action_cliffhanger": lambda p: {"check": "style_action", "params": {}},
+    "style_action_gore": lambda p: {"check": "style_action", "params": {}},
+    "style_action_language": lambda p: {"check": "style_action", "params": {}},
+    "style_action_sync": lambda p: {"check": "action_pro_sync", "params": {}},
+    "action_unsynced_static_tail": lambda p: {"check": "action_pro_sync", "params": {}},
+    "action_lacks_realism": lambda p: {"check": "action_realism", "params": {}},
+    "style_action_realism": lambda p: {"check": "action_realism", "params": {}},
+    "video_measured_qc": lambda p: {"check": "video_pro_measured", "params": {}},
+    "video_go_no_go": lambda p: {"check": "video_pro_measured", "params": {}},
+    "video_realism_general": lambda p: {"check": "video_realism_general", "params": {}},
+    "human_lacks_realism": lambda p: {"check": "video_realism_general", "params": {}},
+    "gemini_realism_missing": lambda p: {"check": "gemini_realism_pipeline", "params": {}},
+    "gemini_realism_pipeline_missing": lambda p: {"check": "gemini_realism_pipeline", "params": {}},
+    "style_not_indexed": lambda p: {"check": "pipeline_style_indexed", "params": {}},
+    "pipeline_style_not_indexed": lambda p: {"check": "pipeline_style_indexed", "params": {}},
+    "automation_not_durable": lambda p: {"check": "automation_durable", "params": {}},
+    "generation_not_automatic": lambda p: {"check": "generation_quality_loop", "params": {}},
+    "quality_not_generated": lambda p: {"check": "generation_quality_loop", "params": {}},
+    "character_not_modifiable": lambda p: {"check": "character_cache_modifiable", "params": {}},
+    "character_identity_mismatch": lambda p: {"check": "character_cache_modifiable", "params": {}},
+    "same_face_same_voice": lambda p: {"check": "character_cache_modifiable", "params": {}},
+    "subtitle_wrong_arabic_term": lambda p: {"check": "subtitle_arabic_terms", "params": {}},
+    "subtitle_not_matching_voice": lambda p: {"check": "subtitle_arabic_terms", "params": {}},
+    "montage_called_regeneration": lambda p: {"check": "regen_not_montage", "params": {}},
+    "same_video_not_regenerated": lambda p: {"check": "regen_not_montage", "params": {}},
+    "compositing_called_generation": lambda p: {"check": "regen_not_montage", "params": {}},
+    "illogical_regeneration": lambda p: {"check": "regen_logic", "params": {}},
+    "copied_source_pixels": lambda p: {"check": "reverse_anti_copy", "params": {}},
+    "reverse_called_decryption": lambda p: {"check": "reverse_anti_copy", "params": {}},
+    "reasoning_incoherence": lambda p: {"check": "reasoning_coherence", "params": {}},
+    "replaced_person_still_present": lambda p: {"check": "reasoning_coherence", "params": {}},
+    "generation_untraced": lambda p: {"check": "db_trace_required", "params": {}},
+    "cache_not_in_database": lambda p: {"check": "db_trace_required", "params": {}},
+    "variant_lipsync_unmeasured": lambda p: {"check": "variant_lipsync_measured", "params": {}},
+    "tts_on_cache_mouths": lambda p: {"check": "variant_lipsync_measured", "params": {}},
+    "lipsync_approximate": lambda p: {"check": "variant_lipsync_measured", "params": {}},
+    "variant_novelty_weak": lambda p: {"check": "variant_novelty_min", "params": {}},
+    "not_new_enough": lambda p: {"check": "variant_novelty_min", "params": {}},
+    "variant_same_framing": lambda p: {"check": "variant_framing_diversity", "params": {}},
+    "same_framing": lambda p: {"check": "variant_framing_diversity", "params": {}},
+    "level_label_mismatch": lambda p: {"check": "claude_level_label", "params": {}},
+    "generation_label_forbidden": lambda p: {"check": "claude_level_label", "params": {}},
+    "new_joke_visible_mouth_no_lipsync": lambda p: {"check": "claude_lipsync_measured", "params": {}},
+    "identity_below_threshold": lambda p: {"check": "claude_identity_threshold", "params": {}},
+    "character_without_go_face": lambda p: {"check": "claude_identity_threshold", "params": {}},
+    "joke_duplicate": lambda p: {"check": "joke_dedup", "params": {}},
+    "gemini_voice_not_reused": lambda p: {"check": "gemini_voice_bank_reuse", "params": {}},
+    "tts_instead_of_gemini_voice": lambda p: {"check": "gemini_voice_bank_reuse", "params": {}},
+    "gemini_voice_on_foreign_mouth": lambda p: {"check": "gemini_voice_bank_reuse", "params": {}},
+    "replique_en_double": lambda p: {"check": "defect_solutions_gate", "params": {}},
+    "voiceover_cache_rejected": lambda p: {"check": "defect_solutions_gate", "params": {}},
+    "subtitle_too_long_frame": lambda p: {"check": "defect_solutions_gate", "params": {}},
+    "cast_dialect_logic": lambda p: {"check": "defect_solutions_gate", "params": {}},
+    "pro_claim_without_human_validation": lambda p: {"check": "defect_solutions_gate", "params": {}},
 }
+for _sid in ("horreur", "romance", "sport", "voyage", "cuisine",
+             "education", "news", "gaming", "animaux", "motivation",
+             "ninja", "animation_ninja", "qardouch"):
+    for _suffix in ("structure", "originality", "safety", "cliffhanger",
+                    "gore", "language", "claims", "source", "rights",
+                    "welfare", "minor"):
+        DEFECT_RULES[f"style_{_sid}_{_suffix}"] = (
+            lambda p, _c=f"style_{_sid}": {"check": _c, "params": {}})
 # Champs autorisés par type d'événement (tout le reste est refusé).
 ALLOWED = {
     "feedback": {"defect_code", "severity", "score", "source", "summary",
@@ -279,8 +455,45 @@ def record_qc(errors, *, format="9:16", lang="fr", theme=None,
                                    "format": format, "lang": lang, "theme": theme},
                             consent_share=consent_share, user_id=user_id, **kw)
     codes = {}
+    severities = {}
     import unicodedata
     for e in errors:
+        low0 = "".join(c for c in unicodedata.normalize("NFKD", e.lower())
+                       if not unicodedata.combining(c))
+        m = __import__("re").match(r"(?:appris\[[^]]+\]\s*:\s*)?style "
+                                   r"([a-z0-9-]+)[: ]", low0)
+        if m:
+            sid = m.group(1).replace("-", "_")
+            if any(k in low0 for k in ("gore", "securite mesuree", "arme")):
+                suffix, sev = "gore", "high"
+            elif any(k in low0 for k in ("promesse", "sensationnel",
+                                         "gambling", "triche")):
+                suffix, sev = "claims", "high"
+            elif any(k in low0 for k in ("source", "rumeur", "chiffres")):
+                suffix, sev = "source", "high"
+            elif any(k in low0 for k in ("bien etre", "maltraitance",
+                                         "habitat")):
+                suffix, sev = "welfare", "high"
+            elif any(k in low0 for k in ("13+", "enfant", "mineur",
+                                         "explicite")):
+                suffix, sev = "minor", "high"
+            elif any(k in low0 for k in ("langue", "humour", "insulte")):
+                suffix, sev = "language", "high"
+            elif "synchronisation pro" in low0:
+                suffix, sev = "sync", "high"
+            elif "cliffhanger" in low0:
+                suffix, sev = "cliffhanger", "medium"
+            elif any(k in low0 for k in ("originalite", "ia declaree")):
+                suffix, sev = "originality", "high"
+            elif "securite" in low0:
+                suffix, sev = "safety", "high"
+            else:
+                suffix, sev = "structure", "medium"
+            code = f"style_{sid}_{suffix}"
+            codes[code] = {}
+            if sev == "high" or code not in severities:
+                severities[code] = sev
+            continue
         low = "".join(c for c in unicodedata.normalize("NFKD", e.lower())
                       if not unicodedata.combining(c))
         if "couches simultanees" in low or "mot-a-mot" in low:
@@ -295,12 +508,22 @@ def record_qc(errors, *, format="9:16", lang="fr", theme=None,
             codes["safe_zone"] = {}
         elif low.startswith("fin:"):
             codes["end_unclear"] = {}
+        elif "gemini-realisme" in low or "gemini realisme" in low:
+            codes["gemini_realism_missing"] = {}
+            severities["gemini_realism_missing"] = "critical"
+        elif "qc video pro" in low and "realisme" in low:
+            codes["video_realism_general"] = {}
+            severities["video_realism_general"] = "high"
+        elif "qc video pro" in low:
+            codes["video_measured_qc"] = {}
+            severities["video_measured_qc"] = "high"
         elif low.startswith("audio:"):
             codes["audio_misaligned"] = {}
     results = []
     for code, extra in (codes or {"qc_other": {}}).items():
         results.append(record_event(
-            "qc", {"passed": False, "defect_code": code, "severity": "medium",
+            "qc", {"passed": False, "defect_code": code,
+                   "severity": severities.get(code, "medium"),
                    "errors": list(errors), "source": "qc", "format": format,
                    "lang": lang, "theme": theme, **extra},
             consent_share=consent_share, user_id=user_id, **kw))
@@ -356,9 +579,15 @@ def load_rules(rules_path=RULES):
     if not p.exists():
         return []
     try:
-        return json.loads(p.read_text(encoding="utf-8")).get("rules", [])
-    except (ValueError, OSError):
-        return []
+        data = json.loads(p.read_text(encoding="utf-8"))
+    except (ValueError, OSError) as e:
+        raise ValueError(
+            f"règles apprises illisibles/corrompues {p}: {e} "
+            f"(fail-open fermé, équipe QC)") from e
+    if not isinstance(data, dict) or not isinstance(data.get("rules"), list):
+        raise ValueError(f"règles apprises format invalide {p} "
+                         f"(fail-open fermé)")
+    return data["rules"]
 
 
 def check_plan_learned(plan, rules=None, rules_path=RULES):
@@ -532,6 +761,210 @@ def check_plan_learned(plan, rules=None, rules_path=RULES):
                         f"{tag}: hiérarchie typo plate, ratio tailles "
                         f"{ratio:.2f} < {prm.get('min', 1.3)} "
                         f"(hook/prix doivent dominer)")
+        elif check in ("cartoon_halo_soft", "cartoon_layout_diversity",
+                       "cartoon_caption_light", "cartoon_lively_pose",
+                       "cartoon_continuity", "cartoon_mouth_word_sync",
+                       "cartoon_declared_required"):
+            from shadowx_qc import qc_cartoon, is_cartoon_plan
+            if not is_cartoon_plan(plan):
+                continue
+            keys = {"cartoon_halo_soft": ("cartoon halo",),
+                    "cartoon_layout_diversity": ("cartoon gabarit",),
+                    "cartoon_caption_light": ("cartoon caption",),
+                    "cartoon_lively_pose": ("cartoon pose",),
+                    "cartoon_continuity": ("cartoon continuité",),
+                    "cartoon_mouth_word_sync": ("cartoon bouche",),
+                    "cartoon_declared_required": ("cartoon non déclaré",)}[check]
+            errs += [f"{tag}: {e}" for e in qc_cartoon(plan)
+                     if any(k in e for k in keys)]
+        elif check in ("style_clip_musical", "style_pub_produit",
+                       "style_histoire_courte", "style_humour_manga",
+                       "style_tutoriel", "style_vlog",
+                       "style_sketch_darija", "style_melodrame_3d",
+                       "style_action", "style_horreur", "style_romance",
+                       "style_sport", "style_voyage", "style_cuisine",
+                       "style_education", "style_news", "style_gaming",
+                       "style_animaux", "style_motivation", "style_ninja",
+                       "style_animation_ninja", "style_qardouch"):
+            from shadowx_qc import qc_style, detect_style
+            want = check[len("style_"):].replace("_", "-")
+            if detect_style(plan) != want:
+                continue
+            errs += [f"{tag}: {e}" for e in qc_style(plan)
+                     if e.startswith(f"style {want}")]
+        elif check == "action_pro_sync":
+            from shadowx_qc import qc_style, detect_style
+            if detect_style(plan) != "action":
+                continue
+            errs += [f"{tag}: {e}" for e in qc_style(plan)
+                     if "synchronisation pro" in e]
+        elif check == "action_realism":
+            from shadowx_qc import qc_style, detect_style
+            if detect_style(plan) != "action":
+                continue
+            errs += [f"{tag}: {e}" for e in qc_style(plan)
+                     if "réalisme pro" in e]
+        elif check in ("video_pro_measured", "video_realism_general"):
+            from shadowx_qc import qc_video_pro
+            errs += [f"{tag}: {e}" for e in qc_video_pro(plan)]
+        elif check == "gemini_realism_pipeline":
+            # Déclenché dès qu'un plan vise le photoréalisme humain :
+            # spec Gemini-réalisme compilée GO obligatoire avant
+            # génération (renommer le style ne contourne pas).
+            if plan.get("realism_required") or plan.get("gemini_spec"):
+                from shadowx_gemini_realism import qc_prompt
+                result = qc_prompt(plan.get("gemini_spec") or {})
+                if result["verdict"] != "GO":
+                    errs.append(
+                        f"{tag}: gemini-réalisme pipeline NO-GO "
+                        f"({result['counts']['critical']} critique(s), "
+                        f"{result['counts']['major']} majeur(s)) : "
+                        + "; ".join(d["message"]
+                                    for d in result["defects"]))
+        elif check == "pipeline_style_indexed":
+            if plan.get("realism_required") or plan.get("gemini_spec") \
+                    or plan.get("pipeline_required"):
+                from shadowx_pipeline import STYLE_ALIASES, STYLE_DEFAULTS
+                from shadowx_gemini_realism import STYLE_BEATS
+                sid = ((plan.get("gemini_spec") or {}).get("style")
+                       or plan.get("style") or "")
+                sid = str(sid).lower().replace("_", "-")
+                if sid not in STYLE_ALIASES or sid not in STYLE_DEFAULTS \
+                        or sid not in STYLE_BEATS:
+                    errs.append(
+                        f"{tag}: style {sid or '?'} non indexé pipeline "
+                        f"(alias/défauts/beats requis, sinon demande "
+                        f"introuvable type tkchab merghibi)")
+        elif check == "automation_durable":
+            if plan.get("pipeline_required") or plan.get("realism_required"):
+                from shadowx_automation import INBOX, OUTBOX
+                if not INBOX.exists() or not OUTBOX.exists():
+                    errs.append(
+                        f"{tag}: automatisation pipeline absente "
+                        f"(inbox/outbox requis, run-once idempotent)")
+        elif check == "generation_quality_loop":
+            if plan.get("realism_required") or plan.get("pipeline_required"):
+                try:
+                    from shadowx_generate import providers
+                    if not any(x["available"] for x in providers()):
+                        errs.append(
+                            f"{tag}: aucun fournisseur génération "
+                            f"réaliste disponible (boucle qualité "
+                            f"automatique requise, aucun achat)")
+                except Exception:
+                    errs.append(
+                        f"{tag}: module génération automatique "
+                        f"absent (shadowx_generate requis)")
+        elif check == "character_cache_modifiable":
+            chars = plan.get("characters") or plan.get("cast")
+            if chars:
+                from shadowx_characters import qc_cast
+                profiles = [c for c in chars if isinstance(c, dict)
+                            and "cache_style" in c]
+                if profiles:
+                    qc = qc_cast(profiles)
+                    if qc["verdict"] != "GO":
+                        errs.append(
+                            f"{tag}: cast personnages cache NO-GO "
+                            f"({qc['critical']} critique(s), "
+                            f"{qc['major']} majeur(s)) : "
+                            + "; ".join(d["message"]
+                                        for d in qc["defects"]))
+                names = {str(c.get("name", "")).lower()
+                         for c in chars if isinstance(c, dict)}
+                for sc in scenes:
+                    cap = str(sc.get("text", "")).lower()
+                    for absent in ("hajja fatima", "yassine"):
+                        if absent in cap and absent not in names:
+                            errs.append(
+                                f"{tag}: caption nomme {absent} absent "
+                                "du cast/image cache (identite fausse)")
+        elif check == "subtitle_arabic_terms":
+            # Règle permanente Nabil : تكشيطة / المدمة en arabe exact
+            # dans le sous-titre, aligné sur ce qui est dit.
+            banned = {"tkchab": "التكشيطة", "t9chab": "التكشيطة",
+                      "lmdamma": "المدمة", "mdamma": "المدمة"}
+            texts = [(i, str(s.get("text") or s.get("caption") or ""),
+                      str(s.get("voice") or ""))
+                     for i, s in enumerate(scenes)]
+            texts += [(i, str(c), "") for i, c in
+                      enumerate(plan.get("captions") or [])]
+            for i, cap, voice in texts:
+                for wrong, correct in banned.items():
+                    if re.search(rf"\b{wrong}\b", cap.lower()):
+                        errs.append(
+                            f"{tag}: scène {i} sous-titre {wrong!r} "
+                            f"interdit, écrire {correct!r} en arabe")
+                for term in ("تكشيطة", "المدمة"):
+                    if term in voice and cap and term not in cap:
+                        errs.append(
+                            f"{tag}: scène {i} voix dit {term!r} mais "
+                            f"sous-titre ne l'écrit pas (désaligné)")
+        elif check == "reverse_anti_copy":
+            ph = plan.get("phash_hamming_min")
+            if plan.get("label") in ("decryptage", "décryptage", "decryption"):
+                errs.append(f"{tag}: analyse inverse appelée décryptage "
+                            "interdit (latent/seed irrécupérables)")
+            if ph is not None and ph <= 10:
+                errs.append(f"{tag}: pHash anti-copie {ph} <= 10, "
+                            "pixels source copiés interdits")
+        elif check == "reasoning_coherence":
+            inc = plan.get("incoherences") or []
+            blocking = [i for i in inc if isinstance(i, dict)
+                        and i.get("severity") == "blocking"]
+            if blocking:
+                errs.append(f"{tag}: incohérences raisonnement bloquantes: "
+                            + "; ".join(str(i.get("code")) for i in blocking))
+            cast = {str(c).lower() for c in plan.get("cast_names") or []}
+            replaced = str(plan.get("replaced_person") or "").lower()
+            if replaced and replaced in cast:
+                errs.append(f"{tag}: personne remplacée {replaced!r} "
+                            "toujours présente dans le cast")
+        elif check == "db_trace_required":
+            if plan.get("from_database") and not plan.get("db_trace_id"):
+                errs.append(f"{tag}: génération depuis base sans "
+                            "db_trace_id (historique obligatoire)")
+        elif check in ("variant_lipsync_measured", "variant_novelty_min",
+                       "variant_framing_diversity"):
+            from shadowx_variant_qc import evaluate_variant, is_cache_variant
+            if is_cache_variant(plan):
+                errs += [f"{tag}: {d['message']}"
+                         for d in evaluate_variant(plan)["defects"]
+                         if d["check"] == check]
+        elif check in ("claude_level_label", "claude_lipsync_measured",
+                       "claude_identity_threshold", "joke_dedup"):
+            from shadowx_claude_levels import evaluate as _eval_levels
+            # Ne s'applique qu'aux plans déclarant un niveau/dialogue neuf/
+            # génération ; les plans historiques sans ces faits passent.
+            if any(k in plan for k in ("claimed_level", "level",
+                                       "dialogue_source", "new_joke",
+                                       "generative_model", "new_face",
+                                       "manifest")):
+                errs += [f"{tag}: {d['message']}"
+                         for d in _eval_levels(plan)["defects"]
+                         if d["check"] == check]
+        elif check in ("gemini_voice_bank_reuse",
+                       "defect_solutions_gate"):
+            # Porte solutions défauts récents : ne vise que les plans
+            # sketch déclarant répliques/dialogue/livraison ; les
+            # plans historiques scènes passent sans ces faits.
+            if any(k in plan for k in ("repliques", "replicas",
+                                       "dialogue", "joke_lines",
+                                       "dialogue_source",
+                                       "final_delivery")):
+                from shadowx_defect_solutions import (
+                    evaluate as _eval_solutions)
+                for d in _eval_solutions(plan)["defects"]:
+                    if check == "gemini_voice_bank_reuse" and not (
+                            d["check"] == "voix" or d["code"]
+                            == "voix_bouche_etrangere"):
+                        continue
+                    errs.append(f"{tag}: [{d['check']}] "
+                                f"{d['message']} -> {d['solution']}")
+        elif check in ("regen_not_montage", "regen_logic"):
+            from shadowx_regen import classify
+            c = classify(plan)
+            errs.extend(f"{tag}: {e}" for e in c["errors"])
         elif check == "end_triple_info_forbidden":
             if scenes:
                 end = (scenes[-1].get("text", "") + " " + scenes[-1].get("voice", ""))

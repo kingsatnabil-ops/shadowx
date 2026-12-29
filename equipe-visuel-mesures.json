@@ -1,0 +1,360 @@
+{
+ "sketch-darija": {
+  "palette": [
+   [
+    92,
+    52,
+    34
+   ],
+   [
+    196,
+    112,
+    62
+   ],
+   [
+    255,
+    205,
+    92
+   ]
+  ],
+  "motion_declared": 0.42,
+  "scene_min_dur": 2.8,
+  "fin_min_dur": 3.4,
+  "plan_total_s_voix2p6": 16.0,
+  "plan_durs": [
+   3.15,
+   3.15,
+   3.15,
+   3.15,
+   3.4
+  ],
+  "layouts_distincts": "5/5",
+  "medianes": {
+   "mad_0p5s": 3.46,
+   "changed_pct": 4.59,
+   "entropy": 3.72,
+   "dominant_share": 0.251,
+   "saturation": 0.619,
+   "colorfulness": 74.3,
+   "lapvar": 1463.5,
+   "luma": 96.2
+  },
+  "scenes_en_mouvement": "5/5",
+  "geometrie_code": "Felfel tête 350x360 (32% larg, oreilles->y-330 soit ~760px haut total tête+oreilles), corps jusqu'à fy+430 ; Zina tête 260x260 (24%) ; centres x=390/760-830, y tête 760/850 (40-44% H)",
+  "scenes": [
+   {
+    "role": "accroche",
+    "layout": "salon-large",
+    "mad_0p5s": 3.46,
+    "changed_pct": 4.59,
+    "entropy": 3.72,
+    "dominant_share": 0.252,
+    "saturation": 0.619,
+    "colorfulness": 74.2,
+    "lapvar": 1451.0,
+    "luma": 96.3,
+    "dark_frac": 0.0
+   },
+   {
+    "role": "dialogue",
+    "layout": "champ-zina",
+    "mad_0p5s": 3.46,
+    "changed_pct": 4.59,
+    "entropy": 3.71,
+    "dominant_share": 0.251,
+    "saturation": 0.621,
+    "colorfulness": 74.2,
+    "lapvar": 1387.7,
+    "luma": 96.5,
+    "dark_frac": 0.0
+   },
+   {
+    "role": "escalade",
+    "layout": "escalade-zoom",
+    "mad_0p5s": 3.46,
+    "changed_pct": 4.59,
+    "entropy": 3.72,
+    "dominant_share": 0.252,
+    "saturation": 0.619,
+    "colorfulness": 74.3,
+    "lapvar": 1463.5,
+    "luma": 96.2,
+    "dark_frac": 0.0
+   },
+   {
+    "role": "reaction",
+    "layout": "contrechamp",
+    "mad_0p5s": 4.03,
+    "changed_pct": 5.43,
+    "entropy": 3.77,
+    "dominant_share": 0.246,
+    "saturation": 0.616,
+    "colorfulness": 74.7,
+    "lapvar": 1496.4,
+    "luma": 96.1,
+    "dark_frac": 0.001
+   },
+   {
+    "role": "chute",
+    "layout": "chute-gros-plan",
+    "mad_0p5s": 4.15,
+    "changed_pct": 5.54,
+    "entropy": 3.75,
+    "dominant_share": 0.245,
+    "saturation": 0.618,
+    "colorfulness": 74.5,
+    "lapvar": 1478.1,
+    "luma": 96.1,
+    "dark_frac": 0.0
+   }
+  ]
+ },
+ "melodrame-3d": {
+  "palette": [
+   [
+    38,
+    28,
+    72
+   ],
+   [
+    126,
+    62,
+    104
+   ],
+   [
+    255,
+    190,
+    92
+   ]
+  ],
+  "motion_declared": 0.32,
+  "scene_min_dur": 7.6,
+  "fin_min_dur": 8.2,
+  "plan_total_s_voix2p6": 46.2,
+  "plan_durs": [
+   7.6,
+   7.6,
+   7.6,
+   7.6,
+   7.6,
+   8.2
+  ],
+  "layouts_distincts": "6/6",
+  "medianes": {
+   "mad_0p5s": 2.41,
+   "changed_pct": 3.715,
+   "entropy": 2.745,
+   "dominant_share": 0.34,
+   "saturation": 0.465,
+   "colorfulness": 56.1,
+   "lapvar": 674.25,
+   "luma": 78.2
+  },
+  "scenes_en_mouvement": "6/6",
+  "geometrie_code": "fruit 300x380 (28% larg, 20% H), yeux 48px, robe ->cy+430 (perso ~715px=37% H) ; centres x=360/740, cy=760/735 (39% H) ; silhouette cliffhanger x760-1010 (zone droite)",
+  "scenes": [
+   {
+    "role": "interdit",
+    "layout": "verger-interdit",
+    "mad_0p5s": 2.4,
+    "changed_pct": 3.73,
+    "entropy": 2.59,
+    "dominant_share": 0.346,
+    "saturation": 0.437,
+    "colorfulness": 54.1,
+    "lapvar": 604.0,
+    "luma": 69.0,
+    "dark_frac": 0.0
+   },
+   {
+    "role": "sacrifice",
+    "layout": "atelier-vide",
+    "mad_0p5s": 2.42,
+    "changed_pct": 3.7,
+    "entropy": 2.62,
+    "dominant_share": 0.34,
+    "saturation": 0.438,
+    "colorfulness": 54.1,
+    "lapvar": 656.2,
+    "luma": 69.1,
+    "dark_frac": 0.0
+   },
+   {
+    "role": "ascension",
+    "layout": "boutique-lumiere",
+    "mad_0p5s": 2.76,
+    "changed_pct": 3.87,
+    "entropy": 2.76,
+    "dominant_share": 0.351,
+    "saturation": 0.51,
+    "colorfulness": 62.1,
+    "lapvar": 629.9,
+    "luma": 82.7,
+    "dark_frac": 0.0
+   },
+   {
+    "role": "trahison",
+    "layout": "contrat-vole",
+    "mad_0p5s": 2.78,
+    "changed_pct": 3.84,
+    "entropy": 2.81,
+    "dominant_share": 0.34,
+    "saturation": 0.509,
+    "colorfulness": 62.2,
+    "lapvar": 699.0,
+    "luma": 82.9,
+    "dark_frac": 0.0
+   },
+   {
+    "role": "revelation",
+    "layout": "lettre-cachee",
+    "mad_0p5s": 2.32,
+    "changed_pct": 3.44,
+    "entropy": 2.73,
+    "dominant_share": 0.332,
+    "saturation": 0.43,
+    "colorfulness": 53.9,
+    "lapvar": 692.3,
+    "luma": 73.7,
+    "dark_frac": 0.0
+   },
+   {
+    "role": "cliffhanger",
+    "layout": "porte-ouverte",
+    "mad_0p5s": 2.01,
+    "changed_pct": 3.03,
+    "entropy": 2.97,
+    "dominant_share": 0.325,
+    "saturation": 0.492,
+    "colorfulness": 58.1,
+    "lapvar": 786.4,
+    "luma": 84.7,
+    "dark_frac": 0.0
+   }
+  ]
+ },
+ "action": {
+  "palette": [
+   [
+    18,
+    24,
+    48
+   ],
+   [
+    150,
+    34,
+    44
+   ],
+   [
+    255,
+    196,
+    64
+   ]
+  ],
+  "motion_declared": 0.72,
+  "scene_min_dur": 3.2,
+  "fin_min_dur": 3.8,
+  "plan_total_s_voix2p6": 19.8,
+  "plan_durs": [
+   3.2,
+   3.2,
+   3.2,
+   3.2,
+   3.2,
+   3.8
+  ],
+  "layouts_distincts": "6/6",
+  "medianes": {
+   "mad_0p5s": 8.065,
+   "changed_pct": 8.715,
+   "entropy": 3.27,
+   "dominant_share": 0.332,
+   "saturation": 0.483,
+   "colorfulness": 59.9,
+   "lapvar": 758.05,
+   "luma": 97.5
+  },
+  "scenes_en_mouvement": "6/6",
+  "geometrie_code": "Nour visage r=105 -> 210px (19% larg), perso ny-360..ny+430 = ~790px (41% H), bras écart max 545px ; robot 260x360 centre x~790 ; Nour x=330+90u",
+  "scenes": [
+   {
+    "role": "menace",
+    "layout": "dojo-menace",
+    "mad_0p5s": 7.83,
+    "changed_pct": 8.54,
+    "entropy": 3.28,
+    "dominant_share": 0.33,
+    "saturation": 0.483,
+    "colorfulness": 59.9,
+    "lapvar": 747.5,
+    "luma": 97.1,
+    "dark_frac": 0.0
+   },
+   {
+    "role": "poursuite",
+    "layout": "tatamis-course",
+    "mad_0p5s": 8.07,
+    "changed_pct": 8.6,
+    "entropy": 3.3,
+    "dominant_share": 0.325,
+    "saturation": 0.481,
+    "colorfulness": 59.8,
+    "lapvar": 826.6,
+    "luma": 97.2,
+    "dark_frac": 0.001
+   },
+   {
+    "role": "obstacle",
+    "layout": "barres-mousse",
+    "mad_0p5s": 8.62,
+    "changed_pct": 8.94,
+    "entropy": 3.26,
+    "dominant_share": 0.336,
+    "saturation": 0.483,
+    "colorfulness": 59.9,
+    "lapvar": 768.6,
+    "luma": 98.1,
+    "dark_frac": 0.0
+   },
+   {
+    "role": "combat",
+    "layout": "duel-choregraphie",
+    "mad_0p5s": 8.01,
+    "changed_pct": 8.7,
+    "entropy": 3.29,
+    "dominant_share": 0.33,
+    "saturation": 0.481,
+    "colorfulness": 59.9,
+    "lapvar": 821.5,
+    "luma": 97.8,
+    "dark_frac": 0.0
+   },
+   {
+    "role": "retournement",
+    "layout": "bouton-secret",
+    "mad_0p5s": 8.06,
+    "changed_pct": 8.73,
+    "entropy": 3.26,
+    "dominant_share": 0.336,
+    "saturation": 0.483,
+    "colorfulness": 59.7,
+    "lapvar": 741.7,
+    "luma": 97.9,
+    "dark_frac": 0.0
+   },
+   {
+    "role": "victoire",
+    "layout": "salut-final",
+    "mad_0p5s": 8.08,
+    "changed_pct": 9.06,
+    "entropy": 3.26,
+    "dominant_share": 0.333,
+    "saturation": 0.487,
+    "colorfulness": 60.0,
+    "lapvar": 735.3,
+    "luma": 96.3,
+    "dark_frac": 0.0
+   }
+  ]
+ }
+}

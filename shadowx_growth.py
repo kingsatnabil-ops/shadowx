@@ -150,10 +150,14 @@ def record_use(export_path, *, parent_template="", prompt="", title="",
                 "width": vid.get("width"), "height": vid.get("height"),
                 "bytes": int(fmt.get("size", dst.stat().st_size)),
                 "template_id": tid, "parent_template": parent_template or None,
-                "ingested_at": now(), "source": source}
+                "ingested_at": now(), "source": source,
+                "qc_status": "pending", "rights_status": "unknown",
+                "servable": False}
         new_tpl = {
             "id": tid, "title_fr": title or tid, "category": "variante-cache",
-            "format": variant.get("format", "9:16"), "status": "variant_cache",
+            "format": variant.get("format", "9:16"), "status": "pending_qc",
+            "qc_status": "pending", "rights_status": "unknown",
+            "servable": False,
             "parent_template": parent_template or None,
             "prompt_fr": prompt or "", "variant": variant,
             "preview": clip["file"], "sha256": digest,
@@ -189,7 +193,16 @@ def record_use(export_path, *, parent_template="", prompt="", title="",
     EVENTS.parent.mkdir(parents=True, exist_ok=True)
     with EVENTS.open("a", encoding="utf-8") as f:
         f.write(json.dumps(event, ensure_ascii=False) + "\n")
-    result.update({"before": before, "after": counters(idx)})
+    result.update({"before": before, "after": counters(idx),
+                   "status": "pending_qc", "servable": False,
+                   "note": "ingéré en quarantaine CacheX : QC + droits "
+                           "avant toute réutilisation servable"})
+    try:
+        import shadowx_cachex as _cx
+        _cx.register(path=str(src), title=title or tid if not result.get("dedup") else title,
+                     prompt=prompt, source=source, learn=False)
+    except Exception:
+        pass
     return result
 
 def stats():

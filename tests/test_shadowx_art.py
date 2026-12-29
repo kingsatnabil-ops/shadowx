@@ -1,15 +1,6 @@
 #!/usr/bin/env python3
 """Tests shadowx_art : thèmes, typo, motion borné QC, transitions, rendu."""
-# CI / clone propre : dépendance(s) optionnelle(s) absente(s) -> suite
-# skippée proprement par unittest discover, au lieu d'un échec d'import.
-# Avec Pillow/numpy installés (local), tous les tests tournent comme avant.
-import unittest as _unittest
-try:
-    import PIL  # noqa: F401
-except ImportError as _e:
-    raise _unittest.SkipTest(
-        f"dépendance optionnelle absente: {_e.name} "
-        "(pip install Pillow numpy)")
+import os
 import sys
 from pathlib import Path
 
@@ -18,8 +9,11 @@ from PIL import Image
 
 import shadowx_art as art
 
-PHOTOS = [str(Path(__file__).parent.parent / "examples" / f"sac_{i}.jpg")
-          for i in (1, 2, 3, 4)]  # photos locales optionnelles, absentes du repo
+_PHOTOS_DIR = os.environ.get(
+    "SHADOWX_TEST_PHOTOS_DIR",
+    str(Path(__file__).resolve().parents[4]
+        / "hivernia/videos/viral_hiver/work_pro/photos"))
+PHOTOS = [f"{_PHOTOS_DIR}/sac_{i}.jpg" for i in (1, 2, 3, 4)]
 
 
 def test_themes_complets():

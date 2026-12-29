@@ -1,16 +1,6 @@
 #!/usr/bin/env python3
 """Tests shadowx_audio_pro : musique originale bouclable, SFX, rythme,
 voix (texte/présélections/sous-titres), mix ducking + loudnorm mesurés."""
-# CI / clone propre : dépendance(s) optionnelle(s) absente(s) -> suite
-# skippée proprement par unittest discover, au lieu d'un échec d'import.
-# Avec Pillow/numpy installés (local), tous les tests tournent comme avant.
-import unittest as _unittest
-try:
-    import numpy  # noqa: F401
-except ImportError as _e:
-    raise _unittest.SkipTest(
-        f"dépendance optionnelle absente: {_e.name} "
-        "(pip install Pillow numpy)")
 import subprocess
 import sys
 import tempfile
@@ -25,9 +15,25 @@ import shadowx_audio_pro as ap
 
 class TestMusique(unittest.TestCase):
     def test_ambiances_bpm_90_105(self):
-        self.assertEqual(set(ap.AMBIANCES), {"boutique-luxe", "cafe", "salon"})
+        # commerce 90-105 ; dessin animé + 20 styles (25 déc. 2026)
+        # ont leurs tempos propres, déclarés et bornés.
+        self.assertEqual(set(ap.AMBIANCES),
+                         {"boutique-luxe", "cafe", "salon", "dessin-anime",
+                          "clip-musical", "pub-produit", "histoire-courte",
+                          "humour-manga", "tutoriel", "vlog",
+                          "sketch-darija", "melodrame-3d", "action",
+                          "horreur", "romance", "sport", "voyage",
+                          "cuisine", "education", "news", "gaming",
+                          "animaux", "motivation", "ninja",
+                          "animation-ninja", "qardouch"})
+        # Invariant anti-récurrence : chaque style a son ambiance.
+        from shadowx_qc import STYLE_SPECS
+        for sid, spec in STYLE_SPECS.items():
+            self.assertIn(spec["music"], ap.AMBIANCES, sid)
+        for name in ("boutique-luxe", "cafe", "salon"):
+            self.assertTrue(90 <= ap.AMBIANCES[name]["bpm"] <= 105)
         for a in ap.AMBIANCES.values():
-            self.assertTrue(90 <= a["bpm"] <= 105)
+            self.assertTrue(60 <= a["bpm"] <= 155)
 
     def test_boucle_sans_clic_deterministe(self):
         for amb in ap.AMBIANCES:

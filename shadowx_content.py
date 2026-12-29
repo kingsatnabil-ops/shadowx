@@ -49,7 +49,12 @@ def make_storyboard(title, theme, scenes, plan=None):
                     "sfx": s.get("sfx"), "sfx_gain_db": s.get("sfx_gain_db", -14),
                     "visual_tags": s.get("visual_tags", []),
                     "text": s.get("text", ""), "voice": s.get("voice", ""),
-                    "layer": s.get("layer", "caption")})
+                    "layer": s.get("layer", "caption"),
+                    **{k: s[k] for k in ("layout", "motion", "safe_box",
+                                         "time_of_day", "role",
+                                         "characters", "personnages",
+                                         "dialogue", "lines")
+                       if k in s}})
         t += s["dur"]
     sb = {"title": title, "theme": theme, "duration_s": round(t, 3),
           "approved": False, "scenes": out}
@@ -61,21 +66,42 @@ def qc_storyboard(sb):
     aucune scène >6 s, captions FR+AR présentes et lisibles (<=90 car.),
     SFX connus du catalogue, pas de trou (starts contigus)."""
     errs, expect = [], 0.0
+    # Plafond scène par style (équipe rythme RY-0) : le mélodrame
+    # 7,6 s/scène ne doit plus être rejeté par le plafond universel 6 s.
+    from shadowx_qc import detect_style as _detect_style
+    _plan0 = dict(sb.get("plan") or {})
+    _plan0.setdefault("scenes", sb["scenes"])
+    _plan0.setdefault("title", sb.get("title", ""))
+    _style0 = _detect_style(_plan0)
+    scene_cap = {"sketch-darija": 6.0, "melodrame-3d": 11.0,
+                 "action": 6.5}.get(_style0, 6.0)
+    caption_langs = ("caption_ar",) if _style0 == "sketch-darija" else \
+        ("caption_fr",) if _style0 in ("melodrame-3d", "action") else \
+        ("caption_fr", "caption_ar")
     catalog = {i["id"] for i in json.loads((SFX_DIR / "catalog.json").read_text())["items"]}
     if not sb["scenes"]: errs.append("aucune scène")
     for i, s in enumerate(sb["scenes"]):
         if abs(s["start"] - expect) > 0.01: errs.append(f"scène {i}: trou/chevauchement")
         expect += s["dur"]
-        if s["dur"] > 6: errs.append(f"scène {i}: {s['dur']}s > 6s")
+        if s["dur"] > scene_cap:
+            errs.append(f"scène {i}: {s['dur']}s > {scene_cap}s")
         if i == 0 and not s["caption_fr"]: errs.append("hook: pas de caption scène 1")
-        for lang in ("caption_fr", "caption_ar"):
+        for lang in caption_langs:
             if not s[lang]: errs.append(f"scène {i}: {lang} vide")
             elif len(s[lang]) > 90: errs.append(f"scène {i}: {lang} trop longue")
         if s.get("sfx") and s["sfx"] not in catalog: errs.append(f"scène {i}: sfx inconnu {s['sfx']}")
+    from shadowx_qc import qc_plan, is_cartoon_plan
+    plan = dict(sb.get("plan") or {})
+    plan.setdefault("scenes", sb["scenes"])
+    plan.setdefault("title", sb.get("title", ""))
+    plan.setdefault("theme", sb.get("theme", ""))
     if sb.get("plan") is not None:
-        from shadowx_qc import qc_plan
-        plan = dict(sb["plan"]); plan.setdefault("scenes", sb["scenes"])
         errs += qc_plan(plan)
+    elif is_cartoon_plan(plan) or _style0:
+        # Permanent : un dessin animé sans plan QC ne peut pas passer,
+        # même en omettant vertical/niveau/cartoon.
+        errs += qc_plan(plan) or [
+            "cartoon/style non déclaré: plan QC obligatoire"]
     return errs
 
 # --- Brique 2 : captions SRT/ASS + SFX ---

@@ -235,6 +235,17 @@ def reuse(shared_id, user_id, *, brand, title, price, photo="", color="",
     entry = next((e for e in common["entries"] if e["shared_id"] == shared_id), None)
     if not entry:
         raise SystemExit(f"entrée commune introuvable ou révoquée: {shared_id}")
+    # Re-contrôle à chaque réutilisation : droits révoqués ou
+    # consentement retiré après partage = refus, jamais servi.
+    consents = _load(CONSENTS, {"consents": []}).get("consents", [])
+    consent = next((c for c in consents
+                    if c.get("shared_id") == shared_id), None)
+    if consent is not None and (consent.get("revoked_at")
+                                or consent.get("consent") is not True):
+        raise SystemExit("consentement révoqué : réutilisation refusée")
+    if not rights_approved(entry.get("source_template") or ""):
+        raise SystemExit("droits non approuvés/revoqués : "
+                         "réutilisation refusée")
     base = entry.get("parent_template") or entry["source_template"]
     out = out or str(HERE / f"exports/reuse-{shared_id}-{pseudonym(user_id)}.mp4")
     cmd = [sys.executable, str(HERE / "shadowx.py"), "personalize",

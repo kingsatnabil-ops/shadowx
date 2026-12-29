@@ -24,7 +24,16 @@ from pathlib import Path
 VOICES = {
     "fr": "fr-FR-DeniseNeural",
     "ar": "ar-EG-SalmaNeural",
+    # Darija marocaine : Jamal/Mouna ar-MA, jamais Salma ar-EG
+    # (équipe voix 25 déc. 2026, accent non marocain mesuré).
+    "ar-ma": "ar-MA-JamalNeural",
     "en": "en-US-AriaNeural",
+}
+# Voix legacy absentes de la liste Edge du 25 déc. 2026 mais encore
+# synthétisables : repli automatique journalisé si elles disparaissent.
+VOICE_FALLBACKS = {
+    "fr-FR-DeniseNeural": "fr-FR-YvetteNeural",
+    "fr-FR-HenriNeural": "fr-FR-YvesNeural",
 }
 
 
@@ -70,7 +79,7 @@ def words_to_ass(words: list[dict], font: str = "Noto Sans Arabic") -> str:
 
 
 async def _synthesize_async(text: str, voice: str, out_mp3: Path,
-                            rate: str = "+0%") -> list[dict]:
+                            rate: str = "+0%", pitch: str = "+0Hz") -> list[dict]:
     import edge_tts  # dépendance optionnelle, installée par l'utilisateur
 
     proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
@@ -90,7 +99,7 @@ async def _synthesize_async(text: str, voice: str, out_mp3: Path,
         except ImportError:
             pass
     communicate = edge_tts.Communicate(text, voice, boundary="WordBoundary",
-                                       proxy=proxy, rate=rate)
+                                       proxy=proxy, rate=rate, pitch=pitch)
     words: list[dict] = []
     with open(out_mp3, "wb") as f:
         async for chunk in communicate.stream():
@@ -107,19 +116,36 @@ async def _synthesize_async(text: str, voice: str, out_mp3: Path,
 
 
 def synthesize(text: str, lang: str, out_mp3: str | Path,
-               voice: str | None = None, rate: str = "+0%") -> dict:
-    """Génère voix + timings mot-à-mot. Écrit .mp3, .words.srt, .words.ass."""
+               voice: str | None = None, rate: str = "+0%",
+               pitch: str = "+0Hz") -> dict:
+    """Génère voix + timings mot-à-mot. Écrit .mp3, .words.srt, .words.ass.
+    pitch exposé (équipe voix) ; repli legacy Denise/Henri -> Yvette/Yves
+    automatique et journalisé dans le retour, jamais de démo muette."""
     if lang not in VOICES:
-        raise ValueError(f"langue non supportée: {lang} (fr/ar/en)")
+        raise ValueError(f"langue non supportée: {lang} ({sorted(VOICES)})")
     out_mp3 = Path(out_mp3)
     out_mp3.parent.mkdir(parents=True, exist_ok=True)
-    words = asyncio.run(_synthesize_async(text, voice or VOICES[lang], out_mp3, rate))
+    wanted = voice or VOICES[lang]
+    used, fallback = wanted, None
+    try:
+        words = asyncio.run(_synthesize_async(text, wanted, out_mp3,
+                                              rate, pitch))
+        if not words or not out_mp3.exists() or out_mp3.stat().st_size < 1000:
+            raise RuntimeError(f"voix {wanted} vide")
+    except Exception:
+        if wanted not in VOICE_FALLBACKS:
+            raise
+        used = VOICE_FALLBACKS[wanted]
+        fallback = f"{wanted} -> {used}"
+        words = asyncio.run(_synthesize_async(text, used, out_mp3,
+                                              rate, pitch))
     srt = out_mp3.with_suffix(".words.srt")
     ass = out_mp3.with_suffix(".words.ass")
     srt.write_text(words_to_srt(words), encoding="utf-8")
     ass.write_text(words_to_ass(words), encoding="utf-8")
     return {"mp3": str(out_mp3), "srt": str(srt), "ass": str(ass),
-            "words": len(words),
+            "voice": used, "voice_fallback": fallback,
+            "rate": rate, "pitch": pitch, "words": len(words),
             "duration_s": round(words[-1]["end"], 2) if words else 0.0}
 
 

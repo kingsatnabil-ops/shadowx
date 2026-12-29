@@ -317,7 +317,11 @@ def lookup(query, mother=None):
         if score > best_score:
             best, best_score = e, score
     key, _ = canonical_key("personalize", {"q": query})
-    hit = best is not None and best_score >= max(1, (len(tokens) + 1) // 2)
+    rights = (best or {}).get("rights") or {}
+    servable = (rights.get("status") in ("approuve", "approved")
+                and rights.get("class") != "Bloque")
+    hit = (best is not None and servable
+           and best_score >= max(1, (len(tokens) + 1) // 2))
     event("mother_lookup", {"hit": bool(hit), "score": best_score,
                             "key": key[:16],
                             "entry": best["canonical_key"][:16] if hit else None})
@@ -328,8 +332,10 @@ def lookup(query, mother=None):
                        "title_fr": best["title_fr"], "category": best["category"],
                        "rights": best["rights"],
                        "clip_pointers": best["clip_pointers"]} if hit else None),
+            "servable": bool(hit),
             "next": "personnaliser localement, coût GPU 0" if hit else
-                    "MISS : générer une fois (route gratuite existante) puis register-generation"}
+                    "MISS ou quarantaine droits : générer une fois "
+                    "(route gratuite) puis register-generation + QC/droits"}
 
 def register_generation(query, clip_path, title="", category="generation",
                         license_="own", share_consent=False, mother_path=MOTHER,
@@ -410,7 +416,7 @@ def register_generation(query, clip_path, title="", category="generation",
 
 LEAK_PATTERNS = [r"[\w.+-]+@[\w-]+\.[\w.]+", r"https?://",
                  r"\+\d{2}[\s.]\d(?:[\s.]\d{2}){4}", r"/home/", r"clips/", r"\.mp4"]
-BRAND_WORDS = {"maboutique", "leo", "lila", "bedroom", "shonen", "maboutique"}
+BRAND_WORDS = {"hivernia", "leo", "lila", "bedroom", "shonen", "maboutique"}
 
 def clean_text(s):
     words = [w for w in norm(s).split() if w not in BRAND_WORDS]

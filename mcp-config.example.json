@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "shadowx": {
+      "command": "python3",
+      "args": [
+        "/CHEMIN/VERS/shadowx/shadowx_mcp.py"
+      ]
+    }
+  }
+}

@@ -544,7 +544,7 @@ def _edge_python():
     """Python capable d'importer edge_tts (venv local si besoin)."""
     cands = [os.environ.get("SHADOWX_EDGE_PYTHON"),
              sys.executable,
-]
+             str(Path.home() / "workspace/money-printer-turbo/venv/bin/python")]
     for c in cands:
         if c and Path(c).exists():
             r = subprocess.run([c, "-c", "import edge_tts"],

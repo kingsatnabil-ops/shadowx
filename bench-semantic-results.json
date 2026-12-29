@@ -1,0 +1,257 @@
+{
+  "templates": 120,
+  "clips": 103,
+  "avant": {
+    "moteur": "lexical (avant, seuil >=4)",
+    "requetes": 84,
+    "positives": 68,
+    "hors_catalogue": 16,
+    "p1_pct": 76.5,
+    "hit5_pct": 82.4,
+    "mrr": 0.787,
+    "precision_accepte_pct": 85.0,
+    "faux_acceptes_hors_catalogue": "1/16",
+    "faux_rejetes_positives": "9/68",
+    "latence_mediane_ms": 12.29,
+    "latence_p95_ms": 33.02,
+    "par_langue": {
+      "fr": {
+        "n": 36,
+        "p1_pct": 97.2,
+        "hit5_pct": 100.0
+      },
+      "en": {
+        "n": 16,
+        "p1_pct": 56.2,
+        "hit5_pct": 62.5
+      },
+      "ar": {
+        "n": 16,
+        "p1_pct": 50.0,
+        "hit5_pct": 62.5
+      }
+    },
+    "echecs_p1": [
+      {
+        "lang": "fr",
+        "query": "rivage à la tombée du jour, personne, ambiance romantique",
+        "top1": "musique-femme-rouge",
+        "score": 10,
+        "accepted": true
+      },
+      {
+        "lang": "en",
+        "query": "old town alley lanterns at night no people",
+        "top1": "opus56-voiture-night-drive-neon",
+        "score": 4,
+        "accepted": true
+      },
+      {
+        "lang": "en",
+        "query": "lighthouse on the coast at dusk",
+        "top1": "ecom-produit-zoom",
+        "score": 0,
+        "accepted": false
+      },
+      {
+        "lang": "en",
+        "query": "sparkling necklace gift studio",
+        "top1": "ecom-chaussure-rotation-360",
+        "score": 10,
+        "accepted": true
+      },
+      {
+        "lang": "en",
+        "query": "perfume bottle golden spray",
+        "top1": "opus56-voiture-route-cotiere-golden",
+        "score": 8,
+        "accepted": true
+      },
+      {
+        "lang": "en",
+        "query": "waterfall mist in the forest",
+        "top1": "ecom-produit-zoom",
+        "score": 0,
+        "accepted": false
+      },
+      {
+        "lang": "en",
+        "query": "kid with red balloon in the park",
+        "top1": "var-bds-vol13-nature-06a-d5fa0310",
+        "score": 5,
+        "accepted": true
+      },
+      {
+        "lang": "en",
+        "query": "swimming pool resort night reflections",
+        "top1": "var-bds-vol12-nature-02a-87f1b2d3",
+        "score": 5,
+        "accepted": true
+      },
+      {
+        "lang": "ar",
+        "query": "شاطئ عند الغروب بدون أشخاص أغنية هادئة",
+        "top1": "musique-femme-rouge",
+        "score": 3,
+        "accepted": false
+      },
+      {
+        "lang": "ar",
+        "query": "مدينة قديمة أزقة فوانيس ليلا",
+        "top1": "musique-femme-rouge",
+        "score": 3,
+        "accepted": false
+      },
+      {
+        "lang": "ar",
+        "query": "منارة على الساحل عند الغروب",
+        "top1": "resto-terrasse-coucher-soleil",
+        "score": 4,
+        "accepted": true
+      },
+      {
+        "lang": "ar",
+        "query": "شلال ضباب غابة",
+        "top1": "ecom-produit-zoom",
+        "score": 0,
+        "accepted": false
+      },
+      {
+        "lang": "ar",
+        "query": "صحراء كثبان رملية غروب",
+        "top1": "musique-femme-rouge",
+        "score": 3,
+        "accepted": false
+      },
+      {
+        "lang": "ar",
+        "query": "سيارة فاخرة طريق ساحلي",
+        "top1": "ecom-produit-zoom",
+        "score": 0,
+        "accepted": false
+      },
+      {
+        "lang": "ar",
+        "query": "سوار لامع هدية",
+        "top1": "ecom-bijoux-etrennes-20s",
+        "score": 5,
+        "accepted": true
+      },
+      {
+        "lang": "ar",
+        "query": "مسبح منتجع ليلا انعكاسات",
+        "top1": "ecom-produit-zoom",
+        "score": 0,
+        "accepted": false
+      }
+    ],
+    "faux_acceptes": [
+      {
+        "lang": "fr",
+        "query": "bonhomme de neige luge hiver montagne",
+        "top1": "var-bds-vol13-nature-03b-5af4976e",
+        "score": 6
+      }
+    ],
+    "faux_rejetes": [
+      {
+        "lang": "en",
+        "query": "lighthouse on the coast at dusk",
+        "top1": "ecom-produit-zoom",
+        "score": 0
+      },
+      {
+        "lang": "en",
+        "query": "waterfall mist in the forest",
+        "top1": "ecom-produit-zoom",
+        "score": 0
+      },
+      {
+        "lang": "en",
+        "query": "luxury car coastal road at dusk",
+        "top1": "var-vol14-midnight-drive-test-pro-070e030e",
+        "score": 3
+      },
+      {
+        "lang": "ar",
+        "query": "شاطئ عند الغروب بدون أشخاص أغنية هادئة",
+        "top1": "musique-femme-rouge",
+        "score": 3
+      },
+      {
+        "lang": "ar",
+        "query": "مدينة قديمة أزقة فوانيس ليلا",
+        "top1": "musique-femme-rouge",
+        "score": 3
+      },
+      {
+        "lang": "ar",
+        "query": "شلال ضباب غابة",
+        "top1": "ecom-produit-zoom",
+        "score": 0
+      },
+      {
+        "lang": "ar",
+        "query": "صحراء كثبان رملية غروب",
+        "top1": "musique-femme-rouge",
+        "score": 3
+      },
+      {
+        "lang": "ar",
+        "query": "سيارة فاخرة طريق ساحلي",
+        "top1": "ecom-produit-zoom",
+        "score": 0
+      },
+      {
+        "lang": "ar",
+        "query": "مسبح منتجع ليلا انعكاسات",
+        "top1": "ecom-produit-zoom",
+        "score": 0
+      }
+    ]
+  },
+  "apres": {
+    "moteur": "sémantique local (après)",
+    "requetes": 84,
+    "positives": 68,
+    "hors_catalogue": 16,
+    "p1_pct": 98.5,
+    "hit5_pct": 100.0,
+    "mrr": 0.993,
+    "precision_accepte_pct": 98.5,
+    "faux_acceptes_hors_catalogue": "0/16",
+    "faux_rejetes_positives": "0/68",
+    "latence_mediane_ms": 4.71,
+    "latence_p95_ms": 7.96,
+    "par_langue": {
+      "fr": {
+        "n": 36,
+        "p1_pct": 100.0,
+        "hit5_pct": 100.0
+      },
+      "en": {
+        "n": 16,
+        "p1_pct": 100.0,
+        "hit5_pct": 100.0
+      },
+      "ar": {
+        "n": 16,
+        "p1_pct": 93.8,
+        "hit5_pct": 100.0
+      }
+    },
+    "echecs_p1": [
+      {
+        "lang": "ar",
+        "query": "سوار لامع هدية",
+        "top1": "ecom-bijoux-etrennes-20s",
+        "score": 71.1,
+        "accepted": true
+      }
+    ],
+    "faux_acceptes": [],
+    "faux_rejetes": [],
+    "index_build_ms": 1112.8,
+    "seuil_hit": 38.0
+  }
+}

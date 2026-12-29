@@ -116,4 +116,6 @@ echo "  1. Voir le catalogue :   $PYTHON_A_UTILISER shadowx.py list"
 echo "  2. Chercher un clip :    $PYTHON_A_UTILISER shadowx.py search \"bijou tennis\""
 echo "  3. Voir les compteurs :  $PYTHON_A_UTILISER shadowx.py stats"
 echo "Guide complet pour testeurs : README-TESTEURS.md"
+echo "Agent IA (Claude MCP / ChatGPT API / CLI) : AGENT-ACCESS.md"
+echo "  $PYTHON_A_UTILISER shadowx_agent.py capabilities"
 exit 0

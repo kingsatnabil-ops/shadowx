@@ -1,20 +1,21 @@
+# Secrets — jamais dans le pack public
+.env
+.env.*
+.owner-approval.json
+*.pem
+*.key
+# Environnements et caches Python
+.venv*/
 __pycache__/
+*.pyc
+# Données locales (cache, jobs, voix, registres, vidéos) — hors pack
+data/*
+!data/agent-skills/
+!data/agent-skills/**
 exports/
 jobs/
+inbox/
 previews/
-ui/exports/
-bench-*-out/
 *.mp4
-*.wav
 *.mp3
-share-consents.json
-data/misses.jsonl
-data/growth-events.jsonl
-data/learn-events.jsonl
-data/lookups.jsonl
-data/provenance.jsonl
-data/share-events.jsonl
-data/pro-cache/
-data/render-cache/
-*.bak-*
-.venv/
+*.wav

@@ -46,7 +46,7 @@ HIT_SRC = HERE / "data/pro-cache/31bb8e300cda29912f83076ec4aec798e7726ddb4cea37d
 MISS_SRC = HERE / "exports/demo-shadowx-15s.mp4"
 QUERIES = [
     "je veux une vidéo plage au crépuscule pour un slow jam, sans personnage",
-    "vidéo pour mon collier tennis, marque MaBoutique, prix 24,99 €",
+    "vidéo pour mon collier tennis, marque Hivernia, prix 24,99 €",
     "histoire Léo et Lila au parc avec un ballon",
     "méthode plan de scène film avant génération",
     "clip marina et yachts la nuit pour ma playlist rnb, sans personnage",
@@ -224,7 +224,7 @@ chiffre estimé. Relancer le script régénère ce rapport et
 ## Reproduire
 
 ```bash
-cd .
+cd ~/workspace/gpu-video/cache/shadowx-autonome
 PYTHONDONTWRITEBYTECODE=1 python3 bench_proof.py --runs {r['runs']}
 ```
 

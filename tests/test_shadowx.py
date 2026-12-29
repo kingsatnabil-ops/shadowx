@@ -162,7 +162,9 @@ class TestBuildImprovements(unittest.TestCase):
     def test_tags_durs_filtre_personnes_moment(self):
         idx = mgr.load_index()
         nat = [t for t in idx["templates"] if "nature-" in (t.get("parent_template") or "")]
-        self.assertEqual(len(nat), 20)
+        # Invariant, pas instantané : le cache grandit à chaque usage
+        # (20 au départ, 36 le 25 déc.) — exiger le socle, pas un compte figé.
+        self.assertGreaterEqual(len(nat), 20)
         for t in nat:  # descriptions + keywords DANS l'index, pas le gestionnaire
             self.assertTrue(t.get("description_fr") and t.get("keywords"))
             self.assertEqual(t["tags"]["personnes"], 0)

@@ -1,13 +1,3 @@
-# CI / clone propre : dépendance(s) optionnelle(s) absente(s) -> suite
-# skippée proprement par unittest discover, au lieu d'un échec d'import.
-# Avec Pillow/numpy installés (local), tous les tests tournent comme avant.
-import unittest as _unittest
-try:
-    import PIL  # noqa: F401
-except ImportError as _e:
-    raise _unittest.SkipTest(
-        f"dépendance optionnelle absente: {_e.name} "
-        "(pip install Pillow numpy)")
 import copy, json, sys, tempfile
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
@@ -77,8 +67,8 @@ def test_critical_defect_learned_and_reproduction_rejected():
     errs = check_plan_learned(bad, rules=rules)
     assert errs and "appris" in errs[0], errs
     # intégration QC : la règle apprise bloque aussi via qc_plan
-    assert any("appris" in e for e in qc_plan(bad, learned_rules=rules))
-    assert qc_plan(GOOD, learned_rules=rules) == []
+    assert any("appris" in e for e in qc_plan(bad, _learned_rules_for_tests=rules))
+    assert qc_plan(GOOD, _learned_rules_for_tests=rules) == []
 
 
 def test_repeated_medium_promotes_single_does_not():
@@ -132,6 +122,26 @@ def test_qc_events_learn_and_unknown_check_refused():
         pass
     assert stats(ev, ru)["learned_blocking_rules"] == 1
 
+
+
+
+def test_load_rules_corrompu_fail_closed():
+    ev, ru = tmp()
+    ru.write_text("{corrompu", encoding="utf-8")
+    try:
+        load_rules(ru)
+        raise AssertionError("règles corrompues acceptées en silence")
+    except ValueError:
+        pass
+
+
+def test_record_qc_style_mappe_defaut():
+    ev, ru = tmp()
+    record_qc(["style action sécurité mesurée: gore dans le texte"],
+              events_path=ev, rules_path=ru)
+    rules = load_rules(ru)
+    assert len(rules) == 1 and rules[0]["check"] == "style_action", rules
+    assert rules[0]["defect_code"] == "style_action_gore"
 
 if __name__ == "__main__":
     for n, f in list(globals().items()):

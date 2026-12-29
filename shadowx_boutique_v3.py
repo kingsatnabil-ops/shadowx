@@ -35,7 +35,7 @@ from shadowx_qc_visuel import assert_qc_visuel, analyze as qc_visuel_analyze
 from shadowx_templates_pro import build_storyboard_pro, DURATIONS
 
 W, H = art.W, art.H
-PHOTOS_DIR = ROOT / "examples" / "photos"  # photos démo locales, non incluses au repo (droits)
+PHOTOS_DIR = Path.home() / "workspace/hivernia/videos/viral_hiver/work_pro/photos"
 DEFAULT_PHOTOS = [str(PHOTOS_DIR / f"sac_{i}.jpg") for i in range(1, 5)]
 # sac_1 face noir studio, sac_2 porté main, sac_3 face crème studio,
 # sac_4 porté épaule (ordre manifeste v2)

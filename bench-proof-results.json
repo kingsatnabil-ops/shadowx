@@ -1,0 +1,281 @@
+{
+  "date_utc": "2026-12-24T23:51:01+00:00",
+  "date_casablanca": "2026-12-24T23:51:01+00:00",
+  "machine": {
+    "platform": "Linux-7.0.0-58-generic-x86_64-with-glibc2.39",
+    "cpu_count": 4,
+    "mem_total_gib": 7.8,
+    "python": "3.12.3",
+    "ffmpeg": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers"
+  },
+  "index": {
+    "templates_count": 120,
+    "clips_count": 103,
+    "templates_len": 120
+  },
+  "files": {
+    "hit_source": {
+      "path": "data/pro-cache/31bb8e300cda29912f83076ec4aec798e7726ddb4cea37d2303801b323fcfd8d.mp4",
+      "bytes": 7360103,
+      "duration_s": 15.067,
+      "bit_rate": 3908019,
+      "video": "h264 1080x1920 @30/1",
+      "audio": "aac",
+      "sha256": "6e9ca43c8628b9075cfd8ff5f0e5679ded5d8d31dd609b0cbb56e3f8cf960c85"
+    },
+    "miss_source": {
+      "path": "exports/demo-shadowx-15s.mp4",
+      "bytes": 13629039,
+      "duration_s": 15.067,
+      "bit_rate": 7236657,
+      "video": "h264 1080x1920 @30/1",
+      "audio": "aac",
+      "sha256": "8613dd52bcaa31f1e83eff81e1202617f53ee5066c18bda01a8e7d0be42f03dd"
+    },
+    "miss_output_run1": {
+      "path": "bench-proof-out/20261224-235101/miss-1x1-1.mp4",
+      "bytes": 6333720,
+      "duration_s": 15.1,
+      "bit_rate": 3355613,
+      "video": "h264 1080x1080 @30/1",
+      "audio": "aac",
+      "sha256": "de813eb1c89db89e0dac05e1ca30611bc1c42368367680958089826ed066e7e2"
+    }
+  },
+  "hit_cache_lookup_copy_sha256": {
+    "runs_s": [
+      0.0184,
+      0.0462,
+      0.0156,
+      0.0191,
+      0.0369
+    ],
+    "median_s": 0.0191,
+    "min_s": 0.0156,
+    "max_s": 0.0462,
+    "n": 5
+  },
+  "miss_ffmpeg_export_1x1": {
+    "runs_s": [
+      46.0032,
+      57.0541,
+      37.785,
+      36.0168,
+      35.4399
+    ],
+    "median_s": 37.785,
+    "min_s": 35.4399,
+    "max_s": 57.0541,
+    "n": 5
+  },
+  "ratio_miss_over_hit_median": 1978.3,
+  "search_index_load": {
+    "runs_s": [
+      0.0171,
+      0.0025,
+      0.0019,
+      0.0018,
+      0.0018
+    ],
+    "median_s": 0.0019,
+    "min_s": 0.0018,
+    "max_s": 0.0171,
+    "n": 5
+  },
+  "search_parse_score_all_queries": {
+    "runs_s": [
+      0.0139,
+      0.0102,
+      0.0101,
+      0.0101,
+      0.0101,
+      0.0127,
+      0.0125,
+      0.0125,
+      0.0125,
+      0.0124,
+      0.0123,
+      0.0122,
+      0.0123,
+      0.0122,
+      0.0122,
+      0.0159,
+      0.0123,
+      0.0123,
+      0.0123,
+      0.0123,
+      0.0101,
+      0.0099,
+      0.0099,
+      0.0099,
+      0.0105
+    ],
+    "median_s": 0.0123,
+    "min_s": 0.0099,
+    "max_s": 0.0159,
+    "n": 25
+  },
+  "search_per_query": [
+    {
+      "query": "je veux une vidéo plage au crépuscule pour un slow jam, sans personnage",
+      "intent": "musique_nature",
+      "top3": [
+        [
+          38,
+          "var-test-plage-slowjam-2026-12-23-45571db0"
+        ],
+        [
+          37,
+          "var-bds-vol13-nature-01a-12bb65ce"
+        ],
+        [
+          35,
+          "var-bds-vol12-nature-01a-ace0acca"
+        ]
+      ],
+      "runs_s": [
+        0.0139,
+        0.0102,
+        0.0101,
+        0.0101,
+        0.0101
+      ],
+      "median_s": 0.0101,
+      "min_s": 0.0101,
+      "max_s": 0.0139,
+      "n": 5
+    },
+    {
+      "query": "vidéo pour mon collier tennis, marque Hivernia, prix 24,99 €",
+      "intent": "ecommerce",
+      "top3": [
+        [
+          20,
+          "ecom-27-collier-tennis-eclat"
+        ],
+        [
+          17,
+          "var-ecom-27-collier-tennis-eclat-898777c6"
+        ],
+        [
+          16,
+          "var-ecom-27-collier-tennis-eclat-d1dd962e"
+        ]
+      ],
+      "runs_s": [
+        0.0127,
+        0.0125,
+        0.0125,
+        0.0125,
+        0.0124
+      ],
+      "median_s": 0.0125,
+      "min_s": 0.0124,
+      "max_s": 0.0127,
+      "n": 5
+    },
+    {
+      "query": "histoire Léo et Lila au parc avec un ballon",
+      "intent": "enfants",
+      "top3": [
+        [
+          31,
+          "enfant-ballon"
+        ],
+        [
+          19,
+          "var-agent-leo-lila-short-short3-video-v2-6bfb43d0"
+        ],
+        [
+          19,
+          "var-agent-leo-lila-short-short3-orchestre-10-8ad77406"
+        ]
+      ],
+      "runs_s": [
+        0.0123,
+        0.0122,
+        0.0123,
+        0.0122,
+        0.0122
+      ],
+      "median_s": 0.0122,
+      "min_s": 0.0122,
+      "max_s": 0.0123,
+      "n": 5
+    },
+    {
+      "query": "méthode plan de scène film avant génération",
+      "intent": "methode",
+      "top3": [
+        [
+          36,
+          "method-higgsfield-film-scene-plan"
+        ],
+        [
+          22,
+          "method-higgsfield-film-take-check"
+        ],
+        [
+          22,
+          "method-higgsfield-previz-to-film"
+        ]
+      ],
+      "runs_s": [
+        0.0159,
+        0.0123,
+        0.0123,
+        0.0123,
+        0.0123
+      ],
+      "median_s": 0.0123,
+      "min_s": 0.0123,
+      "max_s": 0.0159,
+      "n": 5
+    },
+    {
+      "query": "clip marina et yachts la nuit pour ma playlist rnb, sans personnage",
+      "intent": "musique_nature",
+      "top3": [
+        [
+          37,
+          "var-bds-vol12-nature-08b-784a359e"
+        ],
+        [
+          32,
+          "var-bds-vol12-nature-02b-ab057c52"
+        ],
+        [
+          23,
+          "var-bds-vol12-nature-02a-87f1b2d3"
+        ]
+      ],
+      "runs_s": [
+        0.0101,
+        0.0099,
+        0.0099,
+        0.0099,
+        0.0105
+      ],
+      "median_s": 0.0099,
+      "min_s": 0.0099,
+      "max_s": 0.0105,
+      "n": 5
+    }
+  ],
+  "cli_search_subprocess": {
+    "runs_s": [
+      0.0969,
+      0.0782,
+      0.0802,
+      0.081,
+      0.079
+    ],
+    "median_s": 0.0802,
+    "min_s": 0.0782,
+    "max_s": 0.0969,
+    "n": 5,
+    "last_line": "HIT cache coût GPU 0"
+  },
+  "outdir": "bench-proof-out/20261224-235101",
+  "runs": 5
+}

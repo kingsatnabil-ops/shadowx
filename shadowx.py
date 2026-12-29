@@ -3,9 +3,9 @@
 Commandes:
   list                         catalogue 29 templates + clips
   search "bijou tennis"        trouve template cache (hit = coût GPU 0)
-  personalize --template ecom-27-collier-tennis-eclat --brand MaBoutique \
+  personalize --template ecom-27-collier-tennis-eclat --brand Hivernia \
       --title "Collier tennis" --price "24,99 €" --old-price "34,99 €" \
-      --photo photo-produit.webp \
+      --photo ../assets/bijoux-etrennes-hivernia/collier-tennis.webp \
       --color "#7C2D4E" --out exports/demo.mp4
   preview exports/demo.mp4     frame JPG de contrôle
   ingest nouveau.mp4 --id mon-template --title "..." --prompt "..."
@@ -88,7 +88,7 @@ def main():
     s=sub.add_parser('search'); s.add_argument('q')
     p=sub.add_parser('personalize')
     p.add_argument('--template',default='ecom-27-collier-tennis-eclat'); p.add_argument('--input',default='')
-    p.add_argument('--brand',default='MaBoutique'); p.add_argument('--title',default='Collier tennis')
+    p.add_argument('--brand',default='Hivernia'); p.add_argument('--title',default='Collier tennis')
     p.add_argument('--price',default='24,99 €'); p.add_argument('--old-price',default='')
     p.add_argument('--promo',default=''); p.add_argument('--color',default='#7C2D4E')
     p.add_argument('--photo',default=''); p.add_argument('--logo',default='')

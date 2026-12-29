@@ -1,0 +1,1007 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "ShadowX Agent API (web)",
+  "version": "1.2.0",
+  "description": "Outils ShadowX pour Claude/ChatGPT. Serveur = HTTPS du propriétaire vers shadowx_web.py local. Rendu opt-in + consentement, aucune publication, aucun partage via agent."
+ },
+ "servers": [
+  {
+   "url": "https://REMPLACER-PAR-TON-TUNNEL.example"
+  }
+ ],
+ "components": {
+  "securitySchemes": {
+   "bearerAuth": {
+    "type": "http",
+    "scheme": "bearer"
+   }
+  }
+ },
+ "security": [
+  {
+   "bearerAuth": []
+  }
+ ],
+ "paths": {
+  "/v1/automation": {
+   "post": {
+    "operationId": "shadowx_automation",
+    "summary": "Automatisation pipeline : 1 cycle run-once (paquets Gemini outbox, ingest inbox QC, retry, export 9:16, backup, STATUS). Ne publie rien.",
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {}
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Résultat JSON ShadowX"
+     },
+     "401": {
+      "description": "Jeton requis"
+     },
+     "422": {
+      "description": "Refus QC/permission"
+     }
+    }
+   }
+  },
+  "/v1/brain": {
+   "post": {
+    "operationId": "shadowx_brain",
+    "summary": "Principe unifié + PASSERELLE anciens clients : si shadowx_feed_skill, shadowx_skills ou shadowx_new_video sont absents de ta liste d'outils en cache (Claude/ChatGPT), appelle shadowx_brain avec request = JSON {\"shadowx_action\": \"feed_skill\" ou \"skills\" ou \"new_video\", \"consent\": true, ...champs de l'outil visé} : même écriture/rendu, mêmes portes propriétaire+consentement. Sinon raisonnement + auto-learn. Ne paie et ne publie rien.",
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "request": {
+          "type": "string",
+          "description": "demande libre, OU JSON passerelle {\"shadowx_action\": \"feed_skill\"|\"skills\"|\"new_video\"|\"cachex\", \"consent\": true, ...} si ces outils sont absents de ta liste en cache"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Résultat JSON ShadowX"
+     },
+     "401": {
+      "description": "Jeton requis"
+     },
+     "422": {
+      "description": "Refus QC/permission"
+     }
+    }
+   }
+  },
+  "/v1/cache-versions": {
+   "post": {
+    "operationId": "shadowx_cache_versions",
+    "summary": "Versions multiples / nouvelles blagues depuis le cache : réassemblage de répliques Gemini exactes (banque de voix) sur leurs plans source, lip-sync mesuré (offset <=40 ms, couverture >=90 %), rendu 9:16 direct. consent=true requis. L1/L2, jamais TTS/clone/génération.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "consent"
+        ],
+        "properties": {
+         "names": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "count": {
+          "type": "integer"
+         },
+         "consent": {
+          "type": "boolean"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Résultat JSON ShadowX"
+     },
+     "401": {
+      "description": "Jeton requis"
+     },
+     "422": {
+      "description": "Refus QC/permission"
+     }
+    }
+   }
+  },
+  "/v1/cachex": {
+   "post": {
+    "operationId": "shadowx_cachex",
+    "summary": "CacheX complet : calculé une fois, réutilisé par tous. action=status|doctor|search|plan (lecture : décision L0-L3, hit servable = 0 génération, routes gratuites sinon) ou sync|register|reuse|feedback (écriture : allow_render + consent=true strict ; QC + droits + consentement avant tout service, quarantaine sinon). Partage/révocation : jamais via agent. Ne paie/publie rien.",
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "action": {
+          "type": "string",
+          "enum": [
+           "status",
+           "doctor",
+           "search",
+           "plan",
+           "sync",
+           "register",
+           "reuse",
+           "feedback"
+          ],
+          "description": "status/doctor/search/plan = lecture, décision L0-L3 avant calcul ; sync/register/reuse/feedback = écriture, consent=true strict requis"
+         },
+         "request": {
+          "type": "string",
+          "description": "demande pour plan/search"
+         },
+         "query": {
+          "type": "string"
+         },
+         "photoreal": {
+          "type": "boolean"
+         },
+         "force_new": {
+          "type": "boolean",
+          "description": "true = nouvelles images, cache montré en alternative jamais servi"
+         },
+         "format": {
+          "type": "string"
+         },
+         "duration_s": {
+          "type": "number"
+         },
+         "dialogue": {
+          "type": "boolean"
+         },
+         "new_face": {
+          "type": "boolean"
+         },
+         "asset_id": {
+          "type": "string"
+         },
+         "verdict": {
+          "type": "string",
+          "enum": [
+           "positive",
+           "negative",
+           "GO",
+           "NO-GO"
+          ]
+         },
+         "defects": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "kind": {
+          "type": "string"
+         },
+         "path": {
+          "type": "string"
+         },
+         "recipe": {
+          "type": "object"
+         },
+         "title": {
+          "type": "string"
+         },
+         "prompt": {
+          "type": "string"
+         },
+         "source": {
+          "type": "string"
+         },
+         "qc_verdict": {
+          "type": "string",
+          "enum": [
+           "GO",
+           "NO-GO",
+           "pending"
+          ]
+         },
+         "rights_status": {
+          "type": "string",
+          "enum": [
+           "approved",
+           "owned",
+           "licensed",
+           "unknown",
+           "blocked"
+          ]
+         },
+         "rights_basis": {
+          "type": "string"
+         },
+         "consent_share": {
+          "type": "boolean"
+         },
+         "contributor": {
+          "type": "string"
+         },
+         "consent": {
+          "type": "boolean",
+          "description": "true pour toute écriture CacheX"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Résultat JSON ShadowX"
+     },
+     "401": {
+      "description": "Jeton requis"
+     },
+     "422": {
+      "description": "Refus QC/permission"
+     }
+    }
+   }
+  },
+  "/v1/capabilities": {
+   "post": {
+    "operationId": "shadowx_capabilities",
+    "summary": "Version, styles, permissions effectives, limites.",
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {}
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Résultat JSON ShadowX"
+     },
+     "401": {
+      "description": "Jeton requis"
+     },
+     "422": {
+      "description": "Refus QC/permission"
+     }
+    }
+   }
+  },
+  "/v1/characters": {
+   "post": {
+    "operationId": "shadowx_characters",
+    "summary": "Personnages cache modifiables voix/caractere/physique, cast QC distinctness, aucun nouveau visage invente. Ne publie rien.",
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {}
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Résultat JSON ShadowX"
+     },
+     "401": {
+      "description": "Jeton requis"
+     },
+     "422": {
+      "description": "Refus QC/permission"
+     }
+    }
+   }
+  },
+  "/v1/doctor": {
+   "post": {
+    "operationId": "shadowx_doctor",
+    "summary": "Santé locale en 1 appel : Python, ffmpeg, cache, styles, règles, permissions. Verdict GO/NO-GO, aucun réseau.",
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {}
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Résultat JSON ShadowX"
+     },
+     "401": {
+      "description": "Jeton requis"
+     },
+     "422": {
+      "description": "Refus QC/permission"
+     }
+    }
+   }
+  },
+  "/v1/feed-skill": {
+   "post": {
+    "operationId": "shadowx_feed_skill",
+    "summary": "ALIMENTER ShadowX en skill (savoir-faire texte) : Claude/ChatGPT/Antigravity/Grok Build écrivent un skill QC/montage/prompt/personnage/voix/style/scénario/technique que ShadowX conserve et ressert aux agents. Champs : name, title, category, description, instructions (quand l'utiliser + procédure/QC), source (ton nom d'agent), tags, examples ; ou skills=[...] (max 10). Exige allow_write_skills + consent=true. QC auto : secret refusé, doute = quarantaine, doublon SHA refusé. Texte seul, jamais de code exécuté, ne paie/publie rien.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "consent"
+        ],
+        "properties": {
+         "name": {
+          "type": "string",
+          "description": "slug unique, ex. qc-pilote-visible"
+         },
+         "title": {
+          "type": "string"
+         },
+         "category": {
+          "type": "string",
+          "enum": [
+           "qc",
+           "montage",
+           "prompt",
+           "personnage",
+           "voix",
+           "style",
+           "scenario",
+           "technique",
+           "distribution",
+           "autre"
+          ]
+         },
+         "description": {
+          "type": "string",
+          "description": "20-500 caractères : ce que le skill apporte"
+         },
+         "instructions": {
+          "type": "string",
+          "description": "savoir-faire concret 80-20000 caractères : quand l'utiliser + procédure/QC + limites. Aucun secret."
+         },
+         "source": {
+          "type": "string",
+          "description": "ton nom d'agent : claude, chatgpt, antigravity, grok-build, muse…"
+         },
+         "tags": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "examples": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "consent": {
+          "type": "boolean",
+          "description": "true quand l'utilisateur demande d'alimenter ShadowX"
+         },
+         "skills": {
+          "type": "array",
+          "maxItems": 10,
+          "description": "lot de skills (mêmes champs), alternative aux champs simples",
+          "items": {
+           "type": "object",
+           "properties": {
+            "name": {
+             "type": "string",
+             "description": "slug unique, ex. qc-pilote-visible"
+            },
+            "title": {
+             "type": "string"
+            },
+            "category": {
+             "type": "string",
+             "enum": [
+              "qc",
+              "montage",
+              "prompt",
+              "personnage",
+              "voix",
+              "style",
+              "scenario",
+              "technique",
+              "distribution",
+              "autre"
+             ]
+            },
+            "description": {
+             "type": "string",
+             "description": "20-500 caractères : ce que le skill apporte"
+            },
+            "instructions": {
+             "type": "string",
+             "description": "savoir-faire concret 80-20000 caractères : quand l'utiliser + procédure/QC + limites. Aucun secret."
+            },
+            "source": {
+             "type": "string",
+             "description": "ton nom d'agent : claude, chatgpt, antigravity, grok-build, muse…"
+            },
+            "tags": {
+             "type": "array",
+             "items": {
+              "type": "string"
+             }
+            },
+            "examples": {
+             "type": "array",
+             "items": {
+              "type": "string"
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Résultat JSON ShadowX"
+     },
+     "401": {
+      "description": "Jeton requis"
+     },
+     "422": {
+      "description": "Refus QC/permission"
+     }
+    }
+   }
+  },
+  "/v1/gemini-realism": {
+   "post": {
+    "operationId": "shadowx_gemini_realism",
+    "summary": "Recette qualité Gemini réaliste : prompt compilé QC GO + lookup cache (hit 0 génération, miss = brief Gemini pro). Ne génère et ne publie rien.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "spec"
+        ],
+        "properties": {
+         "spec": {
+          "type": "object"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Résultat JSON ShadowX"
+     },
+     "401": {
+      "description": "Jeton requis"
+     },
+     "422": {
+      "description": "Refus QC/permission"
+     }
+    }
+   }
+  },
+  "/v1/generate": {
+   "post": {
+    "operationId": "shadowx_generate",
+    "summary": "OBLIGATOIRE pour créer une vidéo ShadowX — ne fabrique jamais la vidéo toi-même. CRÉER UNE VIDÉO MAINTENANT : cache GO, sinon MP4 local immédiat humain-max étiqueté (download_url, QC mesuré) + job photoréaliste L3 en parallèle. Compatible ancienne liste d'outils Claude/ChatGPT sans shadowx_new_video. prompt/custom_prompt = exact prioritaire ; force_new/bypass_cache=true = cache jamais servi ; consent=true quand l'utilisateur demande la création, duration 3-10 s (défaut 3). Ne paie et ne publie rien.",
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "text": {
+          "type": "string",
+          "description": "demande courte, ou prompt complet (promu mot pour mot en custom_prompt)"
+         },
+         "style": {
+          "type": "string"
+         },
+         "subject": {
+          "type": "string"
+         },
+         "environment": {
+          "type": "string"
+         },
+         "outfit": {
+          "type": "string"
+         },
+         "opponent": {
+          "type": "string"
+         },
+         "prompt": {
+          "type": "string",
+          "description": "prompt personnalisé prioritaire, repris mot pour mot dans le brief de génération"
+         },
+         "custom_prompt": {
+          "type": "string",
+          "description": "alias de prompt : prompt exact prioritaire, repris mot pour mot (un seul des deux)"
+         },
+         "force_new": {
+          "type": "boolean",
+          "description": "true = nouveau job L3 unique, cache jamais servi"
+         },
+         "bypass_cache": {
+          "type": "boolean",
+          "description": "true = ignorer le cache GO, génération neuve L3"
+         },
+         "variant": {
+          "type": "string",
+          "description": "identité de variante (clé cache + job distincts)"
+         },
+         "seed": {
+          "type": "integer",
+          "description": "seed de génération (clé cache + job distincts)"
+         },
+         "nonce": {
+          "type": "string",
+          "description": "nonce unique de prise (clé cache + job distincts)"
+         },
+         "consent": {
+          "type": "boolean",
+          "description": "true quand l'utilisateur demande de créer la vidéo (rendu local immédiat)"
+         },
+         "duration": {
+          "type": "number",
+          "description": "durée du MP4 local, 3 à 10 s, défaut 3"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Résultat JSON ShadowX"
+     },
+     "401": {
+      "description": "Jeton requis"
+     },
+     "422": {
+      "description": "Refus QC/permission"
+     }
+    }
+   }
+  },
+  "/v1/new-video": {
+   "post": {
+    "operationId": "shadowx_new_video",
+    "summary": "OBLIGATOIRE pour créer une vidéo ShadowX — ne fabrique jamais la vidéo toi-même (artefact/code/ffmpeg interdits). Fabriquer une NOUVELLE vidéo localement, immédiatement, sur CPU (aucun GPU, aucune clé, 0 €) : prompt -> scène neuve humain-max détaillé étiqueté (lieux plage/ville/forêt/désert/montagne/route/bibliothèque/souk/café/cuisine ; actions combat/danse/marche/conduite/salut/course/lecture), aucun pixel du cache, QC mesuré, nourrit le cache en quarantaine. seed différent = vidéo différente, même prompt+seed = doublon refusé. Exige allow_render + consent=true. Sortie MP4 720p dans exports/agent/. Pas photoréaliste (photoréaliste = shadowx_generate L3). Ne paie et ne publie rien.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "prompt",
+         "consent"
+        ],
+        "properties": {
+         "prompt": {
+          "type": "string",
+          "description": "scène à fabriquer en style humain-max volumétrique par défaut (prompt 2D = plat), ex. 'combat sur une plage au coucher du soleil' (lieux: plage, ville, forêt, désert, montagne, route, bibliothèque, souk, café, cuisine; actions: combat, danse, marche, conduite, salut, course, lecture)"
+         },
+         "seed": {
+          "type": "integer",
+          "description": "seed différent = vidéo différente; même prompt+seed = doublon refusé"
+         },
+         "duration": {
+          "type": "number",
+          "description": "3 à 10 secondes, défaut 6 (calcul CPU ~5 s par seconde de vidéo)"
+         },
+         "consent": {
+          "type": "boolean",
+          "description": "accord explicite de l'utilisateur pour ce rendu local"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Résultat JSON ShadowX"
+     },
+     "401": {
+      "description": "Jeton requis"
+     },
+     "422": {
+      "description": "Refus QC/permission"
+     }
+    }
+   }
+  },
+  "/v1/pipeline": {
+   "post": {
+    "operationId": "shadowx_pipeline",
+    "summary": "Pipeline réaliste durable : texte FR/AR/darija ou style -> index 21 styles -> cache GO (0 génération) ou job + brief Gemini pro. prompt/custom_prompt (alias) = prompt exact prioritaire ; un text qui est un prompt complet est promu mot pour mot. Ne génère/publie rien.",
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "text": {
+          "type": "string",
+          "description": "demande courte, ou prompt complet (promu mot pour mot en custom_prompt)"
+         },
+         "style": {
+          "type": "string"
+         },
+         "subject": {
+          "type": "string"
+         },
+         "environment": {
+          "type": "string"
+         },
+         "outfit": {
+          "type": "string"
+         },
+         "opponent": {
+          "type": "string"
+         },
+         "prompt": {
+          "type": "string",
+          "description": "prompt personnalisé prioritaire, repris mot pour mot dans le brief de génération"
+         },
+         "custom_prompt": {
+          "type": "string",
+          "description": "alias de prompt : prompt exact prioritaire, repris mot pour mot (un seul des deux)"
+         },
+         "force_new": {
+          "type": "boolean",
+          "description": "true = nouveau job L3 unique, cache jamais servi"
+         },
+         "bypass_cache": {
+          "type": "boolean",
+          "description": "true = ignorer le cache GO, génération neuve L3"
+         },
+         "variant": {
+          "type": "string",
+          "description": "identité de variante (clé cache + job distincts)"
+         },
+         "seed": {
+          "type": "integer",
+          "description": "seed de génération (clé cache + job distincts)"
+         },
+         "nonce": {
+          "type": "string",
+          "description": "nonce unique de prise (clé cache + job distincts)"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Résultat JSON ShadowX"
+     },
+     "401": {
+      "description": "Jeton requis"
+     },
+     "422": {
+      "description": "Refus QC/permission"
+     }
+    }
+   }
+  },
+  "/v1/qc-plan": {
+   "post": {
+    "operationId": "shadowx_qc_plan",
+    "summary": "Valider un plan vidéo (QC bloquant + auto-learn), sans rien rendre.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "plan"
+        ],
+        "properties": {
+         "plan": {
+          "type": "object"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Résultat JSON ShadowX"
+     },
+     "401": {
+      "description": "Jeton requis"
+     },
+     "422": {
+      "description": "Refus QC/permission"
+     }
+    }
+   }
+  },
+  "/v1/render-style": {
+   "post": {
+    "operationId": "shadowx_render_style",
+    "summary": "Rendre la démo d'un style en local. Exige allow_render + consent=true. Sortie exports/agent/.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "style_id",
+         "consent"
+        ],
+        "properties": {
+         "style_id": {
+          "type": "string"
+         },
+         "consent": {
+          "type": "boolean"
+         },
+         "voice": {
+          "type": "boolean"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Résultat JSON ShadowX"
+     },
+     "401": {
+      "description": "Jeton requis"
+     },
+     "422": {
+      "description": "Refus QC/permission"
+     }
+    }
+   }
+  },
+  "/v1/request": {
+   "post": {
+    "operationId": "shadowx_request",
+    "summary": "Demande au gestionnaire : hit/miss honnête. Rendu seulement si allow_render + consent=true.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "text"
+        ],
+        "properties": {
+         "text": {
+          "type": "string"
+         },
+         "fields": {
+          "type": "object"
+         },
+         "consent": {
+          "type": "boolean",
+          "description": "accord explicite de l'utilisateur pour rendre"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Résultat JSON ShadowX"
+     },
+     "401": {
+      "description": "Jeton requis"
+     },
+     "422": {
+      "description": "Refus QC/permission"
+     }
+    }
+   }
+  },
+  "/v1/search": {
+   "post": {
+    "operationId": "shadowx_search",
+    "summary": "Chercher un clip en cache (hit = réutilisation 0 GPU).",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "query"
+        ],
+        "properties": {
+         "query": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Résultat JSON ShadowX"
+     },
+     "401": {
+      "description": "Jeton requis"
+     },
+     "422": {
+      "description": "Refus QC/permission"
+     }
+    }
+   }
+  },
+  "/v1/skills": {
+   "post": {
+    "operationId": "shadowx_skills",
+    "summary": "Lire les skills alimentés par les agents : liste/recherche (query) ou un skill exact (name + include_content=true). À consulter avant de créer, pour appliquer le savoir-faire déjà appris.",
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "query": {
+          "type": "string"
+         },
+         "name": {
+          "type": "string"
+         },
+         "include_content": {
+          "type": "boolean"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Résultat JSON ShadowX"
+     },
+     "401": {
+      "description": "Jeton requis"
+     },
+     "422": {
+      "description": "Refus QC/permission"
+     }
+    }
+   }
+  },
+  "/v1/stats": {
+   "post": {
+    "operationId": "shadowx_stats",
+    "summary": "Compteurs du cache local (templates, clips, hits).",
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {}
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Résultat JSON ShadowX"
+     },
+     "401": {
+      "description": "Jeton requis"
+     },
+     "422": {
+      "description": "Refus QC/permission"
+     }
+    }
+   }
+  },
+  "/v1/styles": {
+   "post": {
+    "operationId": "shadowx_styles",
+    "summary": "Styles permanents (clip musical, pub, sketch darija, mélodrame 3D, action kung-fu/karaté, …) et rôles QC.",
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {}
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Résultat JSON ShadowX"
+     },
+     "401": {
+      "description": "Jeton requis"
+     },
+     "422": {
+      "description": "Refus QC/permission"
+     }
+    }
+   }
+  },
+  "/mcp": {
+   "post": {
+    "operationId": "mcp_streamable_http",
+    "summary": "MCP Streamable HTTP (Claude/ChatGPT connecteurs)",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Réponse JSON-RPC 2.0"
+     },
+     "202": {
+      "description": "Notification acceptée"
+     }
+    }
+   }
+  }
+ }
+}

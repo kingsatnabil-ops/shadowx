@@ -9,8 +9,8 @@ Le client écrit en langage naturel (FR ou AR) ; le gestionnaire :
   3. personnalise photo / prix / logo / texte / couleur sans régénérer ;
   4. produit aperçu JPG + export MP4 vérifié ffprobe ;
   5. met le job en file, répond au client en FR ou AR ;
-  6. quotas gratuits locaux (aucune vente, aucun paiement) :
-     aperçu 1 vidéo, campagne 8, catalogue 40, multi-marques 120.
+  6. applique les règles prix Build : aperçu 0 € (1 vidéo), Campagne
+     29 € HT / 8, Catalogue 79 € HT/mois / 40, Multi-marques 149 € HT/mois / 120.
 
 Garde-fous durs : aucun paiement automatique, aucune publication automatique,
 aucun achat de crédits. L'export final n'est « livré » qu'après approbation
@@ -24,8 +24,8 @@ par un LLM (Muse) qui lui passe des demandes structurées ; seul, il ne
 comprend que ce que ses règles couvrent et demande le reste au client.
 
 Commandes :
-  ask "Je veux une vidéo pour mon collier tennis à 24,99 €, marque MaBoutique" \
-      --photo photo-produit.webp --plan campagne
+  ask "Je veux une vidéo pour mon collier tennis à 24,99 €, marque Hivernia" \
+      --photo ../assets/bijoux-etrennes-hivernia/collier-tennis.webp --plan campagne
   ask --json demande.json
   queue                 liste les jobs et leur statut
   approve <job_id>      approbation humaine -> livraison (jamais de publication)
@@ -51,9 +51,9 @@ LEDGER = JOBS_DIR / "ledger.json"
 
 PLANS = {
     "apercu":    {"label_fr": "Aperçu",       "label_ar": "معاينة",        "price_eur_ht": 0,   "videos": 1,   "period": "une fois"},
-    "campagne":  {"label_fr": "Campagne",     "label_ar": "حملة",          "price_eur_ht": 0,  "videos": 8,   "period": "one-shot"},
-    "catalogue": {"label_fr": "Catalogue",    "label_ar": "كتالوج",        "price_eur_ht": 0,  "videos": 40,  "period": "par mois"},
-    "multi":     {"label_fr": "Multi-marques","label_ar": "علامات متعددة","price_eur_ht": 0, "videos": 120, "period": "par mois"},
+    "campagne":  {"label_fr": "Campagne",     "label_ar": "حملة",          "price_eur_ht": 29,  "videos": 8,   "period": "one-shot"},
+    "catalogue": {"label_fr": "Catalogue",    "label_ar": "كتالوج",        "price_eur_ht": 79,  "videos": 40,  "period": "par mois"},
+    "multi":     {"label_fr": "Multi-marques","label_ar": "علامات متعددة","price_eur_ht": 149, "videos": 120, "period": "par mois"},
 }
 # Ordre de montée en gamme quand le quota est dépassé.
 PLAN_ORDER = ["apercu", "campagne", "catalogue", "multi"]
@@ -553,9 +553,9 @@ def demo():
     print("=== 1) Demande FR, hit cache, rendu réel ===")
     req = parse_request(
         "Bonjour, je veux une vidéo cadeau pour mon collier tennis zircons, "
-        "marque MaBoutique, prix 24,99 €, pour les étrennes",
+        "marque Hivernia, prix 24,99 €, pour les étrennes",
         {"title": "Collier tennis", "plan": "campagne",
-         "photo": str(CACHE / "photo-produit.webp"),
+         "photo": str(CACHE / "assets/bijoux-etrennes-hivernia/collier-tennis.webp"),
          "subtitle": "Pour tes étrennes"})
     job = handle(req); show(job)
     print("\n=== 2) Approbation humaine -> livraison ===")
