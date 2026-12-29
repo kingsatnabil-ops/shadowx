@@ -1,0 +1,39 @@
+# skills/templates/brief-memory.yaml — Build v3 adapté ShadowX budget zéro (29 déc. 2026)
+run_id: '{{run_id}}'
+skill: memory
+goal: '{{goal}}'
+dry_run: false
+budget:
+  tokens_max: 3000
+  time_s_max: 30
+  cost_usd_max: 0.0
+  currency: USD
+  paid_allowed: false
+context_min:
+  files: []
+  decisions: []
+  constraints:
+  - 'budget zéro : cost_usd_max=0, aucun achat, abonnement, crédit ou API payante'
+  - route payante détectée = abort_zero_budget, proposer l'équivalent gratuit ou bloqué
+    motivé
+  - tokens_max = plafond de quota gratuit de l'agent, jamais de l'argent
+  - ne jamais stocker de secret
+  - taille max store 1 Mo
+  - opérations atomiques
+  memory_keys: []
+expected_output: 'faits rappelés ou confirmation d''écriture
+
+  + clés touchées + timestamp'
+timeout_s: 25
+acceptance_criteria:
+- Lecture/écriture atomique
+- Aucun secret stocké
+- tokens_used renseigné
+- Coût réel = 0 (aucune dépense, aucun crédit consommé)
+- Format de retour YAML respecté
+error_policy:
+  transient: retry_1
+  validation_failed: abort
+  size_exceeded: abort
+  paid_route: abort_zero_budget
+  critical: abort

@@ -1,0 +1,43 @@
+# skills/templates/brief-security.yaml — Build v3 adapté ShadowX budget zéro (29 déc. 2026)
+run_id: '{{run_id}}'
+skill: security
+goal: '{{goal}}'
+dry_run: '{{dry_run}}'
+budget:
+  tokens_max: 7000
+  time_s_max: 120
+  cost_usd_max: 0.0
+  currency: USD
+  paid_allowed: false
+context_min:
+  files:
+  - '{{target_paths}}'
+  decisions: []
+  constraints:
+  - 'budget zéro : cost_usd_max=0, aucun achat, abonnement, crédit ou API payante'
+  - route payante détectée = abort_zero_budget, proposer l'équivalent gratuit ou bloqué
+    motivé
+  - tokens_max = plafond de quota gratuit de l'agent, jamais de l'argent
+  - priorité absolue — peut abort le run
+  - ne jamais afficher de secret en clair
+  - scan patterns + revue OWASP applicable
+  memory_keys:
+  - project.security_policy
+expected_output: 'rapport de findings classés (critique/haut/moyen/bas)
+
+  + recommandations actionnables + décision abort/continue'
+timeout_s: 100
+acceptance_criteria:
+- Scan secrets effectué
+- Findings classés par sévérité
+- Aucun secret exposé dans le rapport
+- Décision abort/continue journalisée
+- Coût réel = 0 (aucune dépense, aucun crédit consommé)
+- Format de retour YAML respecté
+error_policy:
+  transient: retry_1
+  validation_failed: abort
+  critical_finding: abort_immediate
+  timeout: abort
+  paid_route: abort_zero_budget
+  critical: abort

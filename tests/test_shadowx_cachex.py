@@ -168,14 +168,22 @@ def test_sync_existing_no_promotion():
         state = Path(tmp) / "state"
         out = cx.sync_existing(state_dir=state)
         assert out["ok"] is True
-        assert out["assets_after"] > 100
+        # Clone propre (CI) : seuls les skills versionnés sont là.
+        # En local, les registres data/ portent le total > 100.
+        if (ROOT / "data" / "index.json").exists():
+            assert out["assets_after"] > 100
+        else:
+            assert out["assets_after"] > 0
         st = cx.status(state_dir=state)
         # Feed GO historiques : privés, non partageables (15 en
         # local, 0 sur VPS avant promotion : jamais inventés).
         assert st["servable_private"] == st["by_status"].get(
             "servable_private", 0)
         assert st["shareable_common"] == 0
-        assert st["reusable_recipes"] > 100
+        if (ROOT / "data" / "index.json").exists():
+            assert st["reusable_recipes"] > 100
+        else:
+            assert st["reusable_recipes"] > 0
         # Idempotent : second sync sans nouvel asset.
         out2 = cx.sync_existing(state_dir=state)
         assert out2["assets_after"] == out["assets_after"]

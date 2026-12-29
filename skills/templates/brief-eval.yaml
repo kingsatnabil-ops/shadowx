@@ -1,0 +1,42 @@
+# skills/templates/brief-eval.yaml — Build v3 adapté ShadowX budget zéro (29 déc. 2026)
+run_id: '{{run_id}}'
+skill: eval
+goal: '{{goal}}'
+dry_run: false
+budget:
+  tokens_max: 5000
+  time_s_max: 90
+  cost_usd_max: 0.0
+  currency: USD
+  paid_allowed: false
+context_min:
+  files:
+  - skills/*/SKILL.md
+  - skills/templates/*.yaml
+  decisions: []
+  constraints:
+  - 'budget zéro : cost_usd_max=0, aucun achat, abonnement, crédit ou API payante'
+  - route payante détectée = abort_zero_budget, proposer l'équivalent gratuit ou bloqué
+    motivé
+  - tokens_max = plafond de quota gratuit de l'agent, jamais de l'argent
+  - valider frontmatter, contrats et critères d'acceptation
+  - simuler handoffs avec templates
+  - valider cost_usd_max=0 sur chaque template
+  memory_keys: []
+expected_output: 'rapport pass/fail par skill
+
+  + liste des régressions de contrat éventuelles'
+timeout_s: 75
+acceptance_criteria:
+- Tous les SKILL.md passent la validation
+- Handoffs templates valides
+- Aucune régression de contrat
+- Aucun template avec coût > 0
+- Coût réel = 0 (aucune dépense, aucun crédit consommé)
+- Format de retour YAML respecté
+error_policy:
+  transient: retry_1
+  validation_failed: report_failures
+  timeout: return_partial
+  paid_route: abort_zero_budget
+  critical: abort

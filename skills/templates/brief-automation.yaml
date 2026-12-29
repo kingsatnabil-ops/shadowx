@@ -1,0 +1,44 @@
+# skills/templates/brief-automation.yaml — Build v3 adapté ShadowX budget zéro (29 déc. 2026)
+run_id: '{{run_id}}'
+skill: automation
+goal: '{{goal}}'
+dry_run: true
+budget:
+  tokens_max: 9000
+  time_s_max: 150
+  cost_usd_max: 0.0
+  currency: USD
+  paid_allowed: false
+context_min:
+  files:
+  - '{{target_scripts}}'
+  decisions: []
+  constraints:
+  - 'budget zéro : cost_usd_max=0, aucun achat, abonnement, crédit ou API payante'
+  - route payante détectée = abort_zero_budget, proposer l'équivalent gratuit ou bloqué
+    motivé
+  - tokens_max = plafond de quota gratuit de l'agent, jamais de l'argent
+  - idempotence obligatoire
+  - secrets uniquement via variables d'environnement
+  - dry-run obligatoire avant exécution réelle
+  memory_keys:
+  - project.ci
+  - project.scheduler
+expected_output: 'scripts / workflows YAML + instructions d''activation
+
+  + mode dry-run documenté'
+timeout_s: 120
+acceptance_criteria:
+- Script idempotent
+- Secrets externalisés
+- Dry-run possible et documenté
+- Gestion d'erreurs présente
+- Coût réel = 0 (aucune dépense, aucun crédit consommé)
+- Format de retour YAML respecté
+error_policy:
+  transient: retry_2_backoff
+  validation_failed: enrich_brief_once
+  timeout: return_partial
+  secret_detected: abort
+  paid_route: abort_zero_budget
+  critical: abort

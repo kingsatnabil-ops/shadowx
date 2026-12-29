@@ -5,7 +5,7 @@ Affiche une ligne par suite + détail des échecs. Exit 1 si échec."""
 import importlib.util, inspect, sys, time, traceback, unittest
 from pathlib import Path
 
-ROOT = Path.home() / "workspace/gpu-video/cache/shadowx-autonome"
+ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "ui"))
 sys.path.insert(0, str(ROOT / "tests"))
 

@@ -1,0 +1,43 @@
+# skills/templates/brief-release.yaml — Build v3 adapté ShadowX budget zéro (29 déc. 2026)
+run_id: '{{run_id}}'
+skill: release
+goal: '{{goal}}'
+dry_run: true
+budget:
+  tokens_max: 4000
+  time_s_max: 60
+  cost_usd_max: 0.0
+  currency: USD
+  paid_allowed: false
+context_min:
+  files:
+  - CHANGELOG.md
+  - runs/{{run_id}}/journal.md
+  decisions:
+  - semver
+  constraints:
+  - 'budget zéro : cost_usd_max=0, aucun achat, abonnement, crédit ou API payante'
+  - route payante détectée = abort_zero_budget, proposer l'équivalent gratuit ou bloqué
+    motivé
+  - tokens_max = plafond de quota gratuit de l'agent, jamais de l'argent
+  - dry-run par défaut pour le tag
+  - pas de push automatique sans confirmation explicite
+  - aucune publication payante ni marketplace payante
+  memory_keys:
+  - project.version
+expected_output: 'version bumpée + changelog mis à jour
+
+  + tag créé ou dry-run propre + artefacts de release'
+timeout_s: 50
+acceptance_criteria:
+- Version bumpée (semver)
+- Changelog à jour
+- Tag créé ou dry-run propre
+- Coût réel = 0 (aucune dépense, aucun crédit consommé)
+- Format de retour YAML respecté
+error_policy:
+  transient: retry_1
+  validation_failed: abort
+  timeout: return_partial
+  paid_route: abort_zero_budget
+  critical: abort

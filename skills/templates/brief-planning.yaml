@@ -1,0 +1,41 @@
+# skills/templates/brief-planning.yaml — Build v3 adapté ShadowX budget zéro (29 déc. 2026)
+run_id: '{{run_id}}'
+skill: planning
+goal: '{{goal}}'
+dry_run: false
+budget:
+  tokens_max: 6000
+  time_s_max: 90
+  cost_usd_max: 0.0
+  currency: USD
+  paid_allowed: false
+context_min:
+  files: []
+  decisions: []
+  constraints:
+  - 'budget zéro : cost_usd_max=0, aucun achat, abonnement, crédit ou API payante'
+  - route payante détectée = abort_zero_budget, proposer l'équivalent gratuit ou bloqué
+    motivé
+  - tokens_max = plafond de quota gratuit de l'agent, jamais de l'argent
+  - produire un plan actionnable et priorisé
+  - inclure risques et critères de succès mesurables
+  memory_keys:
+  - project.goal
+  - project.constraints
+expected_output: 'plan structuré (épics → stories → tâches) + graphe de dépendances
+
+  + liste de risques avec mitigations + critères de succès'
+timeout_s: 75
+acceptance_criteria:
+- Objectif reformulé en SMART
+- Tâches ordonnées avec dépendances explicites
+- Risques listés avec mitigation
+- Critères de succès mesurables
+- Coût réel = 0 (aucune dépense, aucun crédit consommé)
+- Format de retour YAML respecté
+error_policy:
+  transient: retry_2_backoff
+  validation_failed: enrich_brief_once
+  timeout: return_partial
+  paid_route: abort_zero_budget
+  critical: abort

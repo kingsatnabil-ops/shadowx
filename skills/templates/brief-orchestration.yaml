@@ -1,0 +1,49 @@
+# skills/templates/brief-orchestration.yaml — Build v3 adapté ShadowX budget zéro (29 déc. 2026)
+run_id: '{{run_id}}'
+skill: orchestration
+goal: '{{goal}}'
+dry_run: '{{dry_run}}'
+budget:
+  tokens_max: 50000
+  time_s_max: 1800
+  cost_usd_max: 0.0
+  currency: USD
+  paid_allowed: false
+context_min:
+  files: []
+  decisions: []
+  constraints:
+  - 'budget zéro : cost_usd_max=0, aucun achat, abonnement, crédit ou API payante'
+  - route payante détectée = abort_zero_budget, proposer l'équivalent gratuit ou bloqué
+    motivé
+  - tokens_max = plafond de quota gratuit de l'agent, jamais de l'argent
+  - max 3 skills actifs simultanément
+  - security a priorité absolue
+  - least privilege sur context_min
+  - journal append-only + traces + checkpoints obligatoires
+  - budget global du run = 0, somme des briefs = 0
+  memory_keys:
+  - project.goal
+  - project.constraints
+expected_output: 'rapport final de run
+
+  + status global + liste des artefacts
+
+  + budget consommé (0) + chemins journal/traces/checkpoint'
+timeout_s: 1800
+acceptance_criteria:
+- run_id unique créé
+- Journal + traces + checkpoint présents
+- Budget zéro respecté ou abort propre
+- Tous les handoffs conformes au contrat
+- Rapport final généré
+- Coût réel = 0 (aucune dépense, aucun crédit consommé)
+- Format de retour YAML respecté
+error_policy:
+  transient: retry_2_backoff
+  validation_failed: enrich_brief_once
+  budget_exceeded: abort_clean
+  security_critical: abort_immediate
+  timeout: checkpoint_and_exit
+  paid_route: abort_zero_budget
+  critical: abort

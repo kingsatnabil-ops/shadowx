@@ -1,0 +1,44 @@
+# skills/templates/brief-testing.yaml — Build v3 adapté ShadowX budget zéro (29 déc. 2026)
+run_id: '{{run_id}}'
+skill: testing
+goal: '{{goal}}'
+dry_run: '{{dry_run}}'
+budget:
+  tokens_max: 10000
+  time_s_max: 180
+  cost_usd_max: 0.0
+  currency: USD
+  paid_allowed: false
+context_min:
+  files:
+  - '{{code_paths}}'
+  decisions:
+  - stack de test identifiée
+  constraints:
+  - 'budget zéro : cost_usd_max=0, aucun achat, abonnement, crédit ou API payante'
+  - route payante détectée = abort_zero_budget, proposer l'équivalent gratuit ou bloqué
+    motivé
+  - tokens_max = plafond de quota gratuit de l'agent, jamais de l'argent
+  - couvrir cas nominaux et cas d'erreur
+  - aucun test flaky non signalé
+  memory_keys:
+  - project.stack
+  - project.test_framework
+expected_output: 'fichiers de tests + rapport d''exécution (pass/fail)
+
+  + couverture approximative + liste des cas non couverts'
+timeout_s: 150
+acceptance_criteria:
+- Suite exécutable ou dry-run propre
+- Cas nominaux + erreur couverts
+- Rapport clair présent
+- tokens_used renseigné
+- Coût réel = 0 (aucune dépense, aucun crédit consommé)
+- Format de retour YAML respecté
+error_policy:
+  transient: retry_2_backoff
+  validation_failed: enrich_brief_once
+  timeout: return_partial
+  test_failures: report_and_continue
+  paid_route: abort_zero_budget
+  critical: abort
