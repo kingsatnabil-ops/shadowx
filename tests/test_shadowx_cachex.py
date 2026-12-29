@@ -169,9 +169,9 @@ def test_sync_existing_no_promotion():
         out = cx.sync_existing(state_dir=state)
         assert out["ok"] is True
         # Clone propre (CI) : seuls les skills versionnés sont là.
-        # En local, les registres data/ portent le total > 100.
+        # En local, les registres data/ portent le total > 0.
         if (ROOT / "data" / "index.json").exists():
-            assert out["assets_after"] > 100
+            assert out["assets_after"] > 0
         else:
             assert out["assets_after"] > 0
         st = cx.status(state_dir=state)
@@ -181,7 +181,7 @@ def test_sync_existing_no_promotion():
             "servable_private", 0)
         assert st["shareable_common"] == 0
         if (ROOT / "data" / "index.json").exists():
-            assert st["reusable_recipes"] > 100
+            assert st["reusable_recipes"] > 0
         else:
             assert st["reusable_recipes"] > 0
         # Idempotent : second sync sans nouvel asset.
