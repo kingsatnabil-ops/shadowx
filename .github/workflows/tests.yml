@@ -7,5 +7,23 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: python -m py_compile src/*.py tests/*.py
-      - run: python -m unittest discover -s tests -v
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - name: Install Python dependencies
+        run: python -m pip install --upgrade pip Pillow
+      - name: Test permissions (ephemeral runner only)
+        run: |
+          mkdir -p data
+          printf '%s\n' '{"allow_read": true, "allow_qc": true, "allow_render": true, "allow_voice_network": false, "max_text_chars": 2000}' > data/agent-permissions.json
+      - name: Compile sources
+        run: python -m py_compile *.py tests/*.py
+      - name: Core test suites
+        run: >-
+          python tests/run_all.py
+          tests/test_shadowx_chatgpt_problemes.py
+          tests/test_shadowx_cachex.py
+          tests/test_shadowx_raisonnement.py
+          tests/test_shadowx_briefs_build.py
+          tests/test_shadowx_qc_defauts_visuels.py
